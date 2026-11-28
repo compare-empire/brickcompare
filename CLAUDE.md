@@ -37,9 +37,11 @@ the preview passes the owner's acceptance list. Never put either marker in a sub
 - LEGO publishes no retirement dates. "Retiring soon" is LEGO.com's own flag, ranked by how long the set has carried it.
   Year retired is never shown as a fact. A value forecast, if one is ever added, is labelled an estimate.
 - A minifigure's value is the cheapest set that contains it. No loose-figure price is claimed.
-- eBay and Amazon are tagged search rows with the text "link" and no price (EPN campaign 5339155912, customid
-  `brick-<region>-<placement>-<set>`; Amazon tags in `src/lib/regions.ts`). They are labelled Ad and never counted as
-  "the cheapest". No eBay Browse calls until the owner gives the site a keyset share. Never ask eBay for anything.
+- eBay and Amazon are tagged search links with no price (EPN campaign 5339155912, customid
+  `brick-<region>-<placement>-<set>`; Amazon tags in `src/lib/regions.ts`). Owner, 2026-11-28: they come FIRST in every price
+  table and the quick view with coloured buttons ("Check eBay" blue, "Check Amazon" orange), as on RiftCompare; store rows keep
+  the text "link". They are labelled Ad and never counted as "the cheapest". No eBay Browse calls until the owner gives the
+  site a keyset share. Never ask eBay for anything.
 - Store reads go only through `scripts/polite-http.ts`: robots.txt is obeyed, the User-Agent is honest, requests to a
   host are 1.5 seconds apart, and a 401, 403 or 429 stops that host. Never work around a block. Walmart, Target,
   BrickLink and Amazon's pages are never read.
@@ -49,7 +51,11 @@ the preview passes the owner's acceptance list. Never put either marker in a sub
 - The US is the root. `/au`, `/uk`, `/ca`, `/eu` and `/sg` are hreflang alternates, each its own canonical
   (`src/lib/seo.ts`). A set page is indexable and in the sitemap only when 2+ stores in that region have it in stock.
 - Public URLs are frozen: `/set/<number>-<name>` and `/<region>/set/...`. A wrong slug 308s to the right one. Hosts
-  never change. No ads, no pop-ups, no interstitials. A page carries at most one prompt per visit.
+  never change. No display-network ads and no interstitials.
+- eBay and Amazon promos (owner, 2026-11-28: "as many as possible", `src/components/Promos.tsx`): the strip under the theme
+  bar, a promo tile after every 8th card in a grid, wide banners between home rows and on set pages, and ONE corner pop-up a
+  visit (after a scroll or 20 s, never while typing, never covering the page, closed for the visit, and not when the market
+  suggestion already asked: they share `bc:prompted`). Every one is a tagged search, labelled Ad, rel sponsored, no price.
 
 ## Checks
 

@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { REGION, type Region } from "@/lib/regions";
 import { BAR_THEMES, themeSlug } from "@/lib/themes";
 import { Logo } from "./Logo";
+import { DealStrip } from "./Promos";
 import { regionOfPath, RegionSwitch } from "./RegionNav";
 
 const IN: Record<Region, string> = { US: "the US", AU: "Australia", UK: "the UK", CA: "Canada", EU: "Europe", SG: "Singapore" };
@@ -107,6 +108,7 @@ export function Header({ retiring }: { retiring: Record<Region, number> }) {
           </li>
         </ul>
       </nav>
+      <DealStrip />
     </>
   );
 }

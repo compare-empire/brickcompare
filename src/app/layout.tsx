@@ -4,6 +4,8 @@ import { SITE } from "@/site.config";
 import { BuyClickTracker } from "@/components/BuyClickTracker";
 import { BottomNav, Header } from "@/components/Header";
 import { RegionSuggest } from "@/components/RegionSuggest";
+import { PromoPop } from "@/components/Promos";
+import { QuickView } from "@/components/QuickView";
 import { retiringCounts } from "@/lib/data";
 import "@fontsource-variable/nunito/wght.css";
 import "./globals.css";
@@ -51,6 +53,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </footer>
         <BottomNav />
+        <QuickView />
+        <PromoPop />
         <BuyClickTracker />
         <Analytics />
       </body>

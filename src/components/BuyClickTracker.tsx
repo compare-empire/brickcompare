@@ -18,6 +18,7 @@ export function BuyClickTracker() {
           page: location.pathname,
           paid: a.dataset.paid === "1",
           position: Number(a.dataset.r) || 0,
+          surface: a.dataset.s ?? (a.closest(".price-table") ? "table" : "other"),
         });
       } catch {
         /* analytics never blocks a click */

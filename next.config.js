@@ -5,7 +5,7 @@
 const CDN = "public, s-maxage=21600, stale-while-revalidate=86400";
 const R = ":region(au|uk|ca|eu|sg)";
 const PAGES = ["/", "/set/:slug", "/retiring-soon", "/deals", "/themes", "/themes/:theme", "/minifigures", "/minifig/:id", "/search", "/stats", "/years", "/years/:year", "/price/:band", "/sitemap.xml"];
-const CDN_PAGES = [...PAGES, ...PAGES.filter((p) => p !== "/sitemap.xml").map((p) => `/${R}${p === "/" ? "" : p}`)];
+const CDN_PAGES = ["/api/quick/:region/:n", ...PAGES, ...PAGES.filter((p) => p !== "/sitemap.xml").map((p) => `/${R}${p === "/" ? "" : p}`)];
 
 module.exports = {
   reactStrictMode: true,

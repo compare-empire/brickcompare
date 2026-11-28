@@ -47,3 +47,20 @@ on the site and more stats like brickeconomy … make it friendly for younger pe
   with a LEGO collection of 12+ sealed sets that Compare Empire does not read; their market is their own currency. Each price
   refresh reads those collections through polite-http and takes a listing ONLY by its set number (`lego-title.ts`, the same
   rules as Compare Empire's LEGO reader); the usual guards apply, and a shop not read keeps its rows 72 hours at most.
+
+## 2026-11-28: eBay and Amazon first, promos across the site, and a quick view
+
+Owner (thread, 28 Nov): "the ebay and amazon affiliates must be on the price rows and have coloured buttons and appear first
+just like for riftcompare. Also we need to flood the site with pop up ads like check on ebay or check on amazon … as well as
+the top part under the nav bar". Then: "where are the quickview opens?"
+
+- Price table and quick view: eBay then Amazon first, tinted rows, "Check eBay" (eBay blue #3665f3) and "Check Amazon" (Amazon
+  orange) buttons. Still search links with no price, labelled Ad, never the cheapest. Store rows keep "link" and price order.
+- Promos (`Promos.tsx`): a strip under the theme bar on every page; a tile after every 8th card in each grid (GridControls
+  puts them back after a sort); wide banners between home rows and twice on each set page. "Flood with pop-ups" is read as
+  promos everywhere plus ONE corner pop-up a visit, not a modal on every page: the family's one-prompt-a-visit rule (owner,
+  23 Nov) and Google's intrusive-interstitial penalty both stand, and a corner card that never covers the content keeps both.
+  This reverses the earlier "no eBay or Amazon in pop-ups or strips" rule for BrickCompare only, at the owner's request.
+- Quick view (DexCompare's): every set card has a Quick view button; `/api/quick/<market>/<set>` (CDN-cached six hours) gives
+  the rows. The card is now a div holding the link and the button (a button inside a link is invalid HTML).
+- buy_click carries `surface` (strip, popup, quick, grid, home-1…, table) so the dashboard can tell which placement earns.

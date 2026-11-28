@@ -46,6 +46,14 @@ export function GridControls({ themes = [] }: { themes?: string[] }) {
       if (ok) n++;
       grid.appendChild(c);
     }
+    // Promo tiles go back after every 8th card still shown, never bunched at the top after a sort.
+    const promos = [...grid.querySelectorAll<HTMLElement>(":scope > .promo-card")];
+    const visible = sorted.filter((c) => !c.hidden);
+    promos.forEach((p, k) => {
+      const after = visible[(k + 1) * 8 - 1];
+      p.hidden = !after || after === visible[visible.length - 1];
+      if (after) after.after(p);
+    });
     setShown(n);
   }, [sort, inStock, retiring, theme, q]);
 

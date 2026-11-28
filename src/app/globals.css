@@ -342,3 +342,69 @@ input.paid { width: 6rem; }
   .bottom-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; font-size: 0.7rem; font-weight: 750; color: var(--soft); }
   .bottom-nav a[aria-current] { color: var(--brand); }
 }
+
+/* ---------- eBay / Amazon (owner, 2026-11-28: first in every price list, coloured buttons, promos across the site) ---------- */
+.pbtn { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.42rem 0.85rem; border-radius: 10px; font-weight: 850; font-size: 0.86rem; text-decoration: none; white-space: nowrap; border: 2px solid transparent; font-family: var(--round); line-height: 1.2; }
+.pbtn.ebay { background: #3665f3; color: #fff; }
+.pbtn.ebay:hover { background: #2b54d6; }
+.pbtn.amazon { background: #ffa41c; color: #111; border-color: #ff8f00; }
+.pbtn.amazon:hover { background: #fa8900; }
+.pbtn.store { background: var(--card); color: var(--brand); border-color: var(--line); }
+.pbtn.store:hover { border-color: var(--brand); }
+.pbtn.ghosted.ebay { background: transparent; color: #3665f3; border-color: #3665f3; }
+.pbtn.ghosted.amazon { background: transparent; color: #b35c00; border-color: #ffa41c; }
+.price-table a.pbtn.ebay { color: #fff; }
+.price-table a.pbtn.amazon { color: #111; }
+.price-table tr.paid-ebay td { background: color-mix(in srgb, #3665f3 7%, var(--card)); }
+.price-table tr.paid-amazon td { background: color-mix(in srgb, #ffa41c 9%, var(--card)); }
+.price-table tr.paid-amazon td, .price-table tr.paid-ebay td { border-bottom-color: var(--line); }
+
+.deal-strip { background: var(--card); border-bottom: 1px solid var(--line); }
+.deal-strip-in { max-width: 1240px; margin: 0 auto; padding: 0.45rem 16px; display: flex; gap: 0.5rem; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.deal-strip-in::-webkit-scrollbar { display: none; }
+.deal-strip .pbtn { padding: 0.32rem 0.75rem; font-size: 0.82rem; }
+
+.promo-card { display: flex; flex-direction: column; gap: 0.35rem; justify-content: center; background: linear-gradient(0deg, color-mix(in srgb, #3665f3 6%, var(--card)), var(--card)); border: 2px dashed color-mix(in srgb, #3665f3 40%, var(--line)); border-radius: 16px; padding: 1rem; min-width: 0; }
+.promo-card[hidden] { display: none; }
+.promo-card .tag { align-self: flex-start; }
+.promo-card.wide { flex-direction: row; flex-wrap: wrap; align-items: center; margin: 1.4rem 0; padding: 0.9rem 1.1rem; }
+.promo-card.wide .promo-btns { margin-left: auto; }
+.promo-title { margin: 0; font-weight: 850; font-family: var(--round); line-height: 1.25; }
+.promo-sub { margin: 0; font-size: 0.82rem; color: var(--soft); }
+.promo-btns { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+.promo-pop { position: fixed; right: 16px; bottom: 16px; z-index: 60; width: min(340px, calc(100vw - 32px)); background: var(--card); border: 1px solid var(--line); border-top: 5px solid #3665f3; border-radius: 16px; padding: 0.9rem 1rem 1rem; box-shadow: 0 18px 40px -18px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 0.4rem; animation: pop-in 220ms ease-out; }
+.promo-x { position: absolute; right: 8px; top: 6px; border: 0; background: none; font-size: 1.4rem; line-height: 1; color: var(--soft); cursor: pointer; padding: 0.2rem 0.4rem; }
+@keyframes pop-in { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 760px) { .promo-pop { bottom: 76px; } }
+@media (prefers-reduced-motion: reduce) { .promo-pop { animation: none; } }
+
+/* ---------- set cards with a quick view ---------- */
+.set-card { position: relative; }
+.set-link { display: flex; flex-direction: column; flex: 1; color: inherit; text-decoration: none; }
+.qv-btn { display: inline-flex; align-items: center; gap: 0.3rem; position: absolute; right: 8px; top: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 800; font-size: 0.74rem; border-radius: 8px; padding: 0.25rem 0.55rem; cursor: pointer; font-family: var(--round); opacity: 0.94; }
+.qv-btn:hover, .qv-btn:focus-visible { border-color: var(--brand); color: var(--brand); opacity: 1; }
+dialog.qv { border: 0; padding: 0; border-radius: 18px; width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 40px); background: var(--card); color: var(--ink); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5); }
+dialog.qv::backdrop { background: rgba(10, 12, 18, 0.55); }
+.qv-in { position: relative; padding: 1.1rem 1.1rem 1.2rem; }
+.qv-x { position: absolute; right: 10px; top: 8px; border: 0; background: none; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--soft); }
+.qv-top { display: grid; grid-template-columns: 140px 1fr; gap: 0.9rem; align-items: center; padding-right: 1.6rem; }
+.qv-img { background: #fff; border-radius: 12px; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; padding: 0.4rem; border: 1px solid var(--line); }
+.qv-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.qv-name { margin: 0.1rem 0; font-size: 1.15rem; line-height: 1.25; }
+.qv-rows { list-style: none; margin: 0.9rem 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.qv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.6rem; row-gap: 0.1rem; align-items: center; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); }
+.qv-who { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; min-width: 0; }
+.qv-row .pbtn { grid-column: 2; grid-row: 1 / span 2; }
+.qv-row:last-child { border-bottom: 0; }
+.qv-row.paid:nth-child(1) { background: color-mix(in srgb, #3665f3 7%, var(--card)); }
+.qv-row.paid:nth-child(2) { background: color-mix(in srgb, #ffa41c 9%, var(--card)); }
+.qv-row.oos { color: var(--soft); }
+.qv-row .store { font-weight: 800; }
+.qv-p { grid-column: 1; font-size: 0.88rem; }
+.qv-row .pbtn { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+.qv-all { width: 100%; }
+@media (max-width: 640px) { .qv-label { display: none; } .qv-btn { padding: 0.32rem; border-radius: 50%; } .set-flags { right: 44px; } }
+.promo-pop .tag { align-self: flex-start; }
+.promo-pop .promo-title { padding-right: 1.6rem; }
+@media (max-width: 480px) { .qv-top { grid-template-columns: 96px 1fr; } }

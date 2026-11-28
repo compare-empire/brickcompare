@@ -85,9 +85,23 @@ test("every catalogue page has hreflang alternates", () => {
   }
 });
 
-test("price tables: the link text is exactly \"link\"", () => {
+test("price tables: eBay and Amazon first with coloured buttons, every store row's link text exactly \"link\"", () => {
   const s = readFileSync("src/components/PriceTable.tsx", "utf8");
-  const texts = [...s.matchAll(/<a [^>]*>\s*([^<{]+?)\s*<\/a>/g)].map((m) => m[1]);
-  assert.ok(texts.length >= 3);
-  for (const t of texts) assert.equal(t, "link");
+  const anchors = [...s.matchAll(/<a ([^>]*)>\s*([^<{]+?)\s*<\/a>/g)].map((m) => ({ attrs: m[1], text: m[2] }));
+  assert.deepEqual(
+    anchors.map((a) => a.text),
+    ["Check eBay", "Check Amazon", "link"],
+  );
+  assert.match(anchors[0].attrs, /pbtn ebay/);
+  assert.match(anchors[1].attrs, /pbtn amazon/);
+  for (const a of anchors.slice(0, 2)) assert.match(a.attrs, /rel="sponsored/);
+  assert.ok(s.indexOf('data-buy="ebay"') < s.indexOf("v.rows.map"), "eBay row comes before the store rows");
+});
+
+test("promos: tagged, labelled Ad, sponsored, one pop-up a visit", () => {
+  const s = readFileSync("src/components/Promos.tsx", "utf8");
+  for (const m of s.matchAll(/<a [^>]*>/g)) assert.match(m[0], /rel="sponsored nofollow noopener"/);
+  assert.match(s, /sessionStorage\.setItem\(PROMPTED/);
+  assert.ok((s.match(/className="tag">Ad</g) ?? []).length >= 3);
+  assert.doesNotMatch(s, />\s*Cheapest\s*</);
 });

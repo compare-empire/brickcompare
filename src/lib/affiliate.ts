@@ -42,10 +42,10 @@ export function ebaySearchUrl(region: Region, n: string, name: string, placement
 }
 
 /** A tagged Amazon search in the market's own Amazon, or null where the family has no Associates account (Singapore). */
-export function amazonSearchUrl(region: Region, n: string, placement: string): string | null {
+export function amazonSearchUrl(region: Region, n: string, placement: string, query?: string): string | null {
   const a = REGION[region].amazon;
   if (!a) return null;
-  return `https://${a.host}/s?k=${encodeURIComponent(`LEGO ${n}`)}&tag=${encodeURIComponent(a.tag)}&ascsubtag=${encodeURIComponent(subId(region, placement, n))}`;
+  return `https://${a.host}/s?k=${encodeURIComponent(query ?? `LEGO ${n}`)}&tag=${encodeURIComponent(a.tag)}&ascsubtag=${encodeURIComponent(subId(region, placement, n))}`;
 }
 
 /** A store or LEGO.com link: the page itself, with a referral the store can see. */

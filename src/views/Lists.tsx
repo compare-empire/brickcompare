@@ -1,3 +1,4 @@
+import { PromoCard } from "@/components/Promos";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allSets, BANDS, bestValue, bigBuilds, deals, inBand, isIndexable, meta, mostFigs, mostStocked, pricedSets, prices, retiringSoon, themeBySlug, themes, themeStats, type Band, type SetView } from "@/lib/data";
@@ -100,9 +101,11 @@ export function Home({ region }: { region: Region }) {
       <RecentStrip prefix={p} />
       <Row id="r-retiring" kicker="Leaving LEGO.com" title="Retiring soon" href={regionPath(region, "/retiring-soon")} items={retiringAll.slice(0, 12)} />
       <Row id="r-deals" kicker="Under RRP today" title="Biggest discounts" href={regionPath(region, "/deals")} items={top.slice(0, 12)} />
+      <PromoCard region={region} placement="home-1" wide />
       <Row id="r-pocket" kicker="Pocket money" title={`Great sets under ${R.symbol}25`} href={regionPath(region, `/price/${BANDS[0].slug}`)} items={pocket} />
       <Row id="r-new" kicker={`New in ${yearNow}`} title="New sets" href={regionPath(region, `/years/${yearNow}`)} items={fresh} />
       <Row id="r-value" kicker="Most bricks for your money" title="Best value per piece" href={regionPath(region, "/deals#value")} items={value} />
+      <PromoCard region={region} placement="home-2" theme="Star Wars" wide />
 
       {tiles.length ? (
         <section className="store-row" aria-labelledby="r-themes">
@@ -135,6 +138,7 @@ export function Home({ region }: { region: Region }) {
 
       <Row id="r-big" kicker="2,000+ pieces" title="Big builds" href={regionPath(region, "/stats#big")} items={big} />
       <Row id="r-figs" kicker="Most minifigures" title="Packed with minifigures" href={regionPath(region, "/stats#figs")} items={figsRow} />
+      <PromoCard region={region} placement="home-3" theme="Technic" wide />
       <Row id="r-most" kicker="Easy to find" title="Stocked by the most stores" items={most.slice(0, 12)} />
 
       <section className="store-row" aria-labelledby="r-price">
@@ -365,7 +369,7 @@ export function ThemePage({ slug, region }: { slug: string; region: Region }) {
       ) : null}
       <h2>{t.list.length > 240 ? `The newest 240 of ${t.list.length} ${t.theme} sets we price` : `Every ${t.theme} set we price`}</h2>
       <GridControls />
-      <SetGrid items={t.list.slice(0, 240)} controls />
+      <SetGrid items={t.list.slice(0, 240)} controls theme={t.theme} promo="theme" />
       {t.list.length > 240 ? <p className="muted"><a href={regionPath(region, "/search")}>Search</a> for any other {t.theme} set by number or name.</p> : null}
     </main>
   );

@@ -26,7 +26,12 @@ export function RegionSuggest() {
     try {
       if (localStorage.getItem("bc:region-dismissed")) return;
     } catch {}
-    setTo(guess());
+    const g = guess();
+    if (g)
+      try {
+        sessionStorage.setItem("bc:prompted", "1");
+      } catch {}
+    setTo(g);
   }, [path]);
   if (!to) return null;
   const R = REGION[to];

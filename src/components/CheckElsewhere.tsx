@@ -12,12 +12,12 @@ export function CheckElsewhere({ region, n, name, placement, query }: { region: 
     <p className="check-elsewhere">
       <span className="tag">Ad</span>
       {ebay ? (
-        <a className="btn ghost sm" href={ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={region} data-p={n} data-paid="1">
+        <a className="pbtn ebay" href={ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={region} data-p={n} data-paid="1">
           Check on eBay
         </a>
       ) : null}
       {amazon ? (
-        <a className="btn ghost sm" href={amazon} rel="sponsored nofollow noopener" target="_blank" data-buy="amazon" data-m={region} data-p={n} data-paid="1">
+        <a className="pbtn amazon" href={amazon} rel="sponsored nofollow noopener" target="_blank" data-buy="amazon" data-m={region} data-p={n} data-paid="1">
           Check on Amazon
         </a>
       ) : null}

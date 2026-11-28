@@ -1,6 +1,6 @@
 // The price table: every store that sells the set in this market, cheapest in stock first, each in its own currency, with when we
-// last read it. Stores first; eBay and Amazon follow as labelled ad rows with no price claimed (we do not invent one). The link text
-// is exactly "link" (owner's rule for every price table).
+// last read it. eBay and Amazon come FIRST with their own coloured buttons, as on RiftCompare (owner, 2026-11-28): labelled Ad, no
+// price claimed (we do not invent one), never "Cheapest". Store rows keep the link text "link" and stay sorted by price.
 import type { SetView } from "@/lib/data";
 import { amazonSearchUrl, ebaySearchUrl, storeUrl } from "@/lib/affiliate";
 import { money, REGION } from "@/lib/regions";
@@ -25,6 +25,36 @@ export function PriceTable({ v }: { v: SetView }) {
           </tr>
         </thead>
         <tbody>
+          {ebay ? (
+            <tr className="ad-row paid-ebay">
+              <td>
+                <span className="store">eBay</span> <span className="tag">Ad</span>
+              </td>
+              <td className="muted">See listings</td>
+              <td className="muted">New, Buy It Now</td>
+              <td className="muted">Live</td>
+              <td>
+                <a className="pbtn ebay" href={ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={v.region} data-p={v.set.n} data-paid="1">
+                  Check eBay
+                </a>
+              </td>
+            </tr>
+          ) : null}
+          {amazon ? (
+            <tr className="ad-row paid-amazon">
+              <td>
+                <span className="store">Amazon</span> <span className="tag">Ad</span>
+              </td>
+              <td className="muted">See price</td>
+              <td className="muted">On Amazon</td>
+              <td className="muted">Live</td>
+              <td>
+                <a className="pbtn amazon" href={amazon} rel="sponsored nofollow noopener" target="_blank" data-buy="amazon" data-m={v.region} data-p={v.set.n} data-paid="1">
+                  Check Amazon
+                </a>
+              </td>
+            </tr>
+          ) : null}
           {v.rows.map((r, i) => (
             <tr key={r.store.id} className={r.inStock ? undefined : "oos"}>
               <td>
@@ -38,42 +68,12 @@ export function PriceTable({ v }: { v: SetView }) {
                 <Ago iso={r.seen} />
               </td>
               <td>
-                <a href={storeUrl(r.url)} rel="nofollow noopener" target="_blank" data-buy={r.store.id} data-m={v.region} data-p={v.set.n} data-r={i + 1}>
+                <a className="pbtn store" href={storeUrl(r.url)} rel="nofollow noopener" target="_blank" data-buy={r.store.id} data-m={v.region} data-p={v.set.n} data-r={i + 1}>
                   link
                 </a>
               </td>
             </tr>
           ))}
-          {ebay ? (
-            <tr className="ad-row">
-              <td>
-                <span className="store">eBay</span> <span className="tag">Ad</span>
-              </td>
-              <td className="muted">See listings</td>
-              <td className="muted">New, Buy It Now</td>
-              <td className="muted">Live</td>
-              <td>
-                <a href={ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={v.region} data-p={v.set.n} data-paid="1">
-                  link
-                </a>
-              </td>
-            </tr>
-          ) : null}
-          {amazon ? (
-            <tr className="ad-row">
-              <td>
-                <span className="store">Amazon</span> <span className="tag">Ad</span>
-              </td>
-              <td className="muted">See price</td>
-              <td className="muted">—</td>
-              <td className="muted">Live</td>
-              <td>
-                <a href={amazon} rel="sponsored nofollow noopener" target="_blank" data-buy="amazon" data-m={v.region} data-p={v.set.n} data-paid="1">
-                  link
-                </a>
-              </td>
-            </tr>
-          ) : null}
         </tbody>
       </table>
     </div>

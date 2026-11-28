@@ -14,6 +14,7 @@ import { AddToCollection } from "@/components/member/Collection";
 import { TrackRecent } from "@/components/Recent";
 import { ShareButton } from "@/components/Share";
 import { storeUrl } from "@/lib/affiliate";
+import { PromoCard } from "@/components/Promos";
 import { themeColor } from "@/lib/themes";
 
 function load(slug: string, region: Region): SetView {
@@ -194,6 +195,7 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
         </div>
       </div>
 
+      <div id="promo-ctx" data-n={set.n} data-name={set.name} hidden />
       <h2>Prices in {R.name}</h2>
       <PriceTable v={v} />
 
@@ -275,6 +277,7 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
         })}
       </ul>
       <PriceChart points={pts} region={region} rrp={v.rrp} />
+      <PromoCard region={region} placement="set-mid" n={set.n} name={set.name} wide />
 
       {elsewhere.length ? (
         <>
@@ -305,6 +308,8 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
         </>
       ) : null}
 
+      <PromoCard region={region} placement="set-theme" theme={set.theme} wide />
+
       <h2>Questions</h2>
       <div className="faq">
         {faq.map(([q, a]) => (
@@ -318,7 +323,7 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
       {related.length ? (
         <>
           <h2>More {set.theme} sets</h2>
-          <SetGrid items={related} />
+          <SetGrid items={related} theme={set.theme} promo="set-related" />
         </>
       ) : null}
       {v.bestRow ? (
