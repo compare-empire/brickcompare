@@ -1,0 +1,878 @@
+[
+ {
+  "id": "own-cherrycollectables",
+  "name": "Cherry Collectables",
+  "host": "www.cherrycollectables.com.au",
+  "region": "AU",
+  "currency": "AUD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 131,
+  "probedAt": "2026-11-28T10:31:41.356Z"
+ },
+ {
+  "id": "own-grailborne",
+  "name": "Grailborne",
+  "host": "grailborne.com.au",
+  "region": "AU",
+  "currency": "AUD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 19,
+  "probedAt": "2026-11-28T10:28:04.102Z"
+ },
+ {
+  "id": "own-hobbyexpertca",
+  "name": "Hobby Expert",
+  "host": "hobbyexpert.ca",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 235,
+  "probedAt": "2026-11-28T10:28:14.589Z"
+ },
+ {
+  "id": "own-acgamesonline",
+  "name": "A & C Games",
+  "host": "acgamesonline.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 224,
+  "probedAt": "2026-11-28T10:25:59.827Z"
+ },
+ {
+  "id": "own-blackknightgamesca",
+  "name": "Black Knight Games",
+  "host": "blackknightgames.ca",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 177,
+  "probedAt": "2026-11-28T10:26:25.097Z"
+ },
+ {
+  "id": "own-amazingstoriesgamesca",
+  "name": "Amazing Stories",
+  "host": "amazingstoriesgames.ca",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 149,
+  "probedAt": "2026-11-28T10:26:05.865Z"
+ },
+ {
+  "id": "own-hobbiesville",
+  "name": "Hobbiesville",
+  "host": "hobbiesville.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego",
+   "lego-star-wars",
+   "lego-disney"
+  ],
+  "sets": 136,
+  "probedAt": "2026-11-28T10:28:15.972Z"
+ },
+ {
+  "id": "own-bentogaming",
+  "name": "Bento Gaming",
+  "host": "bentogaming.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego-all"
+  ],
+  "sets": 97,
+  "probedAt": "2026-11-28T10:26:28.401Z"
+ },
+ {
+  "id": "own-shopverse",
+  "name": "Shopverse",
+  "host": "shopverse.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 93,
+  "probedAt": "2026-11-28T10:30:12.777Z"
+ },
+ {
+  "id": "own-nabemacollectibles",
+  "name": "Nabema Collectibles",
+  "host": "nabemacollectibles.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 75,
+  "probedAt": "2026-11-28T10:29:16.758Z"
+ },
+ {
+  "id": "own-tistaminis",
+  "name": "Tistaminis",
+  "host": "tistaminis.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 75,
+  "probedAt": "2026-11-28T10:30:54.780Z"
+ },
+ {
+  "id": "own-pvpshoppe",
+  "name": "PvP Shoppe",
+  "host": "pvpshoppe.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego",
+   "lego-technic",
+   "lego-retired"
+  ],
+  "sets": 68,
+  "probedAt": "2026-11-28T10:29:52.741Z"
+ },
+ {
+  "id": "own-manaloungeca",
+  "name": "Mana Lounge",
+  "host": "manalounge.ca",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "black-friday-lego",
+   "lego®-new-releases"
+  ],
+  "sets": 65,
+  "probedAt": "2026-11-28T10:28:59.984Z"
+ },
+ {
+  "id": "own-cardcastermyshopify",
+  "name": "Card Caster",
+  "host": "card-caster.myshopify.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego®-products"
+  ],
+  "sets": 49,
+  "probedAt": "2026-11-28T10:26:39.527Z"
+ },
+ {
+  "id": "own-cardcastergames",
+  "name": "Card Caster",
+  "host": "cardcastergames.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego®-products"
+  ],
+  "sets": 49,
+  "probedAt": "2026-11-28T10:26:43.224Z"
+ },
+ {
+  "id": "own-toysnowman",
+  "name": "Toy Snowman",
+  "host": "toysnowman.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 48,
+  "probedAt": "2026-11-28T10:31:00.323Z"
+ },
+ {
+  "id": "own-tcgandgames",
+  "name": "TCG and Games",
+  "host": "tcgandgames.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 38,
+  "probedAt": "2026-11-28T10:30:31.232Z"
+ },
+ {
+  "id": "own-cmdstoreca",
+  "name": "Cmdstore.ca",
+  "host": "cmdstore.ca",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego-authentic-sets-collectibles"
+  ],
+  "sets": 37,
+  "probedAt": "2026-11-28T10:26:58.904Z"
+ },
+ {
+  "id": "own-gameslandca",
+  "name": "GamesLand Canada",
+  "host": "gamesland.ca",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego®"
+  ],
+  "sets": 36,
+  "probedAt": "2026-11-28T10:27:53.159Z"
+ },
+ {
+  "id": "own-topshelfcoca",
+  "name": "Top Shelf Collection",
+  "host": "topshelfco.ca",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 31,
+  "probedAt": "2026-11-28T10:31:02.716Z"
+ },
+ {
+  "id": "own-exorgames",
+  "name": "Exor Games Charlottetown",
+  "host": "exorgames.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "all-lego-mega-construx"
+  ],
+  "sets": 20,
+  "probedAt": "2026-11-28T10:27:34.520Z"
+ },
+ {
+  "id": "own-trinityhobby",
+  "name": "Trinity Hobby",
+  "host": "trinityhobby.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 17,
+  "probedAt": "2026-11-28T10:31:05.021Z"
+ },
+ {
+  "id": "own-cartessportivesrivesud",
+  "name": "Cartes Sportives Rive Sud",
+  "host": "cartessportivesrivesud.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 14,
+  "probedAt": "2026-11-28T10:26:56.290Z"
+ },
+ {
+  "id": "own-ptccollectibles",
+  "name": "PTC Collectibles",
+  "host": "ptccollectibles.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 14,
+  "probedAt": "2026-11-28T10:29:48.703Z"
+ },
+ {
+  "id": "own-danireon",
+  "name": "Danireon Cards & Games",
+  "host": "danireon.com",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 13,
+  "probedAt": "2026-11-28T10:27:09.916Z"
+ },
+ {
+  "id": "own-multiversca",
+  "name": "Multivers",
+  "host": "multivers.ca",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego®"
+  ],
+  "sets": 13,
+  "probedAt": "2026-11-28T10:29:13.708Z"
+ },
+ {
+  "id": "own-2ttoysnl",
+  "name": "Labyrinth 2TTOYS | Official LEGO shop",
+  "host": "2ttoys.nl",
+  "region": "EU",
+  "currency": "EUR",
+  "collections": [
+   "alle-lego-sets-ooit-uitgebracht",
+   "leverbare-lego-sets",
+   "0-tot-50-lego-steentjes"
+  ],
+  "sets": 481,
+  "probedAt": "2026-11-28T10:25:59.572Z"
+ },
+ {
+  "id": "own-collectorexpertde",
+  "name": "Collector Expert",
+  "host": "collector-expert.de",
+  "region": "EU",
+  "currency": "EUR",
+  "collections": [
+   "alle-lego-sets",
+   "lego-eol-sets",
+   "lego-sale"
+  ],
+  "sets": 317,
+  "probedAt": "2026-11-28T10:27:05.103Z"
+ },
+ {
+  "id": "own-peeronlinede",
+  "name": "Peer's Online-Shop",
+  "host": "www.peer-online.de",
+  "region": "EU",
+  "currency": "EUR",
+  "collections": [
+   "lego",
+   "kindertag",
+   "7-8-jahre"
+  ],
+  "sets": 239,
+  "probedAt": "2026-11-28T10:32:28.404Z"
+ },
+ {
+  "id": "own-tradingtoysde",
+  "name": "www.Tradingtoys.de",
+  "host": "www.tradingtoys.de",
+  "region": "EU",
+  "currency": "EUR",
+  "collections": [
+   "online-spielzeugladen-lego-playmobil-pokemon",
+   "lego-sets-figuren-star-wars-harry-potter-ninjago-batman",
+   "spielzeug-spielwaren-kaufen-lego-duplo-pokemon"
+  ],
+  "sets": 183,
+  "probedAt": "2026-11-28T10:32:48.317Z"
+ },
+ {
+  "id": "own-daansshop",
+  "name": "Daans Shop Berkel",
+  "host": "daansshop.com",
+  "region": "EU",
+  "currency": "EUR",
+  "collections": [
+   "lego"
+  ],
+  "sets": 152,
+  "probedAt": "2026-11-28T10:27:10.471Z"
+ },
+ {
+  "id": "own-dadiemattonciniit",
+  "name": "Dadi e Mattoncini",
+  "host": "dadiemattoncini.it",
+  "region": "EU",
+  "currency": "EUR",
+  "collections": [
+   "black-friday-lego",
+   "calendari-dellavvento-lego"
+  ],
+  "sets": 131,
+  "probedAt": "2026-11-28T10:27:11.508Z"
+ },
+ {
+  "id": "own-toytreasure",
+  "name": "Toy Treasure",
+  "host": "toy-treasure.com",
+  "region": "EU",
+  "currency": "EUR",
+  "collections": [
+   "lego"
+  ],
+  "sets": 117,
+  "probedAt": "2026-11-28T10:30:58.794Z"
+ },
+ {
+  "id": "own-brickznmoremyshopify",
+  "name": "Brickznmore",
+  "host": "brickznmore.myshopify.com",
+  "region": "EU",
+  "currency": "EUR",
+  "collections": [
+   "lego-star-wars",
+   "lego-jurassic-world",
+   "lego-harry-potter"
+  ],
+  "sets": 113,
+  "probedAt": "2026-11-28T10:26:36.716Z"
+ },
+ {
+  "id": "own-gamestimeaversa",
+  "name": "Games Time Aversa",
+  "host": "gamestimeaversa.com",
+  "region": "EU",
+  "currency": "EUR",
+  "collections": [
+   "lego"
+  ],
+  "sets": 65,
+  "probedAt": "2026-11-28T10:27:54.137Z"
+ },
+ {
+  "id": "own-mcgillicuddystoyshopie",
+  "name": "McGillicuddy's Toy Shop",
+  "host": "mcgillicuddystoyshop.ie",
+  "region": "EU",
+  "currency": "EUR",
+  "collections": [
+   "lego",
+   "lego-advent-calendar"
+  ],
+  "sets": 61,
+  "probedAt": "2026-11-28T10:29:03.095Z"
+ },
+ {
+  "id": "own-bsastoreit",
+  "name": "BSA Carte Collezionabili",
+  "host": "bsastore.it",
+  "region": "EU",
+  "currency": "EUR",
+  "collections": [
+   "lego"
+  ],
+  "sets": 38,
+  "probedAt": "2026-11-28T10:26:34.633Z"
+ },
+ {
+  "id": "own-cardverseit",
+  "name": "Cardverse",
+  "host": "cardverse.it",
+  "region": "EU",
+  "currency": "EUR",
+  "collections": [
+   "lego"
+  ],
+  "sets": 16,
+  "probedAt": "2026-11-28T10:26:50.923Z"
+ },
+ {
+  "id": "own-playmaniacde",
+  "name": "Play-Maniac",
+  "host": "play-maniac.de",
+  "region": "EU",
+  "currency": "EUR",
+  "collections": [
+   "lego"
+  ],
+  "sets": 14,
+  "probedAt": "2026-11-28T10:29:39.365Z"
+ },
+ {
+  "id": "own-totalcards",
+  "name": "Total Cards",
+  "host": "totalcards.net",
+  "region": "UK",
+  "currency": "GBP",
+  "collections": [
+   "lego"
+  ],
+  "sets": 196,
+  "probedAt": "2026-11-28T10:30:59.233Z"
+ },
+ {
+  "id": "own-infinitycollectables",
+  "name": "Infinity Collectables",
+  "host": "infinitycollectables.com",
+  "region": "UK",
+  "currency": "GBP",
+  "collections": [
+   "lego"
+  ],
+  "sets": 188,
+  "probedAt": "2026-11-28T10:28:22.308Z"
+ },
+ {
+  "id": "own-gatesgardencentre",
+  "name": "Gates Garden Centre",
+  "host": "www.gatesgardencentre.co.uk",
+  "region": "UK",
+  "currency": "GBP",
+  "collections": [
+   "lego"
+  ],
+  "sets": 94,
+  "probedAt": "2026-11-28T10:32:01.048Z"
+ },
+ {
+  "id": "own-hokeypokegames",
+  "name": "Hokey Poke Games",
+  "host": "hokeypokegames.co.uk",
+  "region": "UK",
+  "currency": "GBP",
+  "collections": [
+   "lego"
+  ],
+  "sets": 37,
+  "probedAt": "2026-11-28T10:28:15.481Z"
+ },
+ {
+  "id": "own-booghe",
+  "name": "Booghe",
+  "host": "booghe.co.uk",
+  "region": "UK",
+  "currency": "GBP",
+  "collections": [
+   "lego"
+  ],
+  "sets": 22,
+  "probedAt": "2026-11-28T10:26:29.989Z"
+ },
+ {
+  "id": "own-boardgame",
+  "name": "Zatu Games",
+  "host": "www.board-game.co.uk",
+  "region": "UK",
+  "currency": "GBP",
+  "collections": [
+   "lego"
+  ],
+  "sets": 18,
+  "probedAt": "2026-11-28T10:31:34.285Z"
+ },
+ {
+  "id": "own-puzzledgamer",
+  "name": "Puzzled Gamer",
+  "host": "puzzledgamer.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego",
+   "lego-city",
+   "lego-star-wars-tm"
+  ],
+  "sets": 301,
+  "probedAt": "2026-11-28T10:29:52.525Z"
+ },
+ {
+  "id": "own-cosmicdestroyers",
+  "name": "Cosmic Destroyer’s Collectibles",
+  "host": "cosmicdestroyers.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego",
+   "lego-star-wars",
+   "lego-icons"
+  ],
+  "sets": 247,
+  "probedAt": "2026-11-28T10:27:08.953Z"
+ },
+ {
+  "id": "own-usagundamstore",
+  "name": "USA Gundam Store",
+  "host": "www.usagundamstore.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 244,
+  "probedAt": "2026-11-28T10:32:47.227Z"
+ },
+ {
+  "id": "own-atlantiscomics",
+  "name": "Atlantis Games & Comics",
+  "host": "atlantis-comics.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 238,
+  "probedAt": "2026-11-28T10:26:14.068Z"
+ },
+ {
+  "id": "own-joshscards",
+  "name": "Josh's Cards",
+  "host": "joshscards.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 238,
+  "probedAt": "2026-11-28T10:28:29.064Z"
+ },
+ {
+  "id": "own-flipsidegaming",
+  "name": "Flipside Gaming",
+  "host": "flipsidegaming.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 237,
+  "probedAt": "2026-11-28T10:27:40.191Z"
+ },
+ {
+  "id": "own-redraccoongames",
+  "name": "Red Raccoon Games",
+  "host": "redraccoongames.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 183,
+  "probedAt": "2026-11-28T10:29:55.155Z"
+ },
+ {
+  "id": "own-toynk",
+  "name": "Toynk Toys",
+  "host": "www.toynk.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 127,
+  "probedAt": "2026-11-28T10:32:44.215Z"
+ },
+ {
+  "id": "own-brickandboardgames",
+  "name": "Brick & Board Games and Cards",
+  "host": "brickandboardgames.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 115,
+  "probedAt": "2026-11-28T10:26:33.298Z"
+ },
+ {
+  "id": "own-lthobbies",
+  "name": "L.T.’s Hobbies & Games",
+  "host": "www.lthobbies.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 110,
+  "probedAt": "2026-11-28T10:32:17.432Z"
+ },
+ {
+  "id": "own-collectorstore",
+  "name": "Collector Store LLC",
+  "host": "collectorstore.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 108,
+  "probedAt": "2026-11-28T10:27:04.585Z"
+ },
+ {
+  "id": "own-gamersguildaz",
+  "name": "Gamers Guild AZ",
+  "host": "gamersguildaz.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 106,
+  "probedAt": "2026-11-28T10:27:50.402Z"
+ },
+ {
+  "id": "own-gamersguildusa",
+  "name": "Gamers Guild AZ",
+  "host": "gamersguildusa.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 106,
+  "probedAt": "2026-11-28T10:27:50.465Z"
+ },
+ {
+  "id": "own-galactictoys",
+  "name": "Galactic Toys & Collectibles",
+  "host": "galactictoys.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "blokees-lego-sets"
+  ],
+  "sets": 105,
+  "probedAt": "2026-11-28T10:27:43.787Z"
+ },
+ {
+  "id": "own-bamgoodbricks",
+  "name": "BAM Good Bricks",
+  "host": "bamgoodbricks.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "new-lego-sets",
+   "lego-polybag"
+  ],
+  "sets": 82,
+  "probedAt": "2026-11-28T10:26:21.501Z"
+ },
+ {
+  "id": "own-rocketcitytoys",
+  "name": "Rocket City Toys",
+  "host": "rocketcitytoys.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego-building-toys",
+   "lego-free-shipping"
+  ],
+  "sets": 67,
+  "probedAt": "2026-11-28T10:30:01.101Z"
+ },
+ {
+  "id": "own-millenniumgames",
+  "name": "Millennium Games",
+  "host": "shop.millenniumgames.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego",
+   "lego-classic"
+  ],
+  "sets": 67,
+  "probedAt": "2026-11-28T10:30:10.469Z"
+ },
+ {
+  "id": "own-dxgamesllc",
+  "name": "Dx Games & More",
+  "host": "dxgamesllc.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 58,
+  "probedAt": "2026-11-28T10:27:29.128Z"
+ },
+ {
+  "id": "own-kollectkorner",
+  "name": "Kollect Korner",
+  "host": "www.kollectkorner.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 45,
+  "probedAt": "2026-11-28T10:32:13.830Z"
+ },
+ {
+  "id": "own-baxtersrealm",
+  "name": "Baxter's Game Store",
+  "host": "baxtersrealm.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 40,
+  "probedAt": "2026-11-28T10:26:20.582Z"
+ },
+ {
+  "id": "own-j2games",
+  "name": "J2Games",
+  "host": "j2games.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 26,
+  "probedAt": "2026-11-28T10:28:24.728Z"
+ },
+ {
+  "id": "own-robohunters",
+  "name": "Robo Hunters",
+  "host": "robohunters.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 26,
+  "probedAt": "2026-11-28T10:30:00.569Z"
+ },
+ {
+  "id": "own-minmaxgames",
+  "name": "MinMaxGames",
+  "host": "minmaxgames.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 21,
+  "probedAt": "2026-11-28T10:29:07.373Z"
+ },
+ {
+  "id": "own-toynadoalley",
+  "name": "toynadoalley.com",
+  "host": "toynadoalley.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 21,
+  "probedAt": "2026-11-28T10:30:59.360Z"
+ },
+ {
+  "id": "own-gamersngeeks",
+  "name": "Gamers N Geeks",
+  "host": "gamersngeeks.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 13,
+  "probedAt": "2026-11-28T10:27:51.587Z"
+ },
+ {
+  "id": "own-sweetsandgeeks",
+  "name": "Sweets and Geeks",
+  "host": "sweetsandgeeks.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 12,
+  "probedAt": "2026-11-28T10:30:27.606Z"
+ }
+]
