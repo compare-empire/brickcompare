@@ -118,15 +118,13 @@ async function probe() {
   const byHost = new Map(prev.map((s) => [s.host, s]));
   for (const s of found) byHost.set(s.host, s);
   const ids = new Set<string>();
-  // Mirrors count once: a shop's *.myshopify.com twin, and two hosts with the same name and the same number of sets.
+  // Mirrors count once: a shop's *.myshopify.com twin, or two hosts of one market with the same shop name.
   const seenShop = new Set<string>();
   const ranked = [...byHost.values()].sort((a, b) => Number(a.host.endsWith(".myshopify.com")) - Number(b.host.endsWith(".myshopify.com")));
   const deduped = ranked.filter((s) => {
     const k = `${s.region}:${s.name.toLowerCase().replace(/[^a-z0-9]/g, "")}`;
-    const k2 = `${s.region}:${s.sets}:${s.collections.join(",")}`;
-    if (seenShop.has(k) || seenShop.has(k2)) return false;
+    if (seenShop.has(k)) return false;
     seenShop.add(k);
-    seenShop.add(k2);
     return true;
   });
   const out = deduped
