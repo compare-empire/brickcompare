@@ -64,3 +64,19 @@ the top part under the nav bar". Then: "where are the quickview opens?"
 - Quick view (DexCompare's): every set card has a Quick view button; `/api/quick/<market>/<set>` (CDN-cached six hours) gives
   the rows. The card is now a div holding the link and the button (a button inside a link is invalid HTML).
 - buy_click carries `surface` (strip, popup, quick, grid, home-1…, table) so the dashboard can tell which placement earns.
+
+## 2026-11-28: Amazon stays within its Operating Agreement; the audit's fixes
+
+The family's Amazon rule (2026-11-02, Amazon's "Operating Agreement: Top Dos and Don'ts", sent by the owner) holds here too, so
+the "promos everywhere" ask is met with eBay wherever Amazon is not allowed: Amazon links only to one named set (a search for its
+set number, `amazonSearchUrl` refuses anything else), never in an overlay (no Amazon in the quick view or the corner pop-up),
+never a category or typed-word search (the strip, the general and theme tiles and the search page are eBay only), not in Amazon's
+own orange (our charcoal), and the footer carries Amazon's Associates statement and trademark line. `tests/core.test.ts` pins it.
+Breaking it risks the Associates account every site shares.
+
+Audit against Rift and Dex (another thread, owner's "implement all of this"): the season bar (`lib/sale.ts`, `SaleBar.tsx`:
+Cyber Weekend until the US Cyber Monday ends, then Christmas, last orders, after Christmas, New Year, deals; our own count of
+sets under RRP and eBay's own Deals page as an ad), the shortlist with its best basket (`Shortlist.tsx`, `/shortlist`, this
+browser only), Penny under the home search, the Santa hat until 27 December, `/list-your-store` (email, with the backlink ask),
+`/our-sites` (the side away from the card sites), a GA4 hook that stays off until `NEXT_PUBLIC_GA4_ID` is set, the amber age
+past 12 hours, a jump to the prices on phones, and a set-coverage check in the ops monitor.
