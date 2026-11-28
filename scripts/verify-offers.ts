@@ -7,6 +7,7 @@
 //   VERIFY_SAMPLE=50           random sets per region whose cheapest in-stock row is checked
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
 import { politeGet } from "./polite-http";
+import { parseBestBuy } from "./bigbox";
 
 interface Row { s: string; p: number; st: boolean; u: string; t?: string }
 interface PriceFile { stores: Record<string, { name: string; host: string }>; sets: Record<string, { o: Row[] }> }
@@ -42,6 +43,17 @@ async function readLive(url: string, set: string, region: string): Promise<Omit<
     } catch {
       return { verdict: "unread", note: "not json" };
     }
+  }
+  // Best Buy: its own search page for the set number, the same customer price and add-to-cart state the import reads.
+  const bb = /^https:\/\/www\.bestbuy\.com\/product\/.*\/sku\/(\d+)$/.exec(clean);
+  if (bb) {
+    const r = await politeGet(`https://www.bestbuy.com/site/searchpage.jsp?st=lego+${set}`);
+    if ("refused" in r) return { verdict: "unread", note: r.refused };
+    if (r.status !== 200) return { verdict: "unread", note: `http ${r.status}` };
+    const hit = parseBestBuy(r.text).find((l) => l.u.endsWith(`/sku/${bb[1]}`));
+    if (!hit) return { verdict: "unread", note: "not on the search page" };
+    if (hit.n !== set) return { verdict: "wrong-set", live: hit.p, liveStock: hit.st, note: hit.n };
+    return { verdict: "ok", live: hit.p, liveStock: hit.st };
   }
   const r = await politeGet(clean);
   if ("refused" in r) return { verdict: "unread", note: r.refused };
