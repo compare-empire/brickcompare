@@ -1,0 +1,111 @@
+"use client";
+import { useEffect, useState } from "react";
+import { codeFromHash, emailSignInLink, readMember, signInWithCode, writeMember, type Member } from "@/lib/member";
+
+export function useMember(): Member | null | undefined {
+  const [m, set] = useState<Member | null | undefined>(undefined);
+  useEffect(() => {
+    set(readMember());
+    const on = () => set(readMember());
+    window.addEventListener("storage", on);
+    window.addEventListener("brick-member", on);
+    return () => {
+      window.removeEventListener("storage", on);
+      window.removeEventListener("brick-member", on);
+    };
+  }, []);
+  return m;
+}
+
+export function SignInForm({ compact }: { compact?: boolean }) {
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  return (
+    <form
+      className={compact ? "signin compact" : "signin"}
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setBusy(true);
+        const r = await emailSignInLink(email.trim());
+        setBusy(false);
+        setMsg({ ok: r.ok, text: r.message });
+      }}
+    >
+      <label htmlFor="signin-email">Your email</label>
+      <div className="row">
+        <input id="signin-email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+        <button type="submit" className="btn" disabled={busy}>
+          {busy ? "Sending…" : "Email me a sign-in link"}
+        </button>
+      </div>
+      {msg ? <p className={msg.ok ? "ok" : "err"}>{msg.text}</p> : <p className="muted small">No password. We email you a link that works for 20 minutes.</p>}
+    </form>
+  );
+}
+
+export function AccountPanel() {
+  const m = useMember();
+  if (m === undefined) return <div aria-busy="true" style={{ minHeight: "12rem" }} />;
+  if (!m)
+    return (
+      <div className="card pad">
+        <h1>Sign in</h1>
+        <p>Sign in to keep your collection on every device, and to get price-drop and back-in-stock emails without confirming each one.</p>
+        <SignInForm />
+      </div>
+    );
+  return (
+    <div className="card pad">
+      <h1>My account</h1>
+      <p className="muted">{m.who ? `Signed in as ${m.who}` : "Signed in"}</p>
+      <ul className="stack">
+        <li>
+          <a className="btn" href="/collection">
+            My collection
+          </a>
+        </li>
+        <li>
+          <a className="btn ghost" href="/watches">
+            My price alerts
+          </a>
+        </li>
+      </ul>
+      <button
+        type="button"
+        className="linkish"
+        onClick={() => {
+          writeMember(null);
+          window.dispatchEvent(new Event("brick-member"));
+        }}
+      >
+        Sign out
+      </button>
+    </div>
+  );
+}
+
+export function VerifyLink() {
+  const [state, set] = useState<"working" | "ok" | "err">("working");
+  const [msg, setMsg] = useState("");
+  useEffect(() => {
+    const code = codeFromHash(location.hash);
+    history.replaceState(null, "", location.pathname);
+    if (!code) {
+      set("err");
+      setMsg("This link is missing its code. Ask for a new one.");
+      return;
+    }
+    signInWithCode(code).then((r) => {
+      if (r.ok) {
+        set("ok");
+        window.dispatchEvent(new Event("brick-member"));
+        setTimeout(() => location.replace("/collection"), 800);
+      } else {
+        set("err");
+        setMsg(r.message);
+      }
+    });
+  }, []);
+  return <p className={state === "err" ? "err" : undefined}>{state === "working" ? "Signing you in…" : state === "ok" ? "Signed in. Taking you to your collection…" : msg}</p>;
+}

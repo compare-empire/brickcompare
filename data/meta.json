@@ -1,0 +1,297 @@
+{
+ "updatedAt": "2026-11-28T09:27:03.585Z",
+ "catalog": {
+  "sets": 15658,
+  "minifigs": 15559
+ },
+ "regions": {
+  "US": {
+   "sets": 512,
+   "setsWithTwoStores": 70,
+   "stores": 5,
+   "refused": [],
+   "storesRead": {
+    "us-optaylors": {
+     "at": "2026-11-28T02:22:23.031Z",
+     "offers": 283,
+     "taken": 283
+    },
+    "us-timbuktoys": {
+     "at": "2026-11-28T02:24:23.581Z",
+     "offers": 143,
+     "taken": 143
+    },
+    "us-timelesstoyschicago": {
+     "at": "2026-11-28T02:24:34.089Z",
+     "offers": 113,
+     "taken": 113
+    },
+    "us-toysrus": {
+     "at": "2026-11-28T02:24:49.824Z",
+     "offers": 41,
+     "taken": 39
+    }
+   },
+   "lego": {
+    "updatedAt": "2026-11-28T09:12:00.000Z",
+    "listings": 20,
+    "run": {
+     "mode": "probe",
+     "pages": 1,
+     "listings": 20,
+     "at": "2026-11-28T09:12:00.000Z"
+    }
+   },
+   "backfilledDays": 0
+  },
+  "AU": {
+   "sets": 2868,
+   "setsWithTwoStores": 698,
+   "stores": 16,
+   "refused": [],
+   "storesRead": {
+    "brickbuilder": {
+     "at": "2026-11-28T02:00:45.524Z",
+     "offers": 569,
+     "taken": 569
+    },
+    "brickresales": {
+     "at": "2026-11-28T02:01:31.459Z",
+     "offers": 681,
+     "taken": 680
+    },
+    "brickville": {
+     "at": "2026-11-28T02:01:00.882Z",
+     "offers": 821,
+     "taken": 796
+    },
+    "discounttoyco": {
+     "at": "2026-11-28T02:02:59.813Z",
+     "offers": 587,
+     "taken": 587
+    },
+    "hobbyco": {
+     "at": "2026-11-28T02:04:11.998Z",
+     "offers": 779,
+     "taken": 778
+    },
+    "hobbywarehouse": {
+     "at": "2026-11-28T02:04:14.513Z",
+     "offers": 91,
+     "taken": 91
+    },
+    "kidstuff": {
+     "at": "2026-11-28T02:04:32.140Z",
+     "offers": 215,
+     "taken": 215
+    },
+    "theplayroom": {
+     "at": "2026-11-28T02:09:37.178Z",
+     "offers": 690,
+     "taken": 687
+    },
+    "toottoottoys": {
+     "at": "2026-11-28T02:10:51.117Z",
+     "offers": 224,
+     "taken": 224
+    },
+    "toybricks": {
+     "at": "2026-11-28T02:11:48.199Z",
+     "offers": 214,
+     "taken": 214
+    },
+    "toysrus": {
+     "at": "2026-11-28T02:11:13.856Z",
+     "offers": 400,
+     "taken": 400
+    },
+    "toyworld": {
+     "at": "2026-11-28T02:11:18.619Z",
+     "offers": 767,
+     "taken": 766
+    },
+    "toyworldbendigo": {
+     "at": "2026-11-28T02:11:56.095Z",
+     "offers": 581,
+     "taken": 581
+    },
+    "toyworldfrankston": {
+     "at": "2026-11-28T02:12:35.270Z",
+     "offers": 1274,
+     "taken": 1274
+    },
+    "toyworldwarrnambool": {
+     "at": "2026-11-28T02:12:35.214Z",
+     "offers": 362,
+     "taken": 362
+    }
+   },
+   "lego": {
+    "updatedAt": "2026-11-28T09:12:00.000Z",
+    "listings": 20,
+    "run": {
+     "mode": "probe",
+     "pages": 1,
+     "listings": 20,
+     "at": "2026-11-28T09:12:00.000Z"
+    }
+   },
+   "backfilledDays": 0
+  },
+  "UK": {
+   "sets": 2130,
+   "setsWithTwoStores": 672,
+   "stores": 18,
+   "refused": [],
+   "storesRead": {
+    "uk-ajtoys": {
+     "at": "2026-11-28T02:25:38.128Z",
+     "offers": 656,
+     "taken": 656
+    },
+    "uk-barndawg": {
+     "at": "2026-11-28T02:27:58.992Z",
+     "offers": 68,
+     "taken": 68
+    },
+    "uk-birminghammuseums": {
+     "at": "2026-11-28T02:28:23.753Z",
+     "offers": 158,
+     "taken": 158
+    },
+    "uk-brickabrac": {
+     "at": "2026-11-28T02:29:49.767Z",
+     "offers": 571,
+     "taken": 560
+    },
+    "uk-brickbin": {
+     "at": "2026-11-28T02:29:51.171Z",
+     "offers": 118,
+     "taken": 118
+    },
+    "uk-bricksandbits": {
+     "at": "2026-11-28T02:30:03.688Z",
+     "offers": 69,
+     "taken": 69
+    },
+    "uk-brickshack": {
+     "at": "2026-11-28T02:30:05.282Z",
+     "offers": 259,
+     "taken": 259
+    },
+    "uk-fenwick": {
+     "at": "2026-11-28T02:35:25.620Z",
+     "offers": 50,
+     "taken": 50
+    },
+    "uk-hadleybricks": {
+     "at": "2026-11-28T02:35:28.113Z",
+     "offers": 735,
+     "taken": 735
+    },
+    "uk-hamleys": {
+     "at": "2026-11-28T02:35:26.671Z",
+     "offers": 326,
+     "taken": 325
+    },
+    "uk-moonstoystore": {
+     "at": "2026-11-28T02:38:56.611Z",
+     "offers": 392,
+     "taken": 391
+    },
+    "uk-samturner": {
+     "at": "2026-11-28T02:42:58.592Z",
+     "offers": 348,
+     "taken": 347
+    },
+    "uk-starlings": {
+     "at": "2026-11-28T02:42:51.017Z",
+     "offers": 329,
+     "taken": 329
+    },
+    "uk-toybarnhaus": {
+     "at": "2026-11-28T02:43:36.809Z",
+     "offers": 209,
+     "taken": 209
+    },
+    "uk-toysntuck": {
+     "at": "2026-11-28T02:44:19.118Z",
+     "offers": 830,
+     "taken": 827
+    },
+    "uk-toystreet": {
+     "at": "2026-11-28T02:44:15.023Z",
+     "offers": 325,
+     "taken": 325
+    },
+    "uk-truetoys": {
+     "at": "2026-11-28T02:44:17.542Z",
+     "offers": 540,
+     "taken": 540
+    },
+    "uk-zatu": {
+     "at": "2026-11-28T02:44:56.388Z",
+     "offers": 199,
+     "taken": 199
+    }
+   },
+   "lego": {
+    "updatedAt": null,
+    "listings": 0,
+    "run": null
+   },
+   "backfilledDays": 0
+  },
+  "CA": {
+   "sets": 83,
+   "setsWithTwoStores": 0,
+   "stores": 1,
+   "refused": [],
+   "storesRead": {
+    "ca-mastermind": {
+     "at": "2026-11-28T02:46:13.483Z",
+     "offers": 83,
+     "taken": 83
+    }
+   },
+   "lego": {
+    "updatedAt": null,
+    "listings": 0,
+    "run": null
+   },
+   "backfilledDays": 0
+  },
+  "EU": {
+   "sets": 0,
+   "setsWithTwoStores": 0,
+   "stores": 0,
+   "refused": [],
+   "storesRead": {},
+   "lego": {
+    "updatedAt": null,
+    "listings": 0,
+    "run": null
+   },
+   "backfilledDays": 0
+  },
+  "SG": {
+   "sets": 444,
+   "setsWithTwoStores": 0,
+   "stores": 1,
+   "refused": [],
+   "storesRead": {
+    "sg-metro": {
+     "at": "2026-11-28T02:48:43.093Z",
+     "offers": 444,
+     "taken": 444
+    }
+   },
+   "lego": {
+    "updatedAt": null,
+    "listings": 0,
+    "run": null
+   },
+   "backfilledDays": 0
+  }
+ }
+}

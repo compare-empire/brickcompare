@@ -1,0 +1,81 @@
+// The price table: every store that sells the set in this market, cheapest in stock first, each in its own currency, with when we
+// last read it. Stores first; eBay and Amazon follow as labelled ad rows with no price claimed (we do not invent one). The link text
+// is exactly "link" (owner's rule for every price table).
+import type { SetView } from "@/lib/data";
+import { amazonSearchUrl, ebaySearchUrl, storeUrl } from "@/lib/affiliate";
+import { money, REGION } from "@/lib/regions";
+import { Ago } from "./Ago";
+
+export function PriceTable({ v }: { v: SetView }) {
+  const ebay = ebaySearchUrl(v.region, v.set.n, v.set.name, "row");
+  const amazon = amazonSearchUrl(v.region, v.set.n, "row");
+  const cheapest = v.bestRow;
+  return (
+    <div className="table-wrap">
+      <table className="price-table">
+        <thead>
+          <tr>
+            <th scope="col">Store</th>
+            <th scope="col">Price ({REGION[v.region].currency})</th>
+            <th scope="col">Stock</th>
+            <th scope="col">Checked</th>
+            <th scope="col">
+              <span className="sr-only">Go to store</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {v.rows.map((r, i) => (
+            <tr key={r.store.id} className={r.inStock ? undefined : "oos"}>
+              <td>
+                <span className="store">{r.store.name}</span>
+                {r === cheapest ? <span className="badge save">Cheapest</span> : null}
+                {r.isLego && v.rrp && r.price === v.rrp ? <span className="tag">RRP</span> : null}
+              </td>
+              <td className="num">{money(r.price, v.region)}</td>
+              <td>{r.inStock ? (r.note && r.isLego ? r.note : "In stock") : "Out of stock"}</td>
+              <td className="muted">
+                <Ago iso={r.seen} />
+              </td>
+              <td>
+                <a href={storeUrl(r.url)} rel="nofollow noopener" target="_blank" data-buy={r.store.id} data-m={v.region} data-p={v.set.n} data-r={i + 1}>
+                  link
+                </a>
+              </td>
+            </tr>
+          ))}
+          {ebay ? (
+            <tr className="ad-row">
+              <td>
+                <span className="store">eBay</span> <span className="tag">Ad</span>
+              </td>
+              <td className="muted">See listings</td>
+              <td className="muted">New, Buy It Now</td>
+              <td className="muted">Live</td>
+              <td>
+                <a href={ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={v.region} data-p={v.set.n} data-paid="1">
+                  link
+                </a>
+              </td>
+            </tr>
+          ) : null}
+          {amazon ? (
+            <tr className="ad-row">
+              <td>
+                <span className="store">Amazon</span> <span className="tag">Ad</span>
+              </td>
+              <td className="muted">See price</td>
+              <td className="muted">—</td>
+              <td className="muted">Live</td>
+              <td>
+                <a href={amazon} rel="sponsored nofollow noopener" target="_blank" data-buy="amazon" data-m={v.region} data-p={v.set.n} data-paid="1">
+                  link
+                </a>
+              </td>
+            </tr>
+          ) : null}
+        </tbody>
+      </table>
+    </div>
+  );
+}

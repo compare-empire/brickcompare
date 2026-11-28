@@ -1,0 +1,74 @@
+name: Refresh prices
+# Twice a day, 12 h 10 min apart (the deploy gate's 12-hour minimum): Compare Empire's LEGO store reads (its morning run ends about
+# 02:45 UTC), LEGO.com's listings, the import, then one data commit. The morning run reads every LEGO.com theme page ("full"),
+# the evening run only the Retiring soon and New pages ("quick"). Rebrickable's catalogue is downloaded on the morning run.
+# The commit carries [deploy] only once the owner has turned releases on (repository variable RELEASES=on): until then the site
+# is checked on preview, never released to production (owner, 2026-11-28).
+on:
+  schedule:
+    - cron: "10 4 * * *"
+    - cron: "20 16 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "LEGO.com read: full or quick"
+        default: quick
+permissions:
+  contents: write
+concurrency:
+  group: brickcompare-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Specifxx/compareempiretake2
+          path: sister
+          sparse-checkout: |
+            data/lego
+            data/us/lego
+            data/uk/lego
+            data/ca/lego
+            data/sg/lego
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Mode
+        id: mode
+        run: |
+          m="${{ github.event.inputs.mode }}"
+          if [ -z "$m" ]; then if [ "$(date -u +%H)" -lt 12 ]; then m=full; else m=quick; fi; fi
+          echo "mode=$m" >> "$GITHUB_OUTPUT"
+      - name: Rebrickable catalogue (morning run)
+        if: steps.mode.outputs.mode == 'full'
+        run: |
+          mkdir -p data/cache/rebrickable
+          for f in themes sets minifigs inventories inventory_minifigs; do
+            curl -fsSL -A "BrickCompareBot/1.0 (+https://brickcompare.app/about)" -o data/cache/rebrickable/$f.csv.gz "https://cdn.rebrickable.com/media/downloads/$f.csv.gz"
+          done
+      - name: LEGO.com listings
+        run: npx tsx scripts/lego-com.ts ${{ steps.mode.outputs.mode }} || echo "::warning::LEGO.com read failed; the last 72 hours of listings are kept"
+      - name: Import
+        env:
+          SISTER_DIR: sister
+        run: npx tsx scripts/import.ts
+      - name: Tests
+        run: npm test
+      - name: Commit
+        env:
+          RELEASES: ${{ vars.RELEASES }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          marker=""; [ "$RELEASES" = "on" ] && marker=" [deploy]"
+          git commit -q -m "data: prices $(date -u +%Y-%m-%dT%H:%MZ)${marker}"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1

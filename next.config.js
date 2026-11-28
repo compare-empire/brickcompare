@@ -1,0 +1,32 @@
+/** @type {import('next').NextConfig} */
+// Cost rules (the family's, DECISIONS.md): every catalogue page is force-dynamic and Vercel's CDN keeps ONE copy per URL for six
+// hours, serving it stale for a day while one render refreshes it. No ISR write, no page prerendered at build, nothing reads the
+// request. The data ships with every function (outputFileTracingIncludes).
+const CDN = "public, s-maxage=21600, stale-while-revalidate=86400";
+const R = ":region(au|uk|ca|eu|sg)";
+const PAGES = ["/", "/set/:slug", "/retiring-soon", "/deals", "/themes", "/themes/:theme", "/minifigures", "/minifig/:id", "/search", "/sitemap.xml"];
+const CDN_PAGES = [...PAGES, ...PAGES.filter((p) => p !== "/sitemap.xml").map((p) => `/${R}${p === "/" ? "" : p}`)];
+
+module.exports = {
+  reactStrictMode: true,
+  poweredByHeader: false,
+  images: { unoptimized: true },
+  experimental: {
+    outputFileTracingIncludes: { "/**": ["./data/catalog/*.json", "./data/prices/*.json", "./data/history/**/*.json", "./data/meta.json"] },
+    outputFileTracingExcludes: { "/**": ["./data/cache/**", "./data/lego/**"] },
+  },
+  async redirects() {
+    // The shared alert service links "/{r}/set/…" with the market lowercased; the US is the root, so /us/… goes there.
+    return [{ source: "/us/:path*", destination: "/:path*", permanent: true }, { source: "/us", destination: "/", permanent: true }];
+  },
+  // The shared account and alert service on THIS site's own address: the browser's address bar never leaves the site.
+  async rewrites() {
+    return [{ source: "/account-service/alerts/:path(confirm|manage|unsubscribe)", destination: "https://riftcompare.com/api/sister-alerts/:path" }];
+  },
+  async headers() {
+    return [
+      ...CDN_PAGES.map((source) => ({ source, headers: [{ key: "Vercel-CDN-Cache-Control", value: CDN }] })),
+      { source: "/:path*", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }, { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" }] },
+    ];
+  },
+};

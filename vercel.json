@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true,
+      "preview": true,
+      "claude/*": false,
+      "claude/**": false
+    }
+  },
+  "framework": "nextjs",
+  "ignoreCommand": "bash scripts/vercel-ignore-build.sh"
+}

@@ -1,0 +1,93 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, statSync } from "fs";
+import { join } from "path";
+import { plausible, tooCheap } from "../src/lib/import/guards";
+import { parseListingPage, legoInStock, looksBlocked } from "../src/lib/import/lego-com";
+import { setNumberFromSlug, setSlug } from "../src/lib/themes";
+import { ebaySearchUrl, amazonSearchUrl, subId } from "../src/lib/affiliate";
+import { regionFromParam } from "../src/lib/regions";
+
+const o = (p: number, s = "a") => ({ s, p, st: true, u: "https://x", t: "2026-11-28T00:00:00Z" });
+
+test("prices far from RRP are refused, never kept", () => {
+  assert.deepEqual(plausible([o(10000), o(3000), o(30000)], 10000).map((x) => x.p), [10000]);
+  // no RRP: the median band applies only with 3+ stores
+  assert.equal(plausible([o(10000), o(100)], null).length, 2);
+  assert.deepEqual(plausible([o(10000), o(11000), o(100)], null).map((x) => x.p), [10000, 11000]);
+});
+
+test("a store whose shelf sits far under RRP is left out whole", () => {
+  assert.deepEqual([...tooCheap(new Map([["cheap", [0.5, 0.5, 0.55, 0.4, 0.5]], ["ok", [0.9, 1, 0.8, 0.95, 1]], ["few", [0.3]]]))], ["cheap"]);
+});
+
+test("LEGO.com listings: set codes only, list price is the RRP", () => {
+  const apollo = {
+    "SingleVariantProduct:75192": { productCode: "75192", name: "Millennium Falcon™", brandCategory: { name: "Star Wars™" }, slug: "millennium-falcon-75192", pdpPath: "/en-us/product/millennium-falcon-75192", primaryImage: "https://www.lego.com/x.png", variant: { __ref: "ProductVariant:1" } },
+    "ProductVariant:1": { attributes: { availabilityStatus: "E_AVAILABLE", pieceCount: 7541, featuredFlags: [{ key: "retiringSoon" }] }, price: { centAmount: 79999 }, listPrice: { centAmount: 84999 } },
+    "SingleVariantProduct:gift": { productCode: "GIFTCARD", variant: { __ref: "ProductVariant:1" } },
+  };
+  const html = `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { __APOLLO_STATE__: apollo } } })}</script>`;
+  const r = parseListingPage(html, "en-us");
+  assert.equal(r.length, 1);
+  assert.equal(r[0].rrp, 84999);
+  assert.equal(r[0].price, 79999);
+  assert.equal(r[0].name, "Millennium Falcon");
+  assert.equal(r[0].retiringSoon, true);
+  assert.ok(legoInStock("E_AVAILABLE") && !legoInStock("K_SOLD_OUT"));
+  assert.ok(looksBlocked(403, "") && looksBlocked(200, "<html>captcha</html>") && !looksBlocked(200, html));
+});
+
+test("set slugs lead with the number, so any slug for a number resolves", () => {
+  assert.equal(setSlug("75192", "Millennium Falcon"), "75192-millennium-falcon");
+  assert.equal(setNumberFromSlug("75192-millennium-falcon"), "75192");
+  assert.equal(setNumberFromSlug("75192"), "75192");
+  assert.equal(setNumberFromSlug("falcon"), null);
+});
+
+test("affiliate tags: one EPN campaign, brick-<market>-<placement>-<set>", () => {
+  const e = new URL(ebaySearchUrl("AU", "75192", "Millennium Falcon", "row")!);
+  assert.equal(e.hostname, "www.ebay.com.au");
+  assert.equal(e.searchParams.get("campid"), "5339155912");
+  assert.equal(e.searchParams.get("customid"), "brick-au-row-75192");
+  assert.equal(ebaySearchUrl("SG", "75192", "x", "row"), null);
+  assert.match(amazonSearchUrl("UK", "75192", "row")!, /tag=compareempi03-21/);
+  assert.equal(amazonSearchUrl("SG", "75192", "row"), null);
+  assert.equal(subId("US", "row", "10316"), "brick-us-row-10316");
+});
+
+test("only the five prefixed markets are region paths", () => {
+  assert.equal(regionFromParam("au"), "AU");
+  assert.equal(regionFromParam("us"), null);
+  assert.equal(regionFromParam("set"), null);
+});
+
+function walk(d: string): string[] {
+  return readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
+}
+
+test("cost rules: no ISR timer, no prerendering, no database, nothing reads the request", () => {
+  for (const f of walk("src")) {
+    if (!/\.tsx?$/.test(f)) continue;
+    const s = readFileSync(f, "utf8");
+    assert.doesNotMatch(s, /export const revalidate/, `${f}: no ISR timers`);
+    assert.doesNotMatch(s, /generateStaticParams/, `${f}: no prerendering`);
+    assert.doesNotMatch(s, /from ["'](next\/headers|@prisma\/client|pg|@neondatabase)/, `${f}: no request or database reads`);
+    assert.doesNotMatch(s, /adsbygoogle|googlesyndication|mediavine/i, `${f}: no display ads`);
+  }
+});
+
+test("every catalogue page has hreflang alternates", () => {
+  for (const f of walk("src/app").filter((x) => x.endsWith("page.tsx"))) {
+    const s = readFileSync(f, "utf8");
+    const viaView = /Metadata\(/.test(s) && /from "@\/views\//.test(s);
+    assert.ok(viaView || /Alternates\(/.test(s), `${f} sets alternates`);
+  }
+});
+
+test("price tables: the link text is exactly \"link\"", () => {
+  const s = readFileSync("src/components/PriceTable.tsx", "utf8");
+  const texts = [...s.matchAll(/<a [^>]*>\s*([^<{]+?)\s*<\/a>/g)].map((m) => m[1]);
+  assert.ok(texts.length >= 3);
+  for (const t of texts) assert.equal(t, "link");
+});
