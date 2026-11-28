@@ -22,8 +22,12 @@ interface LegoFile {
 
 async function listing(path: string, locale: string, into: Map<string, LegoListing>, now: string, counter: { pages: number }): Promise<string | null> {
   const seen = new Set<string>();
+  // LEGO.com's category pages take "?page=N&offset=0" (a bare "?page=N" can serve page 1 again, which ended the read after
+  // one page: 20 "Retiring soon" sets a market where LEGO lists far more). The bare form is the fallback.
+  let form = 0;
   for (let page = 1; page <= MAX_PAGES; page++) {
-    const r = await politeGet(`${BASE}${path}${page > 1 ? `?page=${page}` : ""}`);
+    const q = page === 1 ? "" : form === 0 ? `?page=${page}&offset=0` : `?page=${page}`;
+    const r = await politeGet(`${BASE}${path}${q}`);
     if ("refused" in r) return r.refused;
     if (looksBlocked(r.status, r.text)) {
       stopHost("www.lego.com", "challenge page");
@@ -42,7 +46,12 @@ async function listing(path: string, locale: string, into: Map<string, LegoListi
       // A set on two pages keeps the flags from either ("Retiring soon" is only set on its own page).
       into.set(code, { ...rest, retiringSoon: rest.retiringSoon || (prev?.t === now && prev.retiringSoon) || false, isNew: rest.isNew || (prev?.t === now && prev.isNew) || false, t: now });
     }
-    if (fresh === 0 || items.length < 18) break;
+    if (fresh === 0 && page === 2 && form === 0) {
+      form = 1;
+      page--;
+      continue;
+    }
+    if (fresh === 0 || items.length < 12) break;
   }
   return null;
 }
