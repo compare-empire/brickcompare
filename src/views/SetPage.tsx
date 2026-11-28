@@ -6,6 +6,7 @@ import { money, REGION, regionPath, REGIONS, type Region } from "@/lib/regions";
 import { jsonLd, regionAlternates } from "@/lib/seo";
 import { setNumberFromSlug, setSlug, themeSlug } from "@/lib/themes";
 import { PriceTable } from "@/components/PriceTable";
+import { CheckElsewhere } from "@/components/CheckElsewhere";
 import { PriceChart } from "@/components/PriceChart";
 import { SetGrid } from "@/components/SetCard";
 import { AlertForm } from "@/components/member/AlertForm";
@@ -141,6 +142,7 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
             {v.vsRrp != null && v.vsRrp >= 1 ? <span className="badge save">{v.vsRrp}% under RRP</span> : null}
             {v.retiringSoon ? <span className="badge retiring">Retiring soon</span> : null}
           </div>
+          <CheckElsewhere region={region} n={set.n} name={set.name} placement="hero" />
           <ul className="facts">
             <li>
               <span>Set number</span>

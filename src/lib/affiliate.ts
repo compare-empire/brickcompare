@@ -24,13 +24,13 @@ export function subId(region: Region, placement: string, set?: string): string {
 }
 
 /** A tagged eBay search for a set in the market's own eBay (new, Buy It Now), or null where EPN has no programme (Singapore). */
-export function ebaySearchUrl(region: Region, n: string, name: string, placement: string): string | null {
+export function ebaySearchUrl(region: Region, n: string, name: string, placement: string, query?: string): string | null {
   const host = REGION[region].ebayHost;
   const rot = EBAY_ROTATION[host.replace(/^www\./, "")];
   if (!rot) return null;
   const u = new URL(`https://${host}/sch/i.html`);
-  u.searchParams.set("_nkw", `LEGO ${n} ${name}`.slice(0, 80));
-  u.searchParams.set("LH_ItemCondition", "1000");
+  u.searchParams.set("_nkw", (query ?? `LEGO ${n} ${name}`).slice(0, 80));
+  if (!query) u.searchParams.set("LH_ItemCondition", "1000");
   u.searchParams.set("LH_BIN", "1");
   u.searchParams.set("mkevt", "1");
   u.searchParams.set("mkcid", "1");

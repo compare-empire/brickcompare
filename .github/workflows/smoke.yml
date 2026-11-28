@@ -1,0 +1,30 @@
+name: Live smoke test
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 5 * * *"
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --no-audit --no-fund
+      - name: Crawl the live site
+        run: npx tsx scripts/smoke.ts
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://brickcompare.app' }}
+      - name: Mobile speed (Lighthouse)
+        if: always()
+        run: |
+          for p in /set/75192-millennium-falcon /au/set/75192-millennium-falcon / /au; do
+            npx -y lighthouse@12.2.1 "${SITE_URL}${p}" --form-factor=mobile --only-categories=performance,seo,accessibility,best-practices --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=lh.json >/dev/null 2>&1 || { echo "$p lighthouse failed"; continue; }
+            node -e 'const r=require("./lh.json");const a=r.audits;const c=r.categories;console.log(process.argv[1], "perf",Math.round(c.performance.score*100),"seo",Math.round(c.seo.score*100),"a11y",Math.round(c.accessibility.score*100),"bp",Math.round(c["best-practices"].score*100),"| FCP",a["first-contentful-paint"].displayValue,"LCP",a["largest-contentful-paint"].displayValue,"TBT",a["total-blocking-time"].displayValue,"CLS",a["cumulative-layout-shift"].displayValue,"TTFB",a["server-response-time"].displayValue)' "$p"
+          done
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://brickcompare.app' }}
