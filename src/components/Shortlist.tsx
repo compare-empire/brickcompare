@@ -43,7 +43,7 @@ export function ShortlistButton({ n, m, name }: { n: string; m: Region; name: st
         write(on ? cur : [{ n, m, name }, ...cur]);
       }}
     >
-      {on ? "✓ On my shortlist" : "♡ Shortlist"}
+      {on ? "✓ On my shortlist" : "+ Shortlist"}
     </button>
   );
 }
@@ -80,7 +80,7 @@ export function ShortlistPage() {
   if (!items.length)
     return (
       <p>
-        Your shortlist is empty. Tap <b>♡ Shortlist</b> on any set page to save it here, then come back to see the cheapest way to buy
+        Your shortlist is empty. Tap <b>+ Shortlist</b> on any set page to save it here, then come back to see the cheapest way to buy
         them all.
       </p>
     );
