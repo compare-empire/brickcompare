@@ -1,6 +1,7 @@
 // The price table: every store that sells the set in this market, cheapest in stock first, each in its own currency, with when we
 // last read it. eBay and Amazon come FIRST with their own coloured buttons, as on RiftCompare (owner, 2026-11-28): labelled Ad,
-// never "Cheapest", outside the sort. eBay claims no price. Amazon (US) shows Amazon's own price with its time for at most 24
+// never "Cheapest", outside the sort. eBay claims no price of its own: its row shows OUR labelled typical-price estimate
+// (lib/estimate.ts, owner 2026-11-29), never eBay's. Amazon (US) shows Amazon's own price with its time for at most 24
 // hours, fetched at build from the Creators API (owner, 2026-11-29; lib/amazon-live.ts), else its search link with no price.
 // Store rows keep the link text "link" and stay sorted by price.
 import type { SetView } from "@/lib/data";
@@ -17,7 +18,7 @@ export function PriceTable({ v }: { v: SetView }) {
   const amazon = live?.url ?? amazonSearchUrl(v.region, v.set.n, "row");
   const cheapest = v.bestRow;
   // Our labelled estimate (lib/estimate.ts): on the eBay row and under the table, never on the Amazon row.
-  const est = typicalPrice(v);
+  const est = ebay ? typicalPrice(v) : null;
   const estTitle = est ? estimateNote(est) : undefined;
   return (
     <div className="table-wrap">
@@ -107,7 +108,7 @@ export function PriceTable({ v }: { v: SetView }) {
       </table>
       {est ? (
         <p className="est-note muted">
-          ≈ {money(est.cents, v.region)} is our estimate of the usual price, {est.basis === "stores" ? `the middle of ${est.n} in-stock store prices today` : "LEGO's list price"}. It is
+          ≈ {money(est.cents, v.region)} is our estimate of the typical price, {est.basis === "stores" ? `the middle of ${est.n} in-stock store prices today` : "LEGO's list price"}. It is
           not eBay&apos;s or Amazon&apos;s price: their buttons open their own listings.
         </p>
       ) : null}

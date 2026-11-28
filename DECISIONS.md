@@ -140,7 +140,7 @@ unread; their affiliate feeds are the only way in, Walmart applied on Impact 202
 
 The owner asked for a number on every price row that had none (Reddit asked why eBay and Amazon were blank). We hold no eBay
 keyset and the Amazon API is off here, so the number is OUR estimate of the usual price (`lib/estimate.ts`): the median of
-today's in-stock store prices in that market (two or more), else LEGO's RRP, else nothing; rounded to a whole unit, shown as
+today's in-stock store prices in that market (two or more), else LEGO's RRP, else nothing; the median rounded UP to a whole unit (never under the cheapest store), shown as
 "≈ US$200.00 · Estimate" in muted italics with a note under the table saying it is not eBay's or Amazon's price. It is never a
 sort, the Cheapest badge, the best price, a deal, an alert, the feed or JSON-LD. The Amazon row says "Check price": Amazon's
 Associates Program Policies (Participation Requirements 2(b), April 2026) let a site show a price for an Amazon product only

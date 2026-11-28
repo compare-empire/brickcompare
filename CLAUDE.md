@@ -37,7 +37,9 @@ the preview passes the owner's acceptance list. Never put either marker in a sub
 - LEGO publishes no retirement dates. "Retiring soon" is LEGO.com's own flag, ranked by how long the set has carried it.
   Year retired is never shown as a fact. A value forecast, if one is ever added, is labelled an estimate.
 - A minifigure's value is the cheapest set that contains it. No loose-figure price is claimed.
-- eBay and Amazon are tagged search links with no price, except Amazon's own US price on the price table's Amazon row, from
+- eBay and Amazon are tagged search links with no price of their own. The eBay row shows OUR typical-price estimate, labelled
+  Estimate (`lib/estimate.ts`: median of in-stock store prices rounded up, else RRP; owner 2026-11-29), never on the Amazon
+  row (Associates policy 2(b)) and never the Cheapest badge, a sort, deal, alert or feed. The one Amazon price is Amazon's own US price on the price table's Amazon row, from
   the Creators API at build, shown with its time for at most 24 hours and never committed (owner, 2026-11-29; DECISIONS.md). **Switched off: no Amazon keys in this repo until the site
   reaches about 500 visitors a day (owner, 2026-11-29); then add `AMAZON_CREATORS_US_*` and it turns on** (EPN campaign 5339155912, customid
   `brick-<region>-<placement>-<set>`; Amazon tags in `src/lib/regions.ts`). Owner, 2026-11-28: they come FIRST in every price
