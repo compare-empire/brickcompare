@@ -48,6 +48,7 @@ test("only LEGO collections, never compatible or used stock", () => {
 test("refuseListing: second-hand, part-only and reused pages are left out; real titles stay", () => {
   // Real store rows found in the 2026-11-28 accuracy pass.
   assert.equal(refuseListing("75403", "", "https://www.brickville.com.au/products/pre-loved-lego-star-wars-the-mandalorian-grogu-with-hover-pram-75403-no-box"), "not new");
+  assert.equal(refuseListing("31011", "", "https://www.brickville.com.au/products/pre-loved-lego-creator-3-in-1-aviation-adventures-31011"), "not new");
   assert.equal(refuseListing("4993", "LEGO Creator Cool Convertible Set #4993 As Pictured", "https://www.brickresales.com.au/products/lego-creator-cool-convertible-set-4993-as-pictured"), "not new");
   assert.equal(refuseListing("10261", "LEGO Creator Instructions ONLY for #10261 Roller Coaster", "https://x.com/products/a"), "not new");
   assert.equal(refuseListing("42119", "LEGO Technic: Monster Jam Max-D (42119) - New Sealed", "https://x.co.uk/products/lego-technic-monster-jam-max-d-42119-complete-used-48-99"), "not new");

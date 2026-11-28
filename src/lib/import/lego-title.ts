@@ -60,7 +60,7 @@ export function isLegoHandle(handle: string, title = ""): boolean {
 /** Second-hand, incomplete or part-only stock, read from a listing's title or its URL handle (owner, 2026-11-28 accuracy
  * pass: "as pictured" lots, "pre-loved … no box", "complete used", instructions only, one minifigure taken from a set). */
 export const NOT_NEW =
-  /\bpre-?(owned|loved)\b|\bused\b|\bsecond[- ]?hand\b|\bas pictured\b|\bopen(ed)?[- ]?box\b|\bno box\b|\bboxless\b|\bincomplete\b|\binstructions?( only| for| and sticker)\b|\b(includes|with) instructions\b|(?<!on the )\bloose\b|\bdamaged\b|\bparts? only\b|\bstickered pieces\b|\bsticker sheet\b|\breplacement\b|\bbulk\b|\bjob lot\b|^lego part\b|\b1x minifig/i;
+  /\bpre[- ]?(owned|loved)\b|\bused\b|\bsecond[- ]?hand\b|\bas pictured\b|\bopen(ed)?[- ]?box\b|\bno box\b|\bboxless\b|\bincomplete\b|\binstructions?( only| for| and sticker)\b|\b(includes|with) instructions\b|(?<!on the )\bloose\b|\bdamaged\b|\bparts? only\b|\bstickered pieces\b|\bsticker sheet\b|\breplacement\b|\bbulk\b|\bjob lot\b|^lego part\b|\b1x minifig/i;
 
 const words = (s: string) => clean(s).replace(/[-_]+/g, " ");
 
