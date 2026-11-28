@@ -77,7 +77,12 @@ async function products(host: string, handle: string, page: number, region: Regi
 }
 
 async function probe() {
-  const candidates = JSON.parse(readFileSync("data/stores/candidates.json", "utf8")) as { host: string; name: string }[];
+  // Big toy chains on Shopify the family's lists lack (owner, 2026-11-28: the US needs its big stores). OWN_PROBE_ONLY
+  // (comma-separated hosts) probes just those; every other shop keeps its line.
+  const BIG_SHOPS = [{ host: "faoschwarz.com", name: "FAO Schwarz" }, { host: "www.mastermindtoys.com", name: "Mastermind Toys" }];
+  const only = (process.env.OWN_PROBE_ONLY || "").split(",").map((h) => h.trim()).filter(Boolean);
+  const all = [...(JSON.parse(readFileSync("data/stores/candidates.json", "utf8")) as { host: string; name: string }[]), ...BIG_SHOPS];
+  const candidates = only.length ? all.filter((c) => only.includes(c.host)) : all;
   const skip = ceHosts();
   const prev = existsSync("data/stores/own.json") ? (JSON.parse(readFileSync("data/stores/own.json", "utf8")) as OwnStore[]) : [];
   const found: OwnStore[] = [];
