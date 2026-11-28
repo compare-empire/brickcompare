@@ -2,22 +2,19 @@ name: Probe big stores
 on:
   push:
     branches: [claude/project-thread-rztsof]
-    paths: [scripts/probe/**, scripts/bigbox.ts, .github/workflows/probe-bigbox.yml]
+    paths: [scripts/probe/**, .github/workflows/probe-bigbox.yml]
 permissions:
   contents: read
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npx tsx scripts/probe/boscovs.ts
-      - run: npx tsx scripts/bigbox.ts
-        env:
-          BIGBOX_MINUTES: "12"
-      - run: node -e 'const d=require("./data/cache/bigbox-offers.json");console.log(JSON.stringify(d.read));for(const s of ["us-bestbuy","us-gamestop","us-boscovs"]){const l=d.listings.filter(x=>x.s===s);console.log(s,l.length);for(const x of l.slice(0,15))console.log(" ",x.n,x.p,x.st,x.u)}'
+      - name: Live US pages
+        run: |
+          for p in set/10353 set/75425 set/43249 set/77242 set/31147 retiring-soon; do
+            h=$(curl -sL -A "BrickCompareCheck/1.0" "https://brickcompare.app/$p?v=$(date +%s)")
+            echo "== $p bytes=$(echo "$h" | wc -c) bestbuy=$(echo "$h" | grep -o 'Best Buy' | wc -l) gamestop=$(echo "$h" | grep -o 'GameStop' | wc -l) boscovs=$(echo "$h" | grep -o "Boscov" | wc -l)"
+            echo "$h" | grep -o '\$[0-9]*\.[0-9][0-9]' | head -8 | tr '\n' ' '; echo
+          done
+          curl -sI https://brickcompare.app/ | grep -i -E 'x-vercel|age|date'
