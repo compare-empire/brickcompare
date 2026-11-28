@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "40 2 * * 1"
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Probe only these hosts (comma-separated)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -26,6 +31,7 @@ jobs:
         env:
           OWN_MINUTES: "40"
           OWN_PARALLEL: "16"
+          OWN_PROBE_ONLY: ${{ inputs.only }}
         run: npx tsx scripts/own-stores.ts probe
       - name: Commit
         run: |

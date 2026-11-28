@@ -18,6 +18,7 @@ import { displayTheme, NOT_SETS } from "../src/lib/themes";
 import type { CatalogSet, HistoryDay, LegoListing, Minifig, Offer, RegionPrices, SetPrices, StoreInfo } from "../src/lib/types";
 import { legoInStock } from "../src/lib/import/lego-com";
 import { plausible, tooCheap } from "../src/lib/import/guards";
+import { BIG_STORES } from "./bigbox";
 import { refuseListing } from "../src/lib/import/lego-title";
 
 const SISTER_DIR = process.env.SISTER_DIR || "../compareempiretake2";
@@ -185,8 +186,16 @@ interface OwnFile {
   read: Record<string, { at: string; ok: boolean }>;
   listings: { s: string; n: string; p: number; st: boolean; u: string; img?: string }[];
 }
-const ownShops = (): { id: string; name: string; host: string; region: Region }[] => (existsSync("data/stores/own.json") ? JSON.parse(readFileSync("data/stores/own.json", "utf8")) : []);
-const ownRun = (): OwnFile | null => (existsSync("data/cache/own-offers.json") ? JSON.parse(readFileSync("data/cache/own-offers.json", "utf8")) : null);
+// The big US stores' read (scripts/bigbox.ts) has the same shape and the same rules as the own-store crawl.
+const ownShops = (): { id: string; name: string; host: string; region: Region }[] => [
+  ...(existsSync("data/stores/own.json") ? JSON.parse(readFileSync("data/stores/own.json", "utf8")) : []),
+  ...BIG_STORES,
+];
+const ownRun = (): OwnFile | null => {
+  const files = ["data/cache/own-offers.json", "data/cache/bigbox-offers.json"].filter((f) => existsSync(f)).map((f) => JSON.parse(readFileSync(f, "utf8")) as OwnFile);
+  if (!files.length) return null;
+  return { at: files[0].at, read: Object.assign({}, ...files.map((f) => f.read)), listings: files.flatMap((f) => f.listings) };
+};
 
 /** A shop read whole this run gives today's rows; a shop not read keeps its last rows for 72 hours after its last good read, never longer. */
 function ownOffers(region: Region, known: Set<string>, run: OwnFile | null): { stores: Map<string, StoreInfo>; offers: Map<string, Offer[]>; read: Record<string, { at: string; offers: number; taken: number }> } {
