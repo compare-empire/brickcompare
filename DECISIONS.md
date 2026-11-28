@@ -105,3 +105,4 @@ schema.org offer on each LEGO product page of GameStop and Boscov's, found throu
 set only by its one set number; every store guard applies. Walmart, Target, Amazon and BrickLink stay unread. A store URL
 that ends in the store's own product id (Boscov's `/product/<handle>/817939`) is judged by the handle before it.
 `scripts/verify-offers.ts` re-reads a Best Buy row on its own search page.
+A set a big store no longer lists on a good read loses its row at once (it is not kept for 72 hours): Best Buy drops sold-out sets from its search pages.
