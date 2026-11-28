@@ -8,14 +8,14 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - name: Live US pages
+      - name: Which Amazon credentials does this repository have (lengths only)
+        env:
+          US_ID: ${{ secrets.AMAZON_CREATORS_US_CLIENT_ID }}
+          US_SECRET: ${{ secrets.AMAZON_CREATORS_US_CLIENT_SECRET }}
+          US_VER: ${{ secrets.AMAZON_CREATORS_US_VERSION }}
+          AU_ID: ${{ secrets.AMAZON_CREATORS_AU_CLIENT_ID }}
+          AU_SECRET: ${{ secrets.AMAZON_CREATORS_AU_CLIENT_SECRET }}
         run: |
-          for p in set/10353 set/75425 set/75427 set/31386 set/75440 set/76452 set/10342 deals; do
-            h=$(curl -sL -A "BrickCompareCheck/1.0" "https://brickcompare.app/$p?v=$(date +%s)")
-            echo "== $p bytes=$(echo "$h" | wc -c) bestbuy=$(echo "$h" | grep -o 'Best Buy' | wc -l) gamestop=$(echo "$h" | grep -o 'GameStop' | wc -l) boscovs=$(echo "$h" | grep -o "Boscov" | wc -l)"
-            echo "$h" | grep -o '\$[0-9]*\.[0-9][0-9]' | head -8 | tr '\n' ' '; echo
-          done
-          curl -sI https://brickcompare.app/ | grep -i -E 'x-vercel|age|date'
-# 2138
+          echo "US id ${#US_ID} secret ${#US_SECRET} version ${#US_VER} | AU id ${#AU_ID} secret ${#AU_SECRET}"
