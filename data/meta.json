@@ -1,13 +1,13 @@
 {
- "updatedAt": "2026-11-28T09:27:03.585Z",
+ "updatedAt": "2026-11-28T09:51:07.745Z",
  "catalog": {
   "sets": 15658,
   "minifigs": 15559
  },
  "regions": {
   "US": {
-   "sets": 512,
-   "setsWithTwoStores": 70,
+   "sets": 542,
+   "setsWithTwoStores": 71,
    "stores": 5,
    "refused": [],
    "storesRead": {
@@ -33,20 +33,20 @@
     }
    },
    "lego": {
-    "updatedAt": "2026-11-28T09:12:00.000Z",
-    "listings": 20,
+    "updatedAt": "2026-11-28T09:50:06.349Z",
+    "listings": 145,
     "run": {
-     "mode": "probe",
-     "pages": 1,
-     "listings": 20,
-     "at": "2026-11-28T09:12:00.000Z"
+     "mode": "quick",
+     "pages": 7,
+     "listings": 145,
+     "at": "2026-11-28T09:50:06.349Z"
     }
    },
    "backfilledDays": 0
   },
   "AU": {
-   "sets": 2868,
-   "setsWithTwoStores": 698,
+   "sets": 2892,
+   "setsWithTwoStores": 699,
    "stores": 16,
    "refused": [],
    "storesRead": {
@@ -127,21 +127,21 @@
     }
    },
    "lego": {
-    "updatedAt": "2026-11-28T09:12:00.000Z",
-    "listings": 20,
+    "updatedAt": "2026-11-28T09:50:06.349Z",
+    "listings": 134,
     "run": {
-     "mode": "probe",
-     "pages": 1,
-     "listings": 20,
-     "at": "2026-11-28T09:12:00.000Z"
+     "mode": "quick",
+     "pages": 7,
+     "listings": 134,
+     "at": "2026-11-28T09:50:06.349Z"
     }
    },
    "backfilledDays": 0
   },
   "UK": {
-   "sets": 2130,
-   "setsWithTwoStores": 672,
-   "stores": 18,
+   "sets": 2142,
+   "setsWithTwoStores": 693,
+   "stores": 19,
    "refused": [],
    "storesRead": {
     "uk-ajtoys": {
@@ -236,16 +236,21 @@
     }
    },
    "lego": {
-    "updatedAt": null,
-    "listings": 0,
-    "run": null
+    "updatedAt": "2026-11-28T09:50:06.349Z",
+    "listings": 145,
+    "run": {
+     "mode": "quick",
+     "pages": 8,
+     "listings": 145,
+     "at": "2026-11-28T09:50:06.349Z"
+    }
    },
    "backfilledDays": 0
   },
   "CA": {
-   "sets": 83,
-   "setsWithTwoStores": 0,
-   "stores": 1,
+   "sets": 125,
+   "setsWithTwoStores": 1,
+   "stores": 2,
    "refused": [],
    "storesRead": {
     "ca-mastermind": {
@@ -255,22 +260,32 @@
     }
    },
    "lego": {
-    "updatedAt": null,
-    "listings": 0,
-    "run": null
+    "updatedAt": "2026-11-28T09:50:06.349Z",
+    "listings": 135,
+    "run": {
+     "mode": "quick",
+     "pages": 7,
+     "listings": 135,
+     "at": "2026-11-28T09:50:06.349Z"
+    }
    },
    "backfilledDays": 0
   },
   "EU": {
-   "sets": 0,
+   "sets": 57,
    "setsWithTwoStores": 0,
-   "stores": 0,
+   "stores": 1,
    "refused": [],
    "storesRead": {},
    "lego": {
-    "updatedAt": null,
-    "listings": 0,
-    "run": null
+    "updatedAt": "2026-11-28T09:50:06.349Z",
+    "listings": 143,
+    "run": {
+     "mode": "quick",
+     "pages": 7,
+     "listings": 143,
+     "at": "2026-11-28T09:50:06.349Z"
+    }
    },
    "backfilledDays": 0
   },
