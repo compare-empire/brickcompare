@@ -46,6 +46,7 @@ async function listing(path: string, locale: string, into: Map<string, LegoListi
       // A set on two pages keeps the flags from either ("Retiring soon" is only set on its own page).
       into.set(code, { ...rest, retiringSoon: rest.retiringSoon || (prev?.t === now && prev.retiringSoon) || false, isNew: rest.isNew || (prev?.t === now && prev.isNew) || false, t: now });
     }
+    console.log(`  ${path} page ${page}${q ? ` (${q})` : ""}: ${items.length} items, ${fresh} new`);
     if (fresh === 0 && page === 2 && form === 0) {
       form = 1;
       page--;
