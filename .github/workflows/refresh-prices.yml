@@ -21,7 +21,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -53,12 +53,21 @@ jobs:
           for f in themes sets minifigs inventories inventory_minifigs; do
             curl -fsSL -A "BrickCompareBot/1.0 (+https://brickcompare.app/about)" -o data/cache/rebrickable/$f.csv.gz "https://cdn.rebrickable.com/media/downloads/$f.csv.gz"
           done
+      # The big US stores (scripts/bigbox.ts) read in the background beside LEGO.com and the own-store crawl; the import waits for it.
+      - name: Big US stores (background)
+        env:
+          BIGBOX_MINUTES: "40"
+        run: nohup npx tsx scripts/bigbox.ts > bigbox.log 2>&1 &
       - name: LEGO.com listings
         run: npx tsx scripts/lego-com.ts ${{ steps.mode.outputs.mode }} || echo "::warning::LEGO.com read failed; the last 72 hours of listings are kept"
       - name: Our own store read
         env:
           OWN_MINUTES: "18"
         run: npx tsx scripts/own-stores.ts crawl || echo "::warning::own store read failed; the last 72 hours of its rows are kept"
+      - name: Wait for the big US stores
+        run: |
+          for i in $(seq 1 300); do [ -f data/cache/bigbox-offers.json ] && break; sleep 10; done
+          cat bigbox.log || true
       - name: Import
         env:
           SISTER_DIR: sister
