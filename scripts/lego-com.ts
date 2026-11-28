@@ -78,13 +78,13 @@ async function main() {
       if (stopped) break;
       stopped = await listing(p, locale, into, now, counter);
     }
-    // Carry anything read in the last 72 hours that this run did not reach; a "retiring soon" flag is only trusted from its own
-    // page, so a quick run that read that page clears it for sets no longer on it.
-    const readRetiring = counter.pages > 0 && !stopped;
+    // Carry anything read in the last 72 hours that this run did not reach, flags and all. A "Retiring soon" flag is LEGO's own
+    // (featuredFlags on the product) and is cleared only when the set is read again without it: the retiring-soon category
+    // page can stop paging early (2026-11-28: a quick run read 20 of 320 AU flags and cleared the other 300).
     for (const [code, l] of Object.entries(prev?.sets ?? {})) {
       if (into.has(code)) continue;
       if (Date.now() - Date.parse(l.t) > KEEP_MS) continue;
-      into.set(code, { ...l, retiringSoon: readRetiring ? false : l.retiringSoon });
+      into.set(code, { ...l });
     }
     // When LEGO.com first flagged each set "Retiring soon" (kept across runs): the retiring-soon page ranks by it, oldest first.
     for (const [code, l] of into) {
