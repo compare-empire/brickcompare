@@ -23,16 +23,20 @@ type Verdict = "ok" | "price" | "stock" | "wrong-set" | "gone" | "unread";
 interface Check { region: string; set: string; store: string; url: string; shown: number; inStock: boolean; seen?: string; live?: number; liveStock?: boolean; verdict: Verdict; note?: string }
 
 
-async function readLive(url: string, set: string): Promise<Omit<Check, "region" | "set" | "store" | "url" | "shown" | "inStock" | "seen">> {
+// Shopify shows a visitor the price of the market their IP is in; the runner is in the US, so ask for the region's own market.
+const MARKET: Record<string, string> = { us: "country=US&currency=USD", au: "country=AU&currency=AUD", uk: "country=GB&currency=GBP", ca: "country=CA&currency=CAD", eu: "country=DE&currency=EUR", sg: "country=SG&currency=SGD" };
+
+async function readLive(url: string, set: string, region: string): Promise<Omit<Check, "region" | "set" | "store" | "url" | "shown" | "inStock" | "seen">> {
   const clean = url.split(/[?#]/)[0];
   if (/\/products\/[^/]+$/.test(clean)) {
-    const r = await politeGet(`${clean}.js`);
+    const r = await politeGet(`${clean}.js?${MARKET[region]}`);
     if ("refused" in r) return { verdict: "unread", note: r.refused };
     if (r.status === 404) return { verdict: "gone", note: "404" };
     if (r.status !== 200) return { verdict: "unread", note: `http ${r.status}` };
     try {
       const j = JSON.parse(r.text) as { title: string; price: number; available: boolean; variants: { price: number; available: boolean }[] };
-      if (!j.title.includes(set)) return { verdict: "wrong-set", live: j.price, liveStock: j.available, note: j.title.slice(0, 90) };
+      const other = [...j.title.matchAll(/(?<![\d.$])(\d{4,6})(?![\d.%])/g)].map((m) => m[1]).filter((x) => !/^(19|20)\d\d$/.test(x));
+      if (other.length && !other.includes(set)) return { verdict: "wrong-set", live: j.price, liveStock: j.available, note: j.title.slice(0, 90) };
       const v = j.variants?.[0];
       return { verdict: "ok", live: v?.price ?? j.price, liveStock: v?.available ?? j.available };
     } catch {
@@ -73,7 +77,7 @@ async function main() {
   await Promise.all(
     [...byHost.values()].map(async (list) => {
       for (const j of list) {
-        const live = await readLive(j.url, j.set);
+        const live = await readLive(j.url, j.set, j.region);
         let verdict = live.verdict;
         if (verdict === "ok" && live.liveStock === false && j.inStock) verdict = "stock";
         else if (verdict === "ok" && live.live != null && Math.abs(live.live - j.shown) > Math.max(1, j.shown * 0.005)) verdict = "price";

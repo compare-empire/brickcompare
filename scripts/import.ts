@@ -18,6 +18,7 @@ import { displayTheme, NOT_SETS } from "../src/lib/themes";
 import type { CatalogSet, HistoryDay, LegoListing, Minifig, Offer, RegionPrices, SetPrices, StoreInfo } from "../src/lib/types";
 import { legoInStock } from "../src/lib/import/lego-com";
 import { plausible, tooCheap } from "../src/lib/import/guards";
+import { refuseListing } from "../src/lib/import/lego-title";
 
 const SISTER_DIR = process.env.SISTER_DIR || "../compareempiretake2";
 const RB_DIR = process.env.REBRICKABLE_DIR || "data/cache/rebrickable";
@@ -163,6 +164,7 @@ function ceOffers(region: Region, known: Set<string>): { offers: Map<string, Off
       const n = o.mpn && /^\d{3,7}$/.test(o.mpn) ? o.mpn : null;
       if (!n || !known.has(n)) continue;
       if (!(o.price > 0) || !/^https:\/\//.test(o.url)) continue;
+      if (refuseListing(n, o.title ?? "", o.url)) continue;
       const list = offers.get(n) ?? [];
       // One row per store: the cheapest in-stock listing it has for the set.
       const row: Offer = { s: o.retailer || store, p: Math.round(o.price * 100), st: !!o.inStock, u: o.url, ...(o.image?.startsWith("https://") ? { img: o.image } : {}), t: at };
@@ -195,7 +197,7 @@ function ownOffers(region: Region, known: Set<string>, run: OwnFile | null): { s
   const prevFile = `data/prices/${region.toLowerCase()}.json`;
   const prev = existsSync(prevFile) ? (JSON.parse(readFileSync(prevFile, "utf8")) as RegionPrices) : null;
   const add = (n: string, o: Offer) => {
-    if (!known.has(n)) return;
+    if (!known.has(n) || refuseListing(n, "", o.u)) return;
     const list = offers.get(n) ?? [];
     list.push(o);
     offers.set(n, list);

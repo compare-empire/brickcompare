@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isLegoHandle, legoSetOf, setFromTitle } from "../src/lib/import/lego-title";
+import { isLegoHandle, legoSetOf, refuseListing, setFromTitle } from "../src/lib/import/lego-title";
 
 const p = (title: string, vendor = "LEGO", sku = "", variants = 1) => ({ title, vendor, variants: Array.from({ length: variants }, () => ({ sku })) });
 
@@ -43,4 +43,22 @@ test("only LEGO collections, never compatible or used stock", () => {
   assert.ok(!isLegoHandle("used-lego"));
   assert.ok(!isLegoHandle("lego-light-kits"));
   assert.ok(!isLegoHandle("legolas-figures"));
+});
+
+test("refuseListing: second-hand, part-only and reused pages are left out; real titles stay", () => {
+  // Real store rows found in the 2026-11-28 accuracy pass.
+  assert.equal(refuseListing("75403", "", "https://www.brickville.com.au/products/pre-loved-lego-star-wars-the-mandalorian-grogu-with-hover-pram-75403-no-box"), "not new");
+  assert.equal(refuseListing("4993", "LEGO Creator Cool Convertible Set #4993 As Pictured", "https://www.brickresales.com.au/products/lego-creator-cool-convertible-set-4993-as-pictured"), "not new");
+  assert.equal(refuseListing("10261", "LEGO Creator Instructions ONLY for #10261 Roller Coaster", "https://x.com/products/a"), "not new");
+  assert.equal(refuseListing("42119", "LEGO Technic: Monster Jam Max-D (42119) - New Sealed", "https://x.co.uk/products/lego-technic-monster-jam-max-d-42119-complete-used-48-99"), "not new");
+  assert.equal(refuseListing("8078", "", "https://x.de/products/lego®-sortiment-1x-minifigur-atlantis-portal-kaiser-8078"), "not new");
+  assert.equal(refuseListing("75416", "LEGO Star Wars - Chopper (C1-10P) Astromech Droid (75416)", "https://www.toottoottoys.com.au/products/star-wars-star-wars-jango-fett-helmet-75408"), "other set number");
+  assert.equal(refuseListing("21044", "LEGO Architecture Paris 21044", "https://x.com.au/products/lego-architecture-paris-21045"), "other set number");
+  // A duplicated Shopify page keeps its old handle: the title decides.
+  assert.equal(refuseListing("10327", "LEGO 10327 DUNE ATREIDES ROYAL ORNITHOPTER", "https://x.com/products/copy-of-10331-kingfisher-bird"), "other set number");
+  assert.equal(refuseListing("40809", "LEGO #40809 Festive Gingerbread House", "https://x.co.uk/products/lego®-star-wars™-40806-gingerbread-at-at™-walker-copy"), null);
+  assert.equal(refuseListing("4712", "LEGO Harry Potter Troll on the Loose 4712", "https://x.co.uk/products/lego®-harry-potter-troll-on-the-loose-4712"), null);
+  assert.equal(refuseListing("30012", "", "https://x.de/products/lego-city-microlight-mini-flugzeug-minifigur-polybag-30012"), null);
+  assert.equal(refuseListing("21067", "LEGO Architecture Tower Bridge 21067 (4,617 pieces) 18+", "https://x.com.au/products/lego-21067-tower-bridge"), null);
+  assert.equal(refuseListing("77077", "LEGO Fortnite Klombo Set #77077 Brand New in Box", "https://www.brickresales.com.au/products/lego-fortnite-klombo-set-77077-brand-new-in-box"), null);
 });

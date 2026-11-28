@@ -56,3 +56,29 @@ export function isLegoHandle(handle: string, title = ""): boolean {
   const s = `${handle} ${title}`.toLowerCase();
   return /\blego\b|(^|-)lego(-|$)/.test(s) && !/compatib|used|pre-?owned|loose|parts|bulk|keychain|key-?ring|book|merch|apparel|clothing|light|display|storage|minifig(?!.*set)|instructions|custom|moc|accessor|blind/.test(s);
 }
+
+/** Second-hand, incomplete or part-only stock, read from a listing's title or its URL handle (owner, 2026-11-28 accuracy
+ * pass: "as pictured" lots, "pre-loved … no box", "complete used", instructions only, one minifigure taken from a set). */
+export const NOT_NEW =
+  /\bpre-?(owned|loved)\b|\bused\b|\bsecond[- ]?hand\b|\bas pictured\b|\bopen(ed)?[- ]?box\b|\bno box\b|\bboxless\b|\bincomplete\b|\binstructions?( only| for| and sticker)\b|\b(includes|with) instructions\b|(?<!on the )\bloose\b|\bdamaged\b|\bparts? only\b|\bstickered pieces\b|\bsticker sheet\b|\breplacement\b|\bbulk\b|\bjob lot\b|^lego part\b|\b1x minifig/i;
+
+const words = (s: string) => clean(s).replace(/[-_]+/g, " ");
+
+/**
+ * A store row the import has already tied to set `n` (by the store's own set number) is still refused when its title or URL
+ * handle says it is not a new sealed set, or names a DIFFERENT set number (a reused product page). Rules may only refuse.
+ */
+export function refuseListing(n: string, title: string, url: string): string | null {
+  const handle = words(decodeURIComponent(url.split(/[?#]/)[0].replace(/\/$/, "").split("/").pop() ?? ""));
+  const t = words(title);
+  if (NOT_NEW.test(t) || NOT_NEW.test(handle)) return "not new";
+  // A Shopify "copy" handle is a duplicated page whose title was changed and whose old handle stayed: the title decides.
+  const copied = /\b(copy|kopie|copie)( \d+)?$/i.test(handle);
+  for (const s of copied && t ? [t] : copied ? [] : [t, handle]) {
+    const nums = [...s.replace(/\b\d{1,2}\s?\+/g, " ").replace(/\b\d[\d,]*\s?(pcs|pieces|piece|pc)\b/gi, " ").matchAll(/(?<![\d.$£€])(\d{4,6})(?![\d.%])/g)]
+      .map((m) => m[1])
+      .filter((x) => !(x.length === 4 && /^(19|20)\d\d$/.test(x)));
+    if (nums.length && !nums.includes(n)) return "other set number";
+  }
+  return null;
+}
