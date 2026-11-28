@@ -12,9 +12,10 @@ jobs:
     steps:
       - name: Live US pages
         run: |
-          for p in set/10353 set/75425 set/43249 set/77242 set/31147 retiring-soon; do
+          for p in set/10353 set/75425 set/75427 set/31386 set/75440 set/76452 set/10342 deals; do
             h=$(curl -sL -A "BrickCompareCheck/1.0" "https://brickcompare.app/$p?v=$(date +%s)")
             echo "== $p bytes=$(echo "$h" | wc -c) bestbuy=$(echo "$h" | grep -o 'Best Buy' | wc -l) gamestop=$(echo "$h" | grep -o 'GameStop' | wc -l) boscovs=$(echo "$h" | grep -o "Boscov" | wc -l)"
             echo "$h" | grep -o '\$[0-9]*\.[0-9][0-9]' | head -8 | tr '\n' ' '; echo
           done
           curl -sI https://brickcompare.app/ | grep -i -E 'x-vercel|age|date'
+# 2138
