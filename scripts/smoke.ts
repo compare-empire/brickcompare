@@ -72,7 +72,7 @@ async function main() {
   const collect = (html: string) => { for (const h of attr(html, /href="(\/[^"#?]*)"/g)) if (!h.startsWith("/_next")) internal.add(h); };
 
   // 1. Every fixed page, every region.
-  const pages = ["/", "/retiring-soon", "/deals", "/themes", "/minifigures", "/search"];
+  const pages = ["/", "/retiring-soon", "/deals", "/themes", "/minifigures", "/search", "/stats", "/years", "/price/under-25"];
   const plain = ["/collection", "/account", "/watches", "/about", "/methodology", "/disclosure", "/privacy", "/terms"];
   const jobs: string[] = [];
   for (const r of Object.keys(PREFIX)) for (const p of pages) jobs.push((PREFIX[r] + p).replace(/(.)\/$/, "$1") || "/");
