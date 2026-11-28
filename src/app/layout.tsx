@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name}: compare sealed LEGO set prices`, template: `%s | ${SITE.name}` },
   description: "Compare sealed LEGO set prices across stores in the US, Australia, the UK, Canada, Europe and Singapore. Retiring soon, best deals, price history and your collection's value.",
-  openGraph: { siteName: SITE.name, type: "website", locale: "en" },
+  openGraph: { siteName: SITE.name, type: "website", locale: "en", images: [{ url: "/og.png", width: 1200, height: 630, alt: "BrickCompare: sealed LEGO set prices, compared" }] },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
   robots: { index: true, follow: true },
 };
 
@@ -24,7 +25,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap">
             <a href="/" className="logo">
               <Logo />
-              {SITE.name}
+              <span>
+                Brick<span className="logo-accent">Compare</span>
+              </span>
             </a>
             <NavLinks />
             <RegionSwitch />

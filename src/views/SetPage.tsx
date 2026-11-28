@@ -53,7 +53,7 @@ export function setMetadata(slug: string, region: Region): Metadata {
     description: `Compare ${set.theme} ${set.n} ${set.name} prices across ${REGION[region].name} stores. ${bits.join(", ")}. Price history and alerts.`,
     alternates: regionAlternates(path, region, indexableIn(set.n)),
     robots: isIndexable(v) ? undefined : { index: false, follow: true },
-    openGraph: { title: title(v), images: v.image ? [{ url: v.image }] : undefined, url: `${SITE.url}${regionPath(region, path)}` },
+    openGraph: { title: title(v), images: [{ url: v.image ?? "/og.png" }], url: `${SITE.url}${regionPath(region, path)}` },
   };
 }
 
