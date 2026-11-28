@@ -106,3 +106,10 @@ set only by its one set number; every store guard applies. Walmart, Target, Amaz
 that ends in the store's own product id (Boscov's `/product/<handle>/817939`) is judged by the handle before it.
 `scripts/verify-offers.ts` re-reads a Best Buy row on its own search page.
 A set a big store no longer lists on a good read loses its row at once (it is not kept for 72 hours): Best Buy drops sold-out sets from its search pages.
+
+## 2026-11-28: The logo is a studded brick
+
+Bill: "the brickcompare logo should look more like a lego piece". The mark is now one generic 2x2 building brick with four
+plain studs, drawn flat in three-quarter view in the site's orange with a dark outline (`src/components/Logo.tsx`,
+`src/app/icon.svg`, `src/app/apple-icon.png`, `public/og.png`). It stays clearly our own: no lettering on the studs, no red
+square, no LEGO wordmark or type. The Santa hat sits on the back stud until 27 December (`hatOn`).

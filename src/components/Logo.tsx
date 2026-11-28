@@ -1,6 +1,8 @@
 /**
- * Our own mark (owner asked for "a nice logo", 2026-11-28): three bricks standing as a price chart, the shortest (cheapest) in
- * yellow. Two studs per brick, no LEGO logo or lettering. A Santa hat until 27 December (the family's, lib/sale.ts hatOn). The same drawing is src/app/icon.svg (favicon) and the share image.
+ * Our own mark (owner, 2026-11-28: "the brickcompare logo should look more like a lego piece"): one generic 2x2 studded
+ * building brick, drawn flat in three-quarter view in the site's orange. Plain studs, no lettering, no red square: nothing
+ * of LEGO's own logo. A Santa hat on the back stud until 27 December (the family's, lib/sale.ts hatOn). The same drawing is
+ * src/app/icon.svg (favicon), src/app/apple-icon.png and public/og.png.
  */
 import { hatOn } from "@/lib/sale";
 
@@ -8,25 +10,26 @@ export function Logo() {
   const hat = hatOn(Date.now());
   return (
     <svg viewBox={hat ? "-4 -12 72 76" : "0 0 64 64"} aria-hidden="true" style={hat ? { overflow: "visible" } : undefined}>
-      <rect width="64" height="64" rx="15" fill="#d9480f" />
-      <g fill="#fff">
-        <rect x="11.5" y="22" width="4.5" height="6" rx="1.2" />
-        <rect x="18" y="22" width="4.5" height="6" rx="1.2" />
-        <rect x="10" y="26" width="14" height="27" rx="2.2" />
-        <rect x="26.5" y="11" width="4.5" height="6" rx="1.2" />
-        <rect x="33" y="11" width="4.5" height="6" rx="1.2" />
-        <rect x="25" y="15" width="14" height="38" rx="2.2" />
-      </g>
-      <g fill="#ffd43b">
-        <rect x="41.5" y="33" width="4.5" height="6" rx="1.2" />
-        <rect x="48" y="33" width="4.5" height="6" rx="1.2" />
-        <rect x="40" y="37" width="14" height="16" rx="2.2" />
-      </g>
+      <g stroke="#6e2204" strokeWidth="1.6" strokeLinejoin="round">
+        <path d="M6 22L32 35V55L6 42Z" fill="#d9480f" />
+        <path d="M32 35L58 22V42L32 55Z" fill="#a93508" />
+        <path d="M32 9L58 22L32 35L6 22Z" fill="#f26a21" />
+        </g>
+        <g stroke="#6e2204" strokeWidth="1.2">
+        <path d="M26.4 11.5V15.5A5.6 2.8 0 0 0 37.6 15.5V11.5Z" fill="#c94210" />
+        <ellipse cx="32" cy="11.5" rx="5.6" ry="2.8" fill="#ff8a4c" />
+        <path d="M13.4 18V22A5.6 2.8 0 0 0 24.6 22V18Z" fill="#c94210" />
+        <ellipse cx="19" cy="18" rx="5.6" ry="2.8" fill="#ff8a4c" />
+        <path d="M39.4 18V22A5.6 2.8 0 0 0 50.6 22V18Z" fill="#c94210" />
+        <ellipse cx="45" cy="18" rx="5.6" ry="2.8" fill="#ff8a4c" />
+        <path d="M26.4 24.5V28.5A5.6 2.8 0 0 0 37.6 28.5V24.5Z" fill="#c94210" />
+        <ellipse cx="32" cy="24.5" rx="5.6" ry="2.8" fill="#ff8a4c" />
+        </g>
       {hat ? (
-        <g data-hat="">
-          <path d="M-2 6 C6 -10 22 -14 34 -4 C28 -2 22 2 20 8 Z" fill="#c1121f" />
-          <rect x="-4" y="3" width="28" height="7" rx="3.5" fill="#fff" />
-          <circle cx="35" cy="-4" r="4.2" fill="#fff" />
+        <g data-hat="" transform="translate(15 7) rotate(-10 10 6)">
+        <path d="M-2 6 C6 -10 22 -14 34 -4 C28 -2 22 2 20 8 Z" fill="#c1121f" stroke="#6e0a12" strokeWidth="1.2" />
+        <rect x="-4" y="3" width="28" height="7" rx="3.5" fill="#fff" stroke="#6e2204" strokeWidth="1.2" />
+        <circle cx="35" cy="-4" r="4.2" fill="#fff" stroke="#6e2204" strokeWidth="1.2" />
         </g>
       ) : null}
     </svg>
