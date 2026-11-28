@@ -11,8 +11,17 @@ export function ago(iso: string, now = Date.now()): string {
   return `${Math.floor(h / 24)} days ago`;
 }
 
+/** Past 12 hours the age turns amber (the family's freshness rule, owner 24 Nov): a buyer sees which prices may have moved. */
 export function Ago({ iso }: { iso: string }) {
   const [s, set] = useState(() => iso.slice(0, 10));
-  useEffect(() => set(ago(iso)), [iso]);
-  return <time dateTime={iso}>{s}</time>;
+  const [old, setOld] = useState(false);
+  useEffect(() => {
+    set(ago(iso));
+    setOld(Date.now() - Date.parse(iso) > 12 * 3600000);
+  }, [iso]);
+  return (
+    <time dateTime={iso} className={old ? "stale" : undefined} title={old ? "Read over 12 hours ago: the price may have changed" : undefined}>
+      {s}
+    </time>
+  );
 }

@@ -408,3 +408,7 @@ dialog.qv::backdrop { background: rgba(10, 12, 18, 0.55); }
 .promo-pop .tag { align-self: flex-start; }
 .promo-pop .promo-title { padding-right: 1.6rem; }
 @media (max-width: 480px) { .qv-top { grid-template-columns: 96px 1fr; } }
+
+time.stale { color: #b45309; font-weight: 700; }
+:root[data-theme="dark"] time.stale { color: #f5b041; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) time.stale { color: #f5b041; } }
