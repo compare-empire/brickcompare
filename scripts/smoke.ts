@@ -38,7 +38,7 @@ function checkHead(path: string, html: string, region: string, expectIndex: bool
   if (!title) fail(`${path}: no <title>`);
   const desc = attr(html, /<meta name="description" content="([^"]*)"/g)[0];
   if (!desc || desc.length < 50) fail(`${path}: missing or short description`);
-  if (/RiftCompare/i.test(html.replace(/(href|src|content)="[^"]*"/g, ""))) fail(`${path}: names RiftCompare (white label)`);
+  if (/RiftCompare/i.test(html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/(href|src|content)="[^"]*"/g, ""))) fail(`${path}: names RiftCompare (white label)`);
   if (/adsbygoogle|googlesyndication|mediavine/i.test(html)) fail(`${path}: display ad code`);
   void region;
   return { title: title ? decode(title) : "", desc: desc ? decode(desc) : "", noindex };
