@@ -68,9 +68,9 @@ async function bestBuy() {
   let why: string | undefined;
   const skus = new Set<string>();
   for (let page = 1; page <= 50 && Date.now() < DEADLINE; page++) {
-    const r = await get(`https://www.bestbuy.com/site/searchpage.jsp?st=lego&cp=${page}`);
+    const r = await get(`https://www.bestbuy.com/site/searchpage.jsp?st=lego${page > 1 ? `&cp=${page}` : ""}`);
     if (!r.ok) {
-      ok = page > 3;
+      ok = page > 1; // a refused later page (robots.txt may disallow paging) keeps what the first pages gave
       why = r.why;
       break;
     }
