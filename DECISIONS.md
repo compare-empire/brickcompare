@@ -135,3 +135,14 @@ unread; their affiliate feeds are the only way in, Walmart applied on Impact 202
 - **Off until about 500 visitors a day (owner, 2026-11-29):** "If Brick Compare reaches, let's just say like 500 visitors a
   day, then we will add the API back." The family's Creators API quota is limited, so no `AMAZON_CREATORS_*` key is added to
   this repo before then; the code stays in place, switched off (state "off"), and the Amazon row keeps its search link.
+
+## 2026-11-29: a labelled estimate on the eBay row, never on the Amazon row
+
+The owner asked for a number on every price row that had none (Reddit asked why eBay and Amazon were blank). We hold no eBay
+keyset and the Amazon API is off here, so the number is OUR estimate of the usual price (`lib/estimate.ts`): the median of
+today's in-stock store prices in that market (two or more), else LEGO's RRP, else nothing; rounded to a whole unit, shown as
+"≈ US$200.00 · Estimate" in muted italics with a note under the table saying it is not eBay's or Amazon's price. It is never a
+sort, the Cheapest badge, the best price, a deal, an alert, the feed or JSON-LD. The Amazon row says "Check price": Amazon's
+Associates Program Policies (Participation Requirements 2(b), April 2026) let a site show a price for an Amazon product only
+when Amazon serves it or it comes from the Creators API / PA API, so any number there, estimated or not, risks the account.
+`tests/estimate.test.ts` pins both.

@@ -9,12 +9,16 @@ import { money, REGION } from "@/lib/regions";
 import { Ago } from "./Ago";
 import { amazonLiveFor } from "@/lib/amazon-live";
 import { AmazonAt, AmazonPrice } from "./AmazonPrice";
+import { estimateNote, typicalPrice } from "@/lib/estimate";
 
 export function PriceTable({ v }: { v: SetView }) {
   const ebay = ebaySearchUrl(v.region, v.set.n, v.set.name, "row");
   const live = amazonLiveFor(v.set.n, v.region);
   const amazon = live?.url ?? amazonSearchUrl(v.region, v.set.n, "row");
   const cheapest = v.bestRow;
+  // Our labelled estimate (lib/estimate.ts): on the eBay row and under the table, never on the Amazon row.
+  const est = typicalPrice(v);
+  const estTitle = est ? estimateNote(est) : undefined;
   return (
     <div className="table-wrap">
       <table className="price-table">
@@ -35,7 +39,13 @@ export function PriceTable({ v }: { v: SetView }) {
               <td>
                 <span className="store">eBay</span> <span className="tag">Ad</span>
               </td>
-              <td className="muted">See listings</td>
+              {est ? (
+                <td className="num est" title={estTitle}>
+                  ≈ {money(est.cents, v.region)} <span className="tag est-tag">Estimate</span>
+                </td>
+              ) : (
+                <td className="muted">See listings</td>
+              )}
               <td className="muted">New, Buy It Now</td>
               <td className="muted">Live</td>
               <td>
@@ -62,7 +72,7 @@ export function PriceTable({ v }: { v: SetView }) {
                 </>
               ) : (
                 <>
-                  <td className="muted">See price</td>
+                  <td className="muted">Check price</td>
                   <td className="muted">On Amazon</td>
                   <td className="muted">Live</td>
                 </>
@@ -95,6 +105,12 @@ export function PriceTable({ v }: { v: SetView }) {
           ))}
         </tbody>
       </table>
+      {est ? (
+        <p className="est-note muted">
+          ≈ {money(est.cents, v.region)} is our estimate of the usual price, {est.basis === "stores" ? `the middle of ${est.n} in-stock store prices today` : "LEGO's list price"}. It is
+          not eBay&apos;s or Amazon&apos;s price: their buttons open their own listings.
+        </p>
+      ) : null}
     </div>
   );
 }
