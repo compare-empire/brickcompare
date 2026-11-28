@@ -95,3 +95,13 @@ Bill asked whether the site is indexed. Google Search Console verifies brickcomp
 the others about each sitemap page once, when it first qualifies (`scripts/indexnow-submit.ts`, after the tests in
 `refresh-prices.yml`, only while `RELEASES` is on; what was sent is `data/state/indexnow.json`). The key is public by
 design and served at `/indexnow-key.txt`.
+
+## 2026-11-28: Best Buy, GameStop and Boscov's in the US
+
+Bill: "US is our big market … make US ready" for the Reddit post. `scripts/bigbox.ts` reads three big US stores whose own
+robots.txt lets us in, only through `scripts/polite-http.ts`: Best Buy's LEGO search pages (its customer price and
+add-to-cart state, sold by Best Buy itself; robots.txt stops the paging after a few pages and that is obeyed), and the
+schema.org offer on each LEGO product page of GameStop and Boscov's, found through their product sitemaps. A listing is a
+set only by its one set number; every store guard applies. Walmart, Target, Amazon and BrickLink stay unread. A store URL
+that ends in the store's own product id (Boscov's `/product/<handle>/817939`) is judged by the handle before it.
+`scripts/verify-offers.ts` re-reads a Best Buy row on its own search page.
