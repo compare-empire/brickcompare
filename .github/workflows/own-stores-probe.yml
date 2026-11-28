@@ -1,0 +1,37 @@
+name: Own store probe
+# Weekly (and on demand): which Shopify shops the family already knows have a LEGO shelf Compare Empire does not read
+# (scripts/own-stores.ts probe → data/stores/own.json). Its commit never carries a deploy marker: the shops reach the site with
+# the next price refresh's data commit.
+on:
+  schedule:
+    - cron: "40 2 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: brickcompare-data
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Probe
+        env:
+          OWN_MINUTES: "40"
+          OWN_PARALLEL: "16"
+        run: npx tsx scripts/own-stores.ts probe
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stores/own.json
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -q -m "data: own store probe $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1

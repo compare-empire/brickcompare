@@ -177,6 +177,49 @@ function ceOffers(region: Region, known: Set<string>): { offers: Map<string, Off
   return { offers, storesRead };
 }
 
+// ---------- 2b. Our own read of the shops Compare Empire does not read (scripts/own-stores.ts) ----------
+interface OwnFile {
+  at: string;
+  read: Record<string, { at: string; ok: boolean }>;
+  listings: { s: string; n: string; p: number; st: boolean; u: string; img?: string }[];
+}
+const ownShops = (): { id: string; name: string; host: string; region: Region }[] => (existsSync("data/stores/own.json") ? JSON.parse(readFileSync("data/stores/own.json", "utf8")) : []);
+const ownRun = (): OwnFile | null => (existsSync("data/cache/own-offers.json") ? JSON.parse(readFileSync("data/cache/own-offers.json", "utf8")) : null);
+
+/** A shop read whole this run gives today's rows; a shop not read keeps its last rows for 72 hours after its last good read, never longer. */
+function ownOffers(region: Region, known: Set<string>, run: OwnFile | null): { stores: Map<string, StoreInfo>; offers: Map<string, Offer[]>; read: Record<string, { at: string; offers: number; taken: number }> } {
+  const shops = ownShops().filter((s) => s.region === region);
+  const stores = new Map(shops.map((s) => [s.id, { id: s.id, name: s.name, host: s.host, source: "own" as const }]));
+  const offers = new Map<string, Offer[]>();
+  const read: Record<string, { at: string; offers: number; taken: number }> = {};
+  const prevFile = `data/prices/${region.toLowerCase()}.json`;
+  const prev = existsSync(prevFile) ? (JSON.parse(readFileSync(prevFile, "utf8")) as RegionPrices) : null;
+  const add = (n: string, o: Offer) => {
+    if (!known.has(n)) return;
+    const list = offers.get(n) ?? [];
+    list.push(o);
+    offers.set(n, list);
+  };
+  for (const s of shops) {
+    const r = run?.read[s.id];
+    if (r?.ok) {
+      const mine = run!.listings.filter((l) => l.s === s.id);
+      for (const l of mine) add(l.n, { s: s.id, p: l.p, st: l.st, u: l.u, ...(l.img ? { img: l.img } : {}), t: r.at });
+      read[s.id] = { at: r.at, offers: mine.length, taken: mine.filter((l) => known.has(l.n)).length };
+    } else if (prev) {
+      let kept = 0;
+      for (const [n, sp] of Object.entries(prev.sets))
+        for (const o of sp.o)
+          if (o.s === s.id && Date.now() - Date.parse(o.t) <= OFFER_MAX_AGE_MS) {
+            add(n, o);
+            kept++;
+          }
+      read[s.id] = { at: r?.at ?? "", offers: 0, taken: kept };
+    }
+  }
+  return { stores, offers, read };
+}
+
 // ---------- 3. LEGO.com ----------
 function legoListings(region: Region): { sets: Record<string, LegoListing>; updatedAt: string | null; run?: unknown } {
   const f = `data/lego/${region.toLowerCase()}.json`;
@@ -228,9 +271,14 @@ function main() {
   const known = new Set(sets.map((s) => s.n));
   const meta: Record<string, unknown> = { updatedAt: now, catalog: { sets: sets.length, minifigs: figs.length }, regions: {} };
 
+  const run = ownRun();
   for (const region of REGIONS) {
     const stores = ceStores(region);
     const { offers, storesRead } = ceOffers(region, known);
+    const own = ownOffers(region, known, run);
+    for (const [id, info] of own.stores) if (!stores.has(id)) stores.set(id, info);
+    for (const [n, list] of own.offers) offers.set(n, [...(offers.get(n) ?? []), ...list]);
+    Object.assign(storesRead, own.read);
     const lego = legoListings(region);
     const priced: Record<string, SetPrices> = {};
     const ratios = new Map<string, number[]>();

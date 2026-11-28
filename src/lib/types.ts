@@ -74,7 +74,7 @@ export interface StoreInfo {
   name: string;
   host: string;
   /** where our data for it comes from: Compare Empire's daily store read, or LEGO.com */
-  source: "compare-empire" | "lego";
+  source: "compare-empire" | "lego" | "own";
 }
 
 export interface RegionPrices {

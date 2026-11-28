@@ -21,7 +21,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -55,6 +55,10 @@ jobs:
           done
       - name: LEGO.com listings
         run: npx tsx scripts/lego-com.ts ${{ steps.mode.outputs.mode }} || echo "::warning::LEGO.com read failed; the last 72 hours of listings are kept"
+      - name: Our own store read
+        env:
+          OWN_MINUTES: "18"
+        run: npx tsx scripts/own-stores.ts crawl || echo "::warning::own store read failed; the last 72 hours of its rows are kept"
       - name: Import
         env:
           SISTER_DIR: sister
