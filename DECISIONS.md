@@ -113,3 +113,4 @@ Bill: "the brickcompare logo should look more like a lego piece". The mark is no
 plain studs, drawn flat in three-quarter view in the site's orange with a dark outline (`src/components/Logo.tsx`,
 `src/app/icon.svg`, `src/app/apple-icon.png`, `public/og.png`). It stays clearly our own: no lettering on the studs, no red
 square, no LEGO wordmark or type. The Santa hat sits on the back stud until 27 December (`hatOn`).
+Released at once on the owner's tap (28 Nov 23:27 UTC), while his Reddit posts were up.
