@@ -16,7 +16,10 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - run: npx tsx scripts/probe/boscovs.ts | head -c 20000
       - run: npx tsx scripts/bigbox.ts
+        if: false
         env:
           BIGBOX_MINUTES: "12"
-      - run: node -e 'const d=require("./data/cache/bigbox-offers.json");console.log(JSON.stringify(d.read));for(const s of ["us-bestbuy","us-gamestop","us-boscovs"]){const l=d.listings.filter(x=>x.s===s);console.log(s,l.length);for(const x of l.slice(0,15))console.log(" ",x.n,x.p,x.st,x.u)}'
+      - if: false
+        run: node -e 'const d=require("./data/cache/bigbox-offers.json");console.log(JSON.stringify(d.read));for(const s of ["us-bestbuy","us-gamestop","us-boscovs"]){const l=d.listings.filter(x=>x.s===s);console.log(s,l.length);for(const x of l.slice(0,15))console.log(" ",x.n,x.p,x.st,x.u)}'
