@@ -106,3 +106,22 @@ set only by its one set number; every store guard applies. Walmart, Target, Amaz
 that ends in the store's own product id (Boscov's `/product/<handle>/817939`) is judged by the handle before it.
 `scripts/verify-offers.ts` re-reads a Best Buy row on its own search page.
 A set a big store no longer lists on a good read loses its row at once (it is not kept for 72 hours): Best Buy drops sold-out sets from its search pages.
+
+## 2026-11-29: Amazon's own price on the US Amazon row
+
+Reddit's first comments on the US launch asked why Amazon, Walmart and Target were missing; the owner asked for the prices
+("can we get those prices on, please?"). Amazon has an API we are allowed to use; Walmart and Target do not (their pages stay
+unread; their affiliate feeds are the only way in, Walmart applied on Impact 2026-11-28).
+
+- MTG Compare's pattern: `scripts/amazon-asins.ts` (in `refresh-prices.yml`, after the import) asks the Creators API's
+  searchItems for `LEGO <set>` and keeps an ASIN only when exactly one distinct result is that set (`amazonTitleIs`: says
+  LEGO, one set number and it is ours, every listing guard, no light kits, display cases or "compatible" bricks). ASINs and
+  misses are committed in `data/amazon/` (a miss is asked again after 30 days); prices never.
+- `scripts/fetch-amazon-prices.ts` runs first in every build (never fails it) and asks getItems for those ASINs into the
+  git-ignored `data/amazon-live/`, dropping a price outside 60-160% of the set's RRP (or store median).
+- The price table's pinned Amazon row (`lib/amazon-live.ts`, `AmazonPrice.tsx`) links the ASIN itself and shows the price
+  with its New York time for at most 24 hours (the browser checks again); otherwise its search link, no price. Still labelled
+  Ad, outside the sort, never "Cheapest", never a deal, alert, feed, history, quick view, metadata or JSON-LD.
+- US only for now. Credentials `AMAZON_CREATORS_US_*` (or the family's `AMAZON_CREATORS_AU_*`), GitHub secrets and Vercel
+  Production; until they exist every run writes `{"state":"off"}` and nothing changes. Ops check "Amazon ASINs (US)".
+- This replaces "eBay and Amazon are tagged search links with no price" for the US Amazon row (CLAUDE.md updated).

@@ -1,14 +1,19 @@
 // The price table: every store that sells the set in this market, cheapest in stock first, each in its own currency, with when we
-// last read it. eBay and Amazon come FIRST with their own coloured buttons, as on RiftCompare (owner, 2026-11-28): labelled Ad, no
-// price claimed (we do not invent one), never "Cheapest". Store rows keep the link text "link" and stay sorted by price.
+// last read it. eBay and Amazon come FIRST with their own coloured buttons, as on RiftCompare (owner, 2026-11-28): labelled Ad,
+// never "Cheapest", outside the sort. eBay claims no price. Amazon (US) shows Amazon's own price with its time for at most 24
+// hours, fetched at build from the Creators API (owner, 2026-11-29; lib/amazon-live.ts), else its search link with no price.
+// Store rows keep the link text "link" and stay sorted by price.
 import type { SetView } from "@/lib/data";
 import { amazonSearchUrl, ebaySearchUrl, storeUrl } from "@/lib/affiliate";
 import { money, REGION } from "@/lib/regions";
 import { Ago } from "./Ago";
+import { amazonLiveFor } from "@/lib/amazon-live";
+import { AmazonAt, AmazonPrice } from "./AmazonPrice";
 
 export function PriceTable({ v }: { v: SetView }) {
   const ebay = ebaySearchUrl(v.region, v.set.n, v.set.name, "row");
-  const amazon = amazonSearchUrl(v.region, v.set.n, "row");
+  const live = amazonLiveFor(v.set.n, v.region);
+  const amazon = live?.url ?? amazonSearchUrl(v.region, v.set.n, "row");
   const cheapest = v.bestRow;
   return (
     <div className="table-wrap">
@@ -45,9 +50,23 @@ export function PriceTable({ v }: { v: SetView }) {
               <td>
                 <span className="store">Amazon</span> <span className="tag">Ad</span>
               </td>
-              <td className="muted">See price</td>
-              <td className="muted">On Amazon</td>
-              <td className="muted">Live</td>
+              {live?.cents && live.at ? (
+                <>
+                  <td className="num">
+                    <AmazonPrice cents={live.cents} at={live.at} />
+                  </td>
+                  <td>In stock on Amazon</td>
+                  <td className="muted">
+                    <AmazonAt at={live.at} />
+                  </td>
+                </>
+              ) : (
+                <>
+                  <td className="muted">See price</td>
+                  <td className="muted">On Amazon</td>
+                  <td className="muted">Live</td>
+                </>
+              )}
               <td>
                 <a className="pbtn amazon" href={amazon} rel="sponsored nofollow noopener" target="_blank" data-buy="amazon" data-m={v.region} data-p={v.set.n} data-paid="1">
                   Check Amazon

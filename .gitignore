@@ -4,3 +4,4 @@ data/cache
 *.tsbuildinfo
 .env*
 !.env.example
+data/amazon-live

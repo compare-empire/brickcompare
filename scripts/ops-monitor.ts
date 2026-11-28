@@ -28,6 +28,10 @@ async function main() {
     const rrp = v.filter((x) => x.rrp).length;
     add(`${r} set coverage`, two >= f.two && rrp >= f.rrp, `${two} sets with 2+ stores in stock (floor ${f.two}), ${rrp} with LEGO's RRP (floor ${f.rrp})`);
   }
+  // Amazon.com ASINs (owner, 2026-11-29). "off" (no keys yet) and "refused" (Amazon has not opened the store's API access yet) are
+  // shown, not RED: the row keeps its search link. A pass that has not run for 36 hours is RED.
+  const amz = existsSync("data/amazon/status-us.json") ? JSON.parse(readFileSync("data/amazon/status-us.json", "utf8")) : null;
+  if (amz) add("Amazon ASINs (US)", amz.state !== "ok" || hours(amz.at) <= 36, `${amz.state}${amz.known != null ? `, ${amz.known} ASINs known` : ""}${amz.note ? `: ${amz.note}` : ""}, last ${amz.at}`);
   const site = process.env.SITE_URL;
   if (site) {
     for (const path of ["/", "/au", "/retiring-soon", "/alert-feed.json"]) {

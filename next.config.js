@@ -12,7 +12,7 @@ module.exports = {
   poweredByHeader: false,
   images: { unoptimized: true },
   experimental: {
-    outputFileTracingIncludes: { "/**": ["./data/catalog/*.json", "./data/prices/*.json", "./data/history/**/*.json", "./data/meta.json"] },
+    outputFileTracingIncludes: { "/**": ["./data/catalog/*.json", "./data/prices/*.json", "./data/history/**/*.json", "./data/meta.json", "./data/amazon/*.json", "./data/amazon-live/*.json"] },
     outputFileTracingExcludes: { "/**": ["./data/cache/**", "./data/lego/**"] },
   },
   async redirects() {

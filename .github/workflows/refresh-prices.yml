@@ -72,6 +72,17 @@ jobs:
         env:
           SISTER_DIR: sister
         run: npx tsx scripts/import.ts
+      # Amazon.com ASINs through the Creators API (owner, 2026-11-29): ASINs and misses go in data/amazon/, prices never. A
+      # no-op that writes {"state":"off"} until the AMAZON_CREATORS_* secrets exist; never fails the run.
+      - name: Amazon ASINs
+        env:
+          AMAZON_CREATORS_US_CLIENT_ID: ${{ secrets.AMAZON_CREATORS_US_CLIENT_ID }}
+          AMAZON_CREATORS_US_CLIENT_SECRET: ${{ secrets.AMAZON_CREATORS_US_CLIENT_SECRET }}
+          AMAZON_CREATORS_US_VERSION: ${{ secrets.AMAZON_CREATORS_US_VERSION }}
+          AMAZON_CREATORS_AU_CLIENT_ID: ${{ secrets.AMAZON_CREATORS_AU_CLIENT_ID }}
+          AMAZON_CREATORS_AU_CLIENT_SECRET: ${{ secrets.AMAZON_CREATORS_AU_CLIENT_SECRET }}
+          AMAZON_CREATORS_AU_VERSION: ${{ secrets.AMAZON_CREATORS_AU_VERSION }}
+        run: npx tsx scripts/amazon-asins.ts || echo "::warning::Amazon ASIN pass failed; yesterday's ASINs are kept"
       - name: Tests
         run: npm test
       # Only once the site is released: the key file must be live for IndexNow to accept the ping.
