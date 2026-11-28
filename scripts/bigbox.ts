@@ -100,7 +100,7 @@ function offerOf(html: string, seller?: RegExp): { name: string; price: number; 
       if (!(t === "Product" || (Array.isArray(t) && t.includes("Product")))) continue;
       const p = node as { name?: string; description?: string; image?: string | string[]; offers?: unknown };
       const offers = (Array.isArray(p.offers) ? p.offers : [p.offers]).filter(Boolean) as { price?: string | number; priceCurrency?: string; availability?: string; itemCondition?: string; seller?: { name?: string }; name?: string }[];
-      const o = offers.find((x) => (!x.itemCondition || /NewCondition/.test(x.itemCondition)) && (!seller || seller.test(x.seller?.name ?? "")) && (!x.priceCurrency || x.priceCurrency === "USD") && x.price != null);
+      const o = offers.find((x) => (!x.itemCondition || /schema\.org\/New(Condition)?$/i.test(x.itemCondition)) && (!seller || seller.test(x.seller?.name ?? "")) && (!x.priceCurrency || x.priceCurrency === "USD") && x.price != null);
       if (!o || !p.name) return null;
       const img = Array.isArray(p.image) ? p.image[0] : p.image;
       return { name: unesc(p.name), price: Math.round(Number(o.price) * 100), inStock: /InStock|LimitedAvailability/i.test(o.availability ?? ""), desc: p.description ?? "", ...(img?.startsWith("https://") ? { img } : {}) };
