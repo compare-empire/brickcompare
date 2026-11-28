@@ -1,58 +1,51 @@
 "use client";
 // eBay and Amazon promos across the site (owner, 2026-11-28: "check on ebay or check on amazon … as many as possible", and
-// affiliate links under the nav bar). Every one is a tagged SEARCH link with no price claimed, labelled Ad and rel sponsored,
+// affiliate links under the nav bar). Amazon only where Amazon's Operating Agreement allows (below). Every one is a tagged SEARCH link with no price claimed, labelled Ad and rel sponsored,
 // never "the cheapest" and never a store row. The corner card is the visit's ONE pop-up: it waits for a scroll or 20 seconds,
 // never covers the page or the buy buttons, never opens while someone is typing, closes for the visit, and does not show when
 // the market suggestion already asked something this visit. Singapore has neither programme, so nothing shows there.
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { amazonSearchUrl, ebaySearchUrl } from "@/lib/affiliate";
+import { amazonSearchUrl, ebayDealsUrl, ebaySearchUrl } from "@/lib/affiliate";
 import type { Region } from "@/lib/regions";
 import { regionOfPath } from "./RegionNav";
 
 const PROMPTED = "bc:prompted";
 
+// Amazon's Operating Agreement (family rule, owner 2026-11-02): no Amazon link in a pop-up or layer, and every Amazon link goes
+// to one specific product (a search for that exact set number), never a category or a generic search. So the pop-up, the strip
+// and the theme or general tiles are eBay only; Amazon appears only where a set is named and the page is not an overlay.
 function links(region: Region, placement: string, n?: string, name?: string) {
-  const out: { href: string; label: string; kind: "ebay" | "amazon" }[] = [];
+  const out: { href: string; label: string; kind: "ebay" }[] = [];
   const e = n && name ? ebaySearchUrl(region, n, name, placement) : ebaySearchUrl(region, "", "", placement, "LEGO new sealed");
-  const a = n ? amazonSearchUrl(region, n, placement) : amazonSearchUrl(region, "", placement, "LEGO");
+  const r = n ? null : ebaySearchUrl(region, "", "", `${placement}-retired`, "LEGO retired set sealed");
   if (e) out.push({ href: e, label: n ? "Check eBay" : "LEGO deals on eBay", kind: "ebay" });
-  if (a) out.push({ href: a, label: n ? "Check Amazon" : "LEGO on Amazon", kind: "amazon" });
+  if (r) out.push({ href: r, label: "Retired sets on eBay", kind: "ebay" });
   return out;
 }
 
-/** Under the theme bar on every page: the market's eBay and Amazon LEGO searches. */
+/** Under the theme bar on every page: the market's eBay LEGO searches and eBay's own Deals page (eBay only: see above). */
 export function DealStrip() {
   const region = regionOfPath(usePathname() || "/");
-  const ebay = ebaySearchUrl(region, "", "", "strip", "LEGO new sealed");
-  const retired = ebaySearchUrl(region, "", "", "strip-retired", "LEGO retired set sealed");
-  const amazon = amazonSearchUrl(region, "", "strip", "LEGO");
-  const amazonSale = amazonSearchUrl(region, "", "strip-sale", "LEGO sale");
-  if (!ebay && !amazon) return null;
+  const items = [
+    { href: ebaySearchUrl(region, "", "", "strip", "LEGO new sealed"), label: "LEGO deals on eBay", ghost: false },
+    { href: ebayDealsUrl(region, "strip-deals"), label: "eBay Daily Deals", ghost: true },
+    { href: ebaySearchUrl(region, "", "", "strip-retired", "LEGO retired set sealed"), label: "Retired sets", ghost: true },
+    { href: ebaySearchUrl(region, "", "", "strip-sw", "LEGO Star Wars new sealed"), label: "Star Wars", ghost: true },
+    { href: ebaySearchUrl(region, "", "", "strip-technic", "LEGO Technic new sealed"), label: "Technic", ghost: true },
+    { href: ebaySearchUrl(region, "", "", "strip-minifig", "LEGO minifigures new"), label: "Minifigures", ghost: true },
+  ].filter((x) => x.href);
+  if (!items.length) return null;
   return (
     <div className="deal-strip" role="complementary" aria-label="Ads">
       <div className="deal-strip-in">
         <span className="tag">Ad</span>
-        {ebay ? (
-          <a className="pbtn ebay" href={ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={region} data-paid="1" data-s="strip">
-            LEGO deals on eBay
+        <span className="deal-strip-on">On eBay:</span>
+        {items.map((x) => (
+          <a key={x.label} className={x.ghost ? "pbtn ebay ghosted" : "pbtn ebay"} href={x.href!} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={region} data-paid="1" data-s="strip">
+            {x.label}
           </a>
-        ) : null}
-        {amazon ? (
-          <a className="pbtn amazon" href={amazon} rel="sponsored nofollow noopener" target="_blank" data-buy="amazon" data-m={region} data-paid="1" data-s="strip">
-            LEGO on Amazon
-          </a>
-        ) : null}
-        {retired ? (
-          <a className="pbtn ebay ghosted" href={retired} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={region} data-paid="1" data-s="strip-retired">
-            Retired sets on eBay
-          </a>
-        ) : null}
-        {amazonSale ? (
-          <a className="pbtn amazon ghosted" href={amazonSale} rel="sponsored nofollow noopener" target="_blank" data-buy="amazon" data-m={region} data-paid="1" data-s="strip-sale">
-            Amazon LEGO sale
-          </a>
-        ) : null}
+        ))}
       </div>
     </div>
   );
@@ -62,12 +55,12 @@ export function DealStrip() {
 export function PromoCard({ region, placement, theme, n, name, wide }: { region: Region; placement: string; theme?: string; n?: string; name?: string; wide?: boolean }) {
   const q = theme ? `LEGO ${theme}` : null;
   const e = n && name ? ebaySearchUrl(region, n, name, placement) : ebaySearchUrl(region, "", "", placement, q ? `${q} new sealed` : "LEGO new sealed");
-  const a = n ? amazonSearchUrl(region, n, placement) : amazonSearchUrl(region, "", placement, q ?? "LEGO");
+  const a = n ? amazonSearchUrl(region, n, placement) : null;
   if (!e && !a) return null;
   return (
     <div className={wide ? "promo-card wide" : "promo-card"}>
       <span className="tag">Ad</span>
-      <p className="promo-title">{name ? `${name}: check eBay and Amazon` : theme ? `More ${theme} sets on eBay and Amazon` : "Can't find it? Check eBay and Amazon"}</p>
+      <p className="promo-title">{name ? `${name}: check eBay and Amazon` : theme ? `More ${theme} sets on eBay` : "Can't find it? Check eBay"}</p>
       <p className="promo-sub">New and sealed listings, opened in a new tab.</p>
       <div className="promo-btns">
         {e ? (
@@ -131,8 +124,8 @@ export function PromoPop() {
         ×
       </button>
       <span className="tag">Ad</span>
-      <p className="promo-title">{ctx.name ? `Seen ${ctx.name} on eBay or Amazon?` : "Hunting a LEGO deal?"}</p>
-      <p className="promo-sub">{ctx.name ? "Check their listings too, then come back to see every store." : "Check today's LEGO listings on eBay and Amazon."}</p>
+      <p className="promo-title">{ctx.name ? `Seen ${ctx.name} on eBay?` : "Hunting a LEGO deal?"}</p>
+      <p className="promo-sub">{ctx.name ? "Check eBay's listings too, then come back to see every store." : "Check today's new and sealed LEGO listings on eBay."}</p>
       <div className="promo-btns">
         {ls.map((l) => (
           <a key={l.kind} className={`pbtn ${l.kind}`} href={l.href} rel="sponsored nofollow noopener" target="_blank" data-buy={l.kind} data-m={region} data-p={ctx.n} data-paid="1" data-s="popup" onClick={() => setOpen(false)}>

@@ -41,11 +41,27 @@ export function ebaySearchUrl(region: Region, n: string, name: string, placement
   return u.toString();
 }
 
+/** eBay's own Deals page in the market, tagged (it runs every day, so the link is always true; no price or discount named). */
+export function ebayDealsUrl(region: Region, placement: string): string | null {
+  const host = REGION[region].ebayHost;
+  const rot = EBAY_ROTATION[host.replace(/^www\./, "")];
+  if (!rot) return null;
+  const u = new URL(`https://${host}/deals`);
+  u.searchParams.set("mkevt", "1");
+  u.searchParams.set("mkcid", "1");
+  u.searchParams.set("mkrid", rot);
+  u.searchParams.set("campid", EBAY_CAMPAIGN_ID);
+  u.searchParams.set("toolid", "10001");
+  u.searchParams.set("customid", subId(region, placement));
+  return u.toString();
+}
+
 /** A tagged Amazon search in the market's own Amazon, or null where the family has no Associates account (Singapore). */
-export function amazonSearchUrl(region: Region, n: string, placement: string, query?: string): string | null {
+export function amazonSearchUrl(region: Region, n: string, placement: string): string | null {
   const a = REGION[region].amazon;
-  if (!a) return null;
-  return `https://${a.host}/s?k=${encodeURIComponent(query ?? `LEGO ${n}`)}&tag=${encodeURIComponent(a.tag)}&ascsubtag=${encodeURIComponent(subId(region, placement, n))}`;
+  // Amazon's Operating Agreement: a link names one specific product, so a set number is required (never a generic search).
+  if (!a || !/^\d{3,7}$/.test(n)) return null;
+  return `https://${a.host}/s?k=${encodeURIComponent(`LEGO ${n}`)}&tag=${encodeURIComponent(a.tag)}&ascsubtag=${encodeURIComponent(subId(region, placement, n))}`;
 }
 
 /** A store or LEGO.com link: the page itself, with a referral the store can see. */

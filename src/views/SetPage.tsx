@@ -15,6 +15,7 @@ import { TrackRecent } from "@/components/Recent";
 import { ShareButton } from "@/components/Share";
 import { storeUrl } from "@/lib/affiliate";
 import { PromoCard } from "@/components/Promos";
+import { ShortlistButton } from "@/components/Shortlist";
 import { themeColor } from "@/lib/themes";
 
 function load(slug: string, region: Region): SetView {
@@ -153,6 +154,11 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
             {v.retiringSoon ? <span className="badge retiring">Retiring soon</span> : null}
           </div>
           <CheckElsewhere region={region} n={set.n} name={set.name} placement="hero" />
+          {v.rows.length ? (
+            <a className="jump-prices" href="#prices">
+              See all {v.rows.length} store prices ↓
+            </a>
+          ) : null}
           <ul className="facts">
             <li>
               <span>Set number</span>
@@ -189,6 +195,7 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
           </ul>
           <div className="set-actions">
             <AddToCollection n={set.n} market={region} name={`${set.n} ${set.name}`} href={regionPath(region, path)} img={v.image} best={v.best} />
+            <ShortlistButton n={set.n} m={region} name={set.name} />
             <ShareButton title={`LEGO ${set.n} ${set.name}`} />
           </div>
           <TrackRecent n={set.n} name={set.name} href={regionPath(region, path)} img={v.image} price={v.best ? money(v.best, region) : undefined} />
@@ -196,7 +203,7 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
       </div>
 
       <div id="promo-ctx" data-n={set.n} data-name={set.name} hidden />
-      <h2>Prices in {R.name}</h2>
+      <h2 id="prices">Prices in {R.name}</h2>
       <PriceTable v={v} />
 
       <AlertForm n={set.n} region={region} symbol={R.symbol} best={v.best} inStock={v.inStockStores > 0} />

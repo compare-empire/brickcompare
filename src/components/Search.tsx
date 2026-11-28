@@ -1,4 +1,6 @@
 "use client";
+import { ebaySearchUrl } from "@/lib/affiliate";
+import type { Region } from "@/lib/regions";
 // Search by set number, name or theme, entirely in the browser over one CDN-cached index per market (/api/index/<market>):
 // typing never reaches a server.
 import { useEffect, useMemo, useState } from "react";
@@ -79,6 +81,21 @@ export function Search({ market, prefix, symbol }: { market: string; prefix: str
           </li>
         ))}
       </ul>
+      {rows && q.trim().length >= 3 ? <EbayFor q={q.trim()} market={market} /> : null}
     </div>
+  );
+}
+
+/** Under the results: the same words on the market's eBay, tagged and labelled Ad (eBay only: Amazon allows no typed-word search). */
+function EbayFor({ q, market }: { q: string; market: string }) {
+  const href = ebaySearchUrl(market as Region, "", "", "search", `LEGO ${q}`.slice(0, 80));
+  if (!href) return null;
+  return (
+    <p className="check-elsewhere">
+      <span className="tag">Ad</span>
+      <a className="pbtn ebay" href={href} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={market} data-paid="1" data-s="search">
+        Search eBay for &ldquo;{q.slice(0, 40)}&rdquo;
+      </a>
+    </p>
   );
 }

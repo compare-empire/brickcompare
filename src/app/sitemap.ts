@@ -23,6 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const y of years(r)) if (setsOfYear(r, y.year).filter((v) => v.inStockStores >= 2).length >= 4) add(regionPath(r, `/years/${y.year}`));
     for (const v of sets) add(regionPath(r, `/set/${v.slug}`));
   }
-  for (const p of ["/about", "/methodology"]) add(p);
+  for (const p of ["/about", "/methodology", "/list-your-store"]) add(p);
   return out;
 }

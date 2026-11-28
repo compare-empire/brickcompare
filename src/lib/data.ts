@@ -351,4 +351,5 @@ export const mostFigs = (region: Region) => pricedSets(region).filter((v) => v.b
 export const mostStocked = (region: Region) => pricedSets(region).filter((v) => v.best).sort((a, b) => b.inStockStores - a.inStockStores || (b.rrp ?? 0) - (a.rrp ?? 0));
 
 /** Every market's retiring-soon count, for the header strip (the layout cannot know the market; the browser picks). */
+export const dealCounts = () => once("dcounts", () => Object.fromEntries(REGIONS.map((r) => [r, deals(r).length])) as Record<Region, number>);
 export const retiringCounts = () => once("rcounts", () => Object.fromEntries(REGIONS.map((r) => [r, retiringSoon(r).length])) as Record<Region, number>);

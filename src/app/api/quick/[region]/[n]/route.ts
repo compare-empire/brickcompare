@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { setView } from "@/lib/data";
-import { amazonSearchUrl, ebaySearchUrl, storeUrl } from "@/lib/affiliate";
+import { ebaySearchUrl, storeUrl } from "@/lib/affiliate";
 import { REGIONS, regionPath, type Region } from "@/lib/regions";
 
 // The quick view's data for one set in one market (DexCompare's quick view): the same rows the set page shows, eBay and Amazon
@@ -28,7 +28,6 @@ export function GET(_req: Request, { params }: { params: { region: string; n: st
       vsRrp: v.vsRrp,
       retiringSoon: v.retiringSoon,
       ebay: ebaySearchUrl(r, v.set.n, v.set.name, "quick"),
-      amazon: amazonSearchUrl(r, v.set.n, "quick"),
       rows: v.rows.slice(0, 12).map((x) => ({ id: x.store.id, store: x.store.name, price: x.price, inStock: x.inStock, url: storeUrl(x.url), seen: x.seen, cheapest: x === v.bestRow })),
       more: Math.max(0, v.rows.length - 12),
     },

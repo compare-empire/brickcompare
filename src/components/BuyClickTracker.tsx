@@ -23,6 +23,12 @@ export function BuyClickTracker() {
       } catch {
         /* analytics never blocks a click */
       }
+      try {
+        const g = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
+        g?.("event", "buy_click", { retailer: a.dataset.buy ?? "unknown", market: a.dataset.m ?? "US", product: a.dataset.p ?? "", paid: a.dataset.paid === "1", surface: a.dataset.s ?? "other" });
+      } catch {
+        /* GA4 off or blocked */
+      }
     };
     document.addEventListener("click", on, true);
     document.addEventListener("auxclick", on, true);

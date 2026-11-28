@@ -1,3 +1,4 @@
+import { PromoCard } from "@/components/Promos";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allMinifigs, isIndexable, minifigView, pricedSets } from "@/lib/data";
@@ -41,6 +42,7 @@ export function Minifigures({ region }: { region: Region }) {
           </a>
         ))}
       </div>
+      <PromoCard region={region} placement="minifigs" wide />
     </main>
   );
 }
@@ -88,7 +90,10 @@ export function MinifigPage({ id, region }: { id: string; region: Region }) {
           </ul>
           {ebay ? (
             <p>
-              Loose figure on eBay: <a href={ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={region} data-p={m.fig.id} data-paid="1">link</a> <span className="tag">Ad</span>
+              <span className="tag">Ad</span>{" "}
+              <a className="pbtn ebay" href={ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={region} data-p={m.fig.id} data-paid="1" data-s="minifig">
+                Check eBay for this minifigure
+              </a>
             </p>
           ) : null}
           <p className="muted small">We show no loose-figure value until we have real sold prices for it; the cheapest set is a real store price today.</p>
@@ -96,6 +101,7 @@ export function MinifigPage({ id, region }: { id: string; region: Region }) {
       </div>
       <h2>Sets with {m.fig.name}</h2>
       <SetGrid items={m.sets} />
+      <PromoCard region={region} placement="minifigs" wide />
     </main>
   );
 }

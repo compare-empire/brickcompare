@@ -8,11 +8,11 @@ import { REGION, type Region } from "@/lib/regions";
 import { BAR_THEMES, themeSlug } from "@/lib/themes";
 import { Logo } from "./Logo";
 import { DealStrip } from "./Promos";
+import { SaleBar } from "./SaleBar";
 import { regionOfPath, RegionSwitch } from "./RegionNav";
 
-const IN: Record<Region, string> = { US: "the US", AU: "Australia", UK: "the UK", CA: "Canada", EU: "Europe", SG: "Singapore" };
 
-export function Header({ retiring }: { retiring: Record<Region, number> }) {
+export function Header({ retiring, deals }: { retiring: Record<Region, number>; deals: Record<Region, number> }) {
   const path = usePathname() || "/";
   const region = regionOfPath(path);
   const p = REGION[region].prefix;
@@ -25,13 +25,7 @@ export function Header({ retiring }: { retiring: Record<Region, number> }) {
   }, []);
   return (
     <>
-      {n > 0 ? (
-        <p className="top-strip">
-          <a href={`${p}/retiring-soon`}>
-            {n} LEGO set{n === 1 ? " is" : "s are"} retiring soon in {IN[region]}. <u>See them before they go</u>
-          </a>
-        </p>
-      ) : null}
+      <SaleBar region={region} deals={deals[region] ?? 0} retiring={n} />
       <header className="site-head">
         <div className="head-in">
           <a href={p || "/"} className="logo" aria-label="BrickCompare home">

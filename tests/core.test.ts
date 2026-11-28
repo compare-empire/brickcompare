@@ -105,3 +105,15 @@ test("promos: tagged, labelled Ad, sponsored, one pop-up a visit", () => {
   assert.ok((s.match(/className="tag">Ad</g) ?? []).length >= 3);
   assert.doesNotMatch(s, />\s*Cheapest\s*</);
 });
+
+test("Amazon's Operating Agreement: no Amazon link in an overlay, only for one named set, not in Amazon's orange", () => {
+  for (const f of ["src/components/QuickView.tsx", "src/components/Search.tsx"]) assert.doesNotMatch(readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, ""), /amazon/i, f);
+  const promos = readFileSync("src/components/Promos.tsx", "utf8");
+  const pop = promos.slice(promos.indexOf("export function PromoPop"));
+  assert.doesNotMatch(pop.replace(/\/\/.*$/gm, ""), /amazonSearchUrl/);
+  const strip = promos.slice(promos.indexOf("export function DealStrip"), promos.indexOf("export function PromoCard"));
+  assert.doesNotMatch(strip, /amazonSearchUrl/);
+  assert.match(readFileSync("src/lib/affiliate.ts", "utf8"), /if \(!a \|\| !\/\^\\d\{3,7\}\$\/\.test\(n\)\) return null;/);
+  assert.doesNotMatch(readFileSync("src/app/globals.css", "utf8"), /#ffa41c|#ff9900/i);
+  assert.match(readFileSync("src/app/layout.tsx", "utf8"), /As an Amazon Associate we earn from qualifying purchases/);
+});

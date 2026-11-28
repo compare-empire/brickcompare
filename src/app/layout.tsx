@@ -6,7 +6,8 @@ import { BottomNav, Header } from "@/components/Header";
 import { RegionSuggest } from "@/components/RegionSuggest";
 import { PromoPop } from "@/components/Promos";
 import { QuickView } from "@/components/QuickView";
-import { retiringCounts } from "@/lib/data";
+import { dealCounts, retiringCounts } from "@/lib/data";
+import { GA4_ID, ga4BootScript, ga4ScriptSrc } from "@/lib/ga4";
 import "@fontsource-variable/nunito/wght.css";
 import "./globals.css";
 
@@ -24,11 +25,17 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      {GA4_ID ? (
+        <head>
+          <script async src={ga4ScriptSrc(GA4_ID)} />
+          <script dangerouslySetInnerHTML={{ __html: ga4BootScript(GA4_ID) }} />
+        </head>
+      ) : null}
       <body>
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Header retiring={retiringCounts()} />
+        <Header retiring={retiringCounts()} deals={dealCounts()} />
         <RegionSuggest />
         <div id="main">{children}</div>
         <footer className="site-foot">
@@ -43,10 +50,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="/disclosure">Affiliate disclosure</a>
               <a href="/privacy">Privacy</a>
               <a href="/terms">Terms</a>
+              <a href="/list-your-store">List your store</a>
+              <a href="/shortlist">My shortlist</a>
+              <a href="/our-sites">Our other sites</a>
               <a href="/account">Sign in</a>
             </nav>
             <p className="kid-note">Under 18? Ask a parent or guardian before you buy anything online. We never sell anything ourselves: every price is a real store&rsquo;s.</p>
             <p>{SITE.disclaimer}</p>
+            <p>As an Amazon Associate we earn from qualifying purchases. Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. eBay links are eBay Partner Network ads.</p>
             <p>
               Set facts from <a href={SITE.catalogCredit.url}>{SITE.catalogCredit.name}</a>. Prices are each store&rsquo;s own, in its own currency, never converted. Some links earn us a commission at no cost to you.
             </p>

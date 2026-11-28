@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import { globalAlternates } from "@/lib/seo";
+
+// Our other sites (the family's one footer link, CLAUDE.md "Two sides, one footer link"). BrickCompare is on the side away from
+// the trading-card and wargame sites (TCG_SIDE in the family's lib/family-network.ts does not name it), so it lists only that
+// side: brand names, one URL each.
+export const dynamic = "force-static";
+export const metadata: Metadata = { title: "Our other sites", description: "Other independent price comparison sites run by the BrickCompare team.", alternates: globalAlternates("/our-sites") };
+
+const SITES: [string, string, string][] = [
+  ["FigureCompare", "https://figurecompare.com", "Anime figure prices"],
+  ["SportsCardCompare", "https://sportscardcompare.com", "Sealed sports card box prices"],
+  ["Compare Empire", "https://compareempire.com", "Tech and appliance prices"],
+  ["CamCompare", "https://www.camcompare.app", "Camera and lens prices"],
+  ["ScentCompare", "https://scentcompare.app", "Perfume and cologne prices"],
+  ["MotorCompare", "https://motorcompare.app", "Car parts prices"],
+];
+
+export default function Page() {
+  return (
+    <main className="wrap prose">
+      <h1>Our other sites</h1>
+      <p>BrickCompare is one of a few independent price comparison sites run by the same small team.</p>
+      <ul>
+        {SITES.map(([name, url, what]) => (
+          <li key={url}>
+            <a href={url}>{name}</a>: {what}
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}

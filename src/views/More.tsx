@@ -1,3 +1,4 @@
+import { PromoCard } from "@/components/Promos";
 // The stats and browse pages (owner, 2026-11-28: "more stats like brickeconomy"): every figure is computed from today's store
 // prices, our own recorded daily lows and Rebrickable's catalogue. Nothing is estimated except where a page says so.
 import type { Metadata } from "next";
@@ -112,6 +113,7 @@ export function Stats({ region }: { region: Region }) {
       <p className="muted small">
         Prices are each store&rsquo;s own, never converted. A set&rsquo;s value here is what it costs to buy new today, not a guess at what it will be worth.
       </p>
+      <PromoCard region={region} placement="more" wide />
     </main>
   );
 }
@@ -166,6 +168,7 @@ export function Years({ region }: { region: Region }) {
           </a>
         ))}
       </div>
+      <PromoCard region={region} placement="more" wide />
     </main>
   );
 }
@@ -203,6 +206,7 @@ export function YearPage({ y, region }: { y: string; region: Region }) {
       </p>
       <GridControls themes={[...new Set(list.map((v) => v.set.theme))].sort()} />
       <SetGrid items={list.slice(0, 300)} controls />
+      <PromoCard region={region} placement="more" wide />
     </main>
   );
 }
@@ -242,6 +246,7 @@ export function BandPage({ slug, region }: { slug: string; region: Region }) {
       <p className="muted">{list.length} sets in stock at this price today, biggest discount first.</p>
       <GridControls themes={[...new Set(list.map((v) => v.set.theme))].sort()} />
       <SetGrid items={list.slice(0, 300)} controls />
+      <PromoCard region={region} placement="more" wide />
     </main>
   );
 }

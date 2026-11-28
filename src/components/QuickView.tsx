@@ -1,9 +1,11 @@
 "use client";
 // Quick view (DexCompare's): the "Quick view" button on any set card opens a dialog with that set's prices in this market,
-// eBay and Amazon first as Ad rows with coloured buttons (no price claimed), then every store, cheapest in stock first. Data
+// eBay first as an Ad row with its coloured button (no price claimed; no Amazon link in an overlay: Amazon's Operating
+// Agreement, family rule 2026-11-02, so Amazon stays on the set page), then every store, cheapest in stock first. Data
 // comes from /api/quick/<market>/<set>, CDN-cached; nothing is stored. One listener for the whole page.
 import { useEffect, useRef, useState } from "react";
 import { money, type Region } from "@/lib/regions";
+import { ShortlistButton } from "./Shortlist";
 
 interface Quick {
   n: string;
@@ -19,7 +21,6 @@ interface Quick {
   vsRrp: number | null;
   retiringSoon: boolean;
   ebay: string | null;
-  amazon: string | null;
   rows: { id: string; store: string; price: number; inStock: boolean; url: string; seen: string; cheapest: boolean }[];
   more: number;
 }
@@ -94,17 +95,6 @@ export function QuickView() {
                   </a>
                 </li>
               ) : null}
-              {d.amazon ? (
-                <li className="qv-row paid">
-                  <span className="qv-who">
-                    <span className="store">Amazon</span> <span className="tag">Ad</span>
-                  </span>
-                  <span className="muted qv-p">See price</span>
-                  <a className="pbtn amazon" href={d.amazon} rel="sponsored nofollow noopener" target="_blank" data-buy="amazon" data-m={m} data-p={d.n} data-paid="1" data-s="quick">
-                    Check Amazon
-                  </a>
-                </li>
-              ) : null}
               {d.rows.map((r) => (
                 <li key={r.id} className={r.inStock ? "qv-row" : "qv-row oos"}>
                   <span className="qv-who">
@@ -119,6 +109,9 @@ export function QuickView() {
                 </li>
               ))}
             </ul>
+            <div className="qv-actions">
+              <ShortlistButton n={d.n} m={m} name={d.name} />
+            </div>
             <a className="btn qv-all" href={d.href}>
               See the full page{d.more ? ` (${d.more} more stores)` : ""}, stats and price history
             </a>

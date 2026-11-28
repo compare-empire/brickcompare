@@ -1,6 +1,8 @@
 // Store health and freshness (the family's ops monitor pattern): reads data/meta.json and the LEGO.com files, and the live site
 // when SITE_URL is set. Prints every check; exits 1 when any is RED so GitHub emails the owner.
 import { readFileSync, existsSync } from "fs";
+import { pricedSets } from "../src/lib/data";
+import type { Region } from "../src/lib/regions";
 
 type Check = { name: string; ok: boolean; detail: string };
 const checks: Check[] = [];
@@ -16,6 +18,15 @@ async function main() {
     // One stale store is a note (Compare Empire's read stops a store that blocks it); half of a market stale is RED.
     if (stores.length) add(`${r} stores read in the last 48 hours`, stale.length * 2 < stores.length, `${stores.length - stale.length} of ${stores.length} fresh${stale.length ? `; stale: ${stale.join(", ")}` : ""}`);
     if (r !== "SG") add(`${r} LEGO.com read in the last 36 hours`, hours(m.lego?.updatedAt) <= 36, `last ${m.lego?.updatedAt ?? "never"}${m.lego?.run?.stopped ? `, stopped: ${m.lego.run.stopped}` : ""}`);
+  }
+  // Set coverage (audit 2026-11-28): sets two or more stores have in stock, and sets with LEGO's own price. Floors are about half
+  // of what the 28 Nov full read gave, so a lost source (a store list, LEGO.com's theme pages) turns RED, not a quiet day.
+  const FLOOR: Partial<Record<Region, { two: number; rrp: number }>> = { US: { two: 250, rrp: 400 }, AU: { two: 350, rrp: 450 }, UK: { two: 350, rrp: 400 }, CA: { two: 100, rrp: 400 }, EU: { two: 150, rrp: 400 } };
+  for (const [r, f] of Object.entries(FLOOR) as [Region, { two: number; rrp: number }][]) {
+    const v = pricedSets(r);
+    const two = v.filter((x) => x.inStockStores >= 2).length;
+    const rrp = v.filter((x) => x.rrp).length;
+    add(`${r} set coverage`, two >= f.two && rrp >= f.rrp, `${two} sets with 2+ stores in stock (floor ${f.two}), ${rrp} with LEGO's RRP (floor ${f.rrp})`);
   }
   const site = process.env.SITE_URL;
   if (site) {

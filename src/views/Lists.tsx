@@ -1,3 +1,4 @@
+import { MascotGuide } from "@/components/MascotGuide";
 import { PromoCard } from "@/components/Promos";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -66,11 +67,12 @@ export function Home({ region }: { region: Region }) {
           <label className="sr-only" htmlFor="home-q">
             Search by set number, name or theme
           </label>
-          <input id="home-q" name="q" placeholder="Try 75192, Titanic or Hogwarts" autoComplete="off" enterKeyHint="search" />
+          <input id="home-q" name="q" placeholder="Try 75192, Titanic or Hogwarts" autoComplete="off" enterKeyHint="search" data-guide-target="" />
           <button className="btn" type="submit">
             Search
           </button>
         </form>
+        <MascotGuide examples={["Millennium Falcon", "Hogwarts", "Bluey", "Technic"]} submit />
         <div className="hero-chips">
           <a href={regionPath(region, "/deals")}>Deals</a>
           <a href={regionPath(region, "/retiring-soon")}>Retiring soon</a>
