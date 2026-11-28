@@ -80,3 +80,10 @@ sets under RRP and eBay's own Deals page as an ad), the shortlist with its best 
 browser only), Penny under the home search, the Santa hat until 27 December, `/list-your-store` (email, with the backlink ask),
 `/our-sites` (the side away from the card sites), a GA4 hook that stays off until `NEXT_PUBLIC_GA4_ID` is set, the amber age
 past 12 hours, a jump to the prices on phones, and a set-coverage check in the ops monitor.
+
+## 2026-11-28: `[owner-now]` skips the build gap, only on the owner's word
+
+The owner wrote "deploy urgently now ignoring limit" at 11:22 UTC, three hours after production last built (the 8-hour
+`[urgent]` floor would hold the release to 17:51 UTC). `scripts/vercel-ignore-build.sh` now takes `[owner-now]` in the
+subject as the owner's own override, as MTG Compare's did the same morning. It still needs `[deploy]`. Never use it
+without the owner saying so in his own words.

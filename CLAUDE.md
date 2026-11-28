@@ -23,7 +23,7 @@ static engine of TCG Prices and DexCompare: data in GitHub, pages on Vercel's CD
 
 One production build per 12 hours, production only (owner, 2026-11-02: Vercel spend capped at $5 to $6 a day).
 `scripts/vercel-ignore-build.sh` builds only a commit whose SUBJECT carries `[deploy]` (or `[preview]` on the `preview`
-branch). The data commit carries `[deploy]` only while the repository variable `RELEASES` is `on`, and it stays off until
+branch). `[owner-now]` beside `[deploy]` skips the gap, only when the owner says to ignore the limit (2026-11-28). The data commit carries `[deploy]` only while the repository variable `RELEASES` is `on`, and it stays off until
 the preview passes the owner's acceptance list. Never put either marker in a subject on your own initiative.
 `claude/*` branches never deploy.
 
