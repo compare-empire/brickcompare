@@ -2,13 +2,13 @@ name: Probe big stores
 on:
   push:
     branches: [claude/project-thread-rztsof]
-    paths: [scripts/probe/**, .github/workflows/probe-bigbox.yml]
+    paths: [scripts/probe/**, scripts/bigbox.ts, .github/workflows/probe-bigbox.yml]
 permissions:
   contents: read
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,4 +16,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npx tsx scripts/probe/bigbox3.ts
+      - run: npx tsx scripts/bigbox.ts
+        env:
+          BIGBOX_MINUTES: "12"
+      - run: node -e 'const d=require("./data/cache/bigbox-offers.json");console.log(JSON.stringify(d.read));for(const s of ["us-bestbuy","us-gamestop","us-boscovs"]){const l=d.listings.filter(x=>x.s===s);console.log(s,l.length);for(const x of l.slice(0,15))console.log(" ",x.n,x.p,x.st,x.u)}'
