@@ -28,7 +28,8 @@ const unesc = (s: string) => s.replace(/\\u0026/g, "&").replace(/\\u2019|’/g, 
 const setOf = (title: string) => legoSetOf({ title, vendor: "LEGO", variants: [{ sku: null }] });
 
 function keep(store: string, mine: Map<string, Listing>, l: Listing) {
-  if (refuseListing(l.n, l.title ?? "", l.u)) return;
+  // Boscov's URLs end in the store's own product id (/product/lego-creator-retro-camera/817939): the handle is the part before it.
+  if (refuseListing(l.n, l.title ?? "", l.u.replace(/\/\d+$/, ""))) return;
   if (!(l.p >= 500) || l.p >= 999_900) return;
   const was = mine.get(l.n);
   if (!was || (l.st && !was.st) || (l.st === was.st && l.p < was.p)) mine.set(l.n, { ...l, s: store });
@@ -68,9 +69,9 @@ async function bestBuy() {
   let why: string | undefined;
   const skus = new Set<string>();
   for (let page = 1; page <= 50 && Date.now() < DEADLINE; page++) {
-    const r = await get(`https://www.bestbuy.com/site/searchpage.jsp?st=lego&cp=${page}`);
+    const r = await get(`https://www.bestbuy.com/site/searchpage.jsp?st=lego${page > 1 ? `&cp=${page}` : ""}`);
     if (!r.ok) {
-      ok = page > 3;
+      ok = page > 1; // a refused later page (robots.txt may disallow paging) keeps what the first pages gave
       why = r.why;
       break;
     }
@@ -100,7 +101,7 @@ function offerOf(html: string, seller?: RegExp): { name: string; price: number; 
       if (!(t === "Product" || (Array.isArray(t) && t.includes("Product")))) continue;
       const p = node as { name?: string; description?: string; image?: string | string[]; offers?: unknown };
       const offers = (Array.isArray(p.offers) ? p.offers : [p.offers]).filter(Boolean) as { price?: string | number; priceCurrency?: string; availability?: string; itemCondition?: string; seller?: { name?: string }; name?: string }[];
-      const o = offers.find((x) => (!x.itemCondition || /NewCondition/.test(x.itemCondition)) && (!seller || seller.test(x.seller?.name ?? "")) && (!x.priceCurrency || x.priceCurrency === "USD") && x.price != null);
+      const o = offers.find((x) => (!x.itemCondition || /schema\.org\/New(Condition)?$/i.test(x.itemCondition)) && (!seller || seller.test(x.seller?.name ?? "")) && (!x.priceCurrency || x.priceCurrency === "USD") && x.price != null);
       if (!o || !p.name) return null;
       const img = Array.isArray(p.image) ? p.image[0] : p.image;
       return { name: unesc(p.name), price: Math.round(Number(o.price) * 100), inStock: /InStock|LimitedAvailability/i.test(o.availability ?? ""), desc: p.description ?? "", ...(img?.startsWith("https://") ? { img } : {}) };
