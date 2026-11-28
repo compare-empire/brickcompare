@@ -51,3 +51,9 @@ export function money(cents: number | null | undefined, region: Region): string 
   const s = v >= 1000 ? v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : v.toFixed(2);
   return `${REGION[region].symbol}${s}`;
 }
+
+/** A price per piece: cents with a fraction, shown to three decimals ("A$0.095"). */
+export function perPiece(cents: number | null | undefined, region: Region): string {
+  if (cents == null || !Number.isFinite(cents)) return "—";
+  return `${REGION[region].symbol}${(cents / 100).toFixed(3)}`;
+}

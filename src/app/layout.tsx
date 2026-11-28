@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import { SITE } from "@/site.config";
-import { NavLinks, RegionSwitch } from "@/components/RegionNav";
 import { BuyClickTracker } from "@/components/BuyClickTracker";
-import { Logo } from "@/components/Logo";
+import { BottomNav, Header } from "@/components/Header";
+import { RegionSuggest } from "@/components/RegionSuggest";
+import { retiringCounts } from "@/lib/data";
+import "@fontsource-variable/nunito/wght.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,25 +17,18 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#17202e" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <header className="site-head">
-          <div className="wrap">
-            <a href="/" className="logo">
-              <Logo />
-              <span>
-                Brick<span className="logo-accent">Compare</span>
-              </span>
-            </a>
-            <NavLinks />
-            <RegionSwitch />
-          </div>
-        </header>
-        {children}
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <Header retiring={retiringCounts()} />
+        <RegionSuggest />
+        <div id="main">{children}</div>
         <footer className="site-foot">
           <div className="wrap">
             <nav aria-label="Footer">
@@ -44,12 +39,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="/terms">Terms</a>
               <a href="/account">Sign in</a>
             </nav>
+            <p className="kid-note">Under 18? Ask a parent or guardian before you buy anything online. We never sell anything ourselves: every price is a real store&rsquo;s.</p>
             <p>{SITE.disclaimer}</p>
             <p>
               Set facts from <a href={SITE.catalogCredit.url}>{SITE.catalogCredit.name}</a>. Prices are each store&rsquo;s own, in its own currency, never converted. Some links earn us a commission at no cost to you.
             </p>
           </div>
         </footer>
+        <BottomNav />
         <BuyClickTracker />
         <Analytics />
       </body>

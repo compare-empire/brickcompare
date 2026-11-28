@@ -51,3 +51,43 @@ export function setNumberFromSlug(slug: string): string | null {
   const m = /^(\d{3,7})(?:-|$)/.exec(slug);
   return m ? m[1] : null;
 }
+
+/** A colour per big theme for the theme bar, tiles and card dots (our own palette; never a logo or a trademark colour scheme). */
+const THEME_COLORS: Record<string, string> = {
+  "Star Wars": "#3b5bdb",
+  Technic: "#495057",
+  Icons: "#c2255c",
+  City: "#1c7ed6",
+  "Harry Potter": "#7048e8",
+  Ninjago: "#2f9e44",
+  Friends: "#e64980",
+  Marvel: "#e03131",
+  DC: "#1864ab",
+  Ideas: "#f08c00",
+  Creator: "#f76707",
+  Duplo: "#fab005",
+  Disney: "#4263eb",
+  Speed: "#d6336c",
+  "Speed Champions": "#d6336c",
+  Architecture: "#868e96",
+  Botanicals: "#37b24d",
+  Minecraft: "#5c940d",
+  "Jurassic World": "#2b8a3e",
+  DREAMZzz: "#9c36b5",
+  Art: "#1098ad",
+  Classic: "#f59f00",
+  Minifigures: "#fd7e14",
+  Animal: "#74b816",
+  Sonic: "#1971c2",
+  "Super Mario": "#e8590c",
+  Wicked: "#2b8a3e",
+};
+export function themeColor(theme: string): string {
+  if (THEME_COLORS[theme]) return THEME_COLORS[theme];
+  let h = 0;
+  for (const c of theme) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return `hsl(${h} 60% 45%)`;
+}
+
+/** The themes in the bar under the header, in this order (the ones people shop most). */
+export const BAR_THEMES = ["Star Wars", "City", "Technic", "Friends", "Marvel", "Ninjago", "Harry Potter", "Icons", "Disney", "Super Mario", "Minecraft"];

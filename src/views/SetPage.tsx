@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { SITE } from "@/site.config";
-import { change, figIndex, getSet, history, isIndexable, pricedSets, setView, type SetView } from "@/lib/data";
-import { money, REGION, regionPath, REGIONS, type Region } from "@/lib/regions";
+import { change, figIndex, getSet, history, isIndexable, pricedSets, setStats, setView, type SetView } from "@/lib/data";
+import { money, perPiece, REGION, regionPath, REGIONS, type Region } from "@/lib/regions";
 import { jsonLd, regionAlternates } from "@/lib/seo";
 import { setNumberFromSlug, setSlug, themeSlug } from "@/lib/themes";
 import { PriceTable } from "@/components/PriceTable";
@@ -11,6 +11,10 @@ import { PriceChart } from "@/components/PriceChart";
 import { SetGrid } from "@/components/SetCard";
 import { AlertForm } from "@/components/member/AlertForm";
 import { AddToCollection } from "@/components/member/Collection";
+import { TrackRecent } from "@/components/Recent";
+import { ShareButton } from "@/components/Share";
+import { storeUrl } from "@/lib/affiliate";
+import { themeColor } from "@/lib/themes";
 
 function load(slug: string, region: Region): SetView {
   const n = setNumberFromSlug(slug);
@@ -75,6 +79,7 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
     .slice(0, 8);
   const ppp = v.best && set.pieces ? v.best / set.pieces : null;
   const R = REGION[region];
+  const st = setStats(v);
 
   const faq: [string, string][] = [
     [
@@ -133,6 +138,10 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
       <div className="set-top">
         <div className="set-photo">{v.image ? <img src={v.image} alt={`LEGO ${set.n} ${set.name} box`} width={480} height={360} fetchPriority="high" /> : <span className="noimg">{set.n}</span>}</div>
         <div>
+          <a className="theme-pill" href={regionPath(region, `/themes/${themeSlug(set.theme)}`)} style={{ ["--tc" as string]: themeColor(set.theme) }}>
+            {set.theme}
+            {set.sub ? ` · ${set.sub}` : ""}
+          </a>
           <h1>
             LEGO {set.theme} {set.n} {set.name}
           </h1>
@@ -177,7 +186,11 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
               {v.retiringSoon ? "Retiring soon" : "Not announced"}
             </li>
           </ul>
-          <AddToCollection n={set.n} market={region} name={`${set.n} ${set.name}`} href={regionPath(region, path)} img={v.image} best={v.best} />
+          <div className="set-actions">
+            <AddToCollection n={set.n} market={region} name={`${set.n} ${set.name}`} href={regionPath(region, path)} img={v.image} best={v.best} />
+            <ShareButton title={`LEGO ${set.n} ${set.name}`} />
+          </div>
+          <TrackRecent n={set.n} name={set.name} href={regionPath(region, path)} img={v.image} price={v.best ? money(v.best, region) : undefined} />
         </div>
       </div>
 
@@ -185,6 +198,61 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
       <PriceTable v={v} />
 
       <AlertForm n={set.n} region={region} symbol={R.symbol} best={v.best} inStock={v.inStockStores > 0} />
+
+      <h2>Set stats</h2>
+      <ul className="stat-tiles set-stats">
+        <li>
+          <span>Today&rsquo;s best price</span>
+          <b>{v.best ? money(v.best, region) : "—"}</b>
+          {v.vsRrp != null ? <em className={v.vsRrp >= 0 ? "up" : "down"}>{v.vsRrp >= 0 ? `${v.vsRrp}% under RRP` : `${-v.vsRrp}% over RRP`}</em> : null}
+        </li>
+        <li>
+          <span>Price per piece</span>
+          <b>{perPiece(st.perPiece, region)}</b>
+          {st.valueRank ? <em>#{st.valueRank.rank} of {st.valueRank.of} in {set.theme}</em> : null}
+        </li>
+        <li>
+          <span>Price per minifigure</span>
+          <b>{st.perFig ? money(st.perFig, region) : "—"}</b>
+          {figs.length ? <em>{figs.length} minifigure{figs.length === 1 ? "" : "s"}</em> : null}
+        </li>
+        <li>
+          <span>Lowest price we have seen</span>
+          <b>{st.low ? money(st.low.p, region) : "—"}</b>
+          {st.low ? <em>on {st.low.d}</em> : <em>tracking from today</em>}
+        </li>
+        <li>
+          <span>Highest daily low</span>
+          <b>{st.high ? money(st.high.p, region) : "—"}</b>
+          {st.high ? <em>on {st.high.d}</em> : null}
+        </li>
+        <li>
+          <span>Store price spread</span>
+          <b>{st.spread ? money(st.spread.save, region) : "—"}</b>
+          {st.spread ? <em>between the cheapest and dearest store</em> : <em>needs 2+ stores in stock</em>}
+        </li>
+        <li>
+          <span>Size in {set.theme}</span>
+          <b>{set.pieces.toLocaleString("en-US")} pcs</b>
+          {st.piecesRank ? <em>#{st.piecesRank.rank} biggest of {st.piecesRank.of}</em> : null}
+        </li>
+        <li>
+          <span>Stores tracking it</span>
+          <b>{st.listed}</b>
+          <em>{v.inStockStores} in stock today</em>
+        </li>
+        <li>
+          <span>On shelves since</span>
+          <b>{set.year}</b>
+          <em>{st.age ? `${st.age} year${st.age === 1 ? "" : "s"} ago` : "this year"}</em>
+        </li>
+        <li>
+          <span>Retirement</span>
+          <b>{v.retiringSoon ? "Retiring soon" : "Not announced"}</b>
+          {v.retiringSoon && v.lego?.rsSince ? <em>flagged by LEGO.com since {v.lego.rsSince.slice(0, 10)}</em> : <em>LEGO publishes no dates</em>}
+        </li>
+      </ul>
+      <p className="muted small">Our own figures from {st.days ? `${st.days} day${st.days === 1 ? "" : "s"} of` : "today's"} store prices in {R.name}. Ranks compare the {set.theme} sets we price here.</p>
 
       <h2>Price history and value</h2>
       <p className="muted small">
@@ -252,6 +320,16 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
           <h2>More {set.theme} sets</h2>
           <SetGrid items={related} />
         </>
+      ) : null}
+      {v.bestRow ? (
+        <div className="sticky-buy" aria-label="Best price">
+          <span>
+            <b>{money(v.best, region)}</b> <span className="muted">at {v.bestRow.store.name}</span>
+          </span>
+          <a className="btn" href={storeUrl(v.bestRow.url)} rel="nofollow noopener" target="_blank" data-buy={v.bestRow.store.id} data-m={region} data-p={set.n} data-r="sticky">
+            Go to store
+          </a>
+        </div>
       ) : null}
     </main>
   );

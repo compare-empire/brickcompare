@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { allSets, bestValue, deals, isIndexable, meta, pricedSets, prices, retiringSoon, themeBySlug, themes } from "@/lib/data";
-import { money, REGION, regionPath, type Region } from "@/lib/regions";
+import { allSets, BANDS, bestValue, bigBuilds, deals, inBand, isIndexable, meta, mostFigs, mostStocked, pricedSets, prices, retiringSoon, themeBySlug, themes, themeStats, type Band, type SetView } from "@/lib/data";
+import { money, perPiece, REGION, regionPath, type Region } from "@/lib/regions";
 import { jsonLd, regionAlternates } from "@/lib/seo";
-import { DEAL_THEMES, themeSlug } from "@/lib/themes";
+import { DEAL_THEMES, themeColor, themeSlug } from "@/lib/themes";
 import { SetGrid } from "@/components/SetCard";
+import { FeatureBanner, Row, Showcase, StoreHero } from "@/components/store/Store";
+import { RecentStrip } from "@/components/Recent";
+import { GridControls } from "@/components/GridControls";
 import { SITE } from "@/site.config";
 import { inRegion } from "./SetPage";
 
@@ -21,19 +24,25 @@ export function homeMetadata(region: Region): Metadata {
 
 export function Home({ region }: { region: Region }) {
   const R = REGION[region];
+  const p = REGION[region].prefix;
   const sets = pricedSets(region);
   const live = sets.filter((v) => v.best);
-  const retiring = retiringSoon(region).slice(0, 8);
-  const top = deals(region).slice(0, 8);
-  const value = bestValue(region).slice(0, 8);
+  const retiringAll = retiringSoon(region);
+  const top = deals(region);
+  const value = bestValue(region).slice(0, 12);
+  const yearNow = new Date().getUTCFullYear();
   const fresh = live
-    .filter((v) => v.isNew || v.set.year >= new Date().getFullYear())
+    .filter((v) => v.isNew || v.set.year >= yearNow)
     .sort((a, b) => b.inStockStores - a.inStockStores)
-    .slice(0, 8);
-  const most = [...live].sort((a, b) => b.inStockStores - a.inStockStores || (b.rrp ?? 0) - (a.rrp ?? 0)).slice(0, 8);
-  const t = themes(region).slice(0, 16);
+    .slice(0, 12);
+  const most = mostStocked(region);
+  const pocket = inBand(region, BANDS[0]).filter((v) => v.inStockStores >= 1).slice(0, 12);
+  const big = bigBuilds(region).slice(0, 12);
+  const figsRow = mostFigs(region).slice(0, 12);
+  const tiles = themeStats(region).filter((t) => t.image && t.inStock >= 3).slice(0, 12);
   const stores = Object.keys(prices(region).stores).length;
   const updated = prices(region).updatedAt;
+  const imgs = (xs: SetView[]) => xs.filter((v) => v.image).slice(0, 3).map((v) => v.image!);
   const ld = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -42,86 +51,135 @@ export function Home({ region }: { region: Region }) {
     potentialAction: { "@type": "SearchAction", target: `${SITE.url}${regionPath(region, "/search")}?q={q}`, "query-input": "required name=q" },
   };
   return (
-    <>
+    <main className="wrap home">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ld)} />
-      <section className="hero">
-        <div className="wrap">
-          <h1>Sealed LEGO sets for less, in {inRegion(region)}</h1>
-          <p>
-            Every store we track, side by side, in {R.currency}. Find the cheapest price for any set, see which sets LEGO is retiring soon, and know what your collection is worth today.
-          </p>
-          <form className="search-box" action={regionPath(region, "/search")} method="get" role="search">
-            <label className="sr-only" htmlFor="home-q">
-              Search by set number, name or theme
-            </label>
-            <input id="home-q" name="q" placeholder="Set number, name or theme, e.g. 75192 or Titanic" autoComplete="off" />
-            <button className="btn" type="submit">
-              Search
-            </button>
-          </form>
-          <div className="stat-row">
-            <div className="stat">
-              <span>Sets priced today</span>
-              <b>{live.length.toLocaleString("en-US")}</b>
-            </div>
-            <div className="stat">
-              <span>Stores in {R.short}</span>
-              <b>{stores}</b>
-            </div>
-            <div className="stat">
-              <span>Retiring soon</span>
-              <b>{retiringSoon(region).length}</b>
-            </div>
-            <div className="stat">
-              <span>Sets in the catalogue</span>
-              <b>{allSets().length.toLocaleString("en-US")}</b>
-            </div>
-          </div>
-          {updated ? <p className="small">Prices updated {updated.slice(0, 16).replace("T", " ")} UTC.</p> : null}
+      <StoreHero aside={<Showcase items={most} />}>
+        <p className="hero-kicker">Sealed LEGO price comparison · {R.name}</p>
+        <h1 className="hero-h1">
+          Find the <span className="hl">cheapest</span> LEGO sets in {inRegion(region)}
+        </h1>
+        <p className="hero-sub">
+          {stores} stores{R.legoLocale ? " and LEGO.com" : ""} side by side, in {R.currency}. See what is on sale, what is retiring soon and what your collection is worth.
+        </p>
+        <form className="hero-search" action={regionPath(region, "/search")} method="get" role="search">
+          <label className="sr-only" htmlFor="home-q">
+            Search by set number, name or theme
+          </label>
+          <input id="home-q" name="q" placeholder="Try 75192, Titanic or Hogwarts" autoComplete="off" enterKeyHint="search" />
+          <button className="btn" type="submit">
+            Search
+          </button>
+        </form>
+        <div className="hero-chips">
+          <a href={regionPath(region, "/deals")}>Deals</a>
+          <a href={regionPath(region, "/retiring-soon")}>Retiring soon</a>
+          <a href={regionPath(region, `/price/${BANDS[0].slug}`)}>Under {R.symbol}25</a>
+          <a href={regionPath(region, "/themes/star-wars")}>Star Wars</a>
+          <a href={regionPath(region, "/themes/friends")}>Friends</a>
+          <a href={regionPath(region, "/themes/technic")}>Technic</a>
         </div>
-      </section>
-      <main className="wrap">
-        <Section title="Retiring soon" href={regionPath(region, "/retiring-soon")} items={retiring} empty={`LEGO.com has no "Retiring soon" sets we can read for ${inRegion(region)} yet.`} />
-        <Section title="Biggest discounts under RRP" href={regionPath(region, "/deals")} items={top} empty="No set is 5% or more under LEGO's RRP today." />
-        <Section title="Best value: lowest price per piece" href={regionPath(region, "/deals#value")} items={value} />
-        <Section title="New this year" items={fresh} />
-        <Section title="Stocked by the most stores" items={most} />
-        <h2>Shop by theme</h2>
-        <div className="chips">
-          {t.map((x) => (
-            <a key={x.slug} href={regionPath(region, `/themes/${x.slug}`)}>
-              {x.theme} <span className="muted">{x.count}</span>
+        <p className="hero-meta">
+          <b>{live.length.toLocaleString("en-US")}</b> sets priced · <b>{retiringAll.length}</b> retiring soon · <b>{allSets().length.toLocaleString("en-US")}</b> in the catalogue
+          {updated ? <> · updated {updated.slice(0, 16).replace("T", " ")} UTC</> : null}
+        </p>
+      </StoreHero>
+
+      <div className="feature-grid">
+        {retiringAll.length ? (
+          <FeatureBanner href={regionPath(region, "/retiring-soon")} tone="red" kicker="Last chance" title="Retiring soon" line={`${retiringAll.length} sets LEGO.com says are leaving. Grab them before prices climb.`} cta="See retiring sets" images={imgs(retiringAll)} />
+        ) : null}
+        {top.length ? (
+          <FeatureBanner href={regionPath(region, "/deals")} tone="blue" kicker="Today's deals" title={`Up to ${top[0].vsRrp}% under RRP`} line={`${top.length} sets selling under LEGO's own price right now.`} cta="Shop the deals" images={imgs(top)} />
+        ) : null}
+        {pocket.length ? (
+          <FeatureBanner href={regionPath(region, `/price/${BANDS[0].slug}`)} tone="yellow" kicker="Pocket money picks" title={`Sets under ${R.symbol}25`} line="Small builds, big fun. Great for gifts and first sets." cta="See them" images={imgs(pocket)} />
+        ) : null}
+        <FeatureBanner href={regionPath(region, "/stats")} tone="green" kicker="LEGO market stats" title="Which theme is cheapest?" line="Discounts, price per piece and record lows for every theme." cta="See the stats" images={[]} />
+      </div>
+
+      <RecentStrip prefix={p} />
+      <Row id="r-retiring" kicker="Leaving LEGO.com" title="Retiring soon" href={regionPath(region, "/retiring-soon")} items={retiringAll.slice(0, 12)} />
+      <Row id="r-deals" kicker="Under RRP today" title="Biggest discounts" href={regionPath(region, "/deals")} items={top.slice(0, 12)} />
+      <Row id="r-pocket" kicker="Pocket money" title={`Great sets under ${R.symbol}25`} href={regionPath(region, `/price/${BANDS[0].slug}`)} items={pocket} />
+      <Row id="r-new" kicker={`New in ${yearNow}`} title="New sets" href={regionPath(region, `/years/${yearNow}`)} items={fresh} />
+      <Row id="r-value" kicker="Most bricks for your money" title="Best value per piece" href={regionPath(region, "/deals#value")} items={value} />
+
+      {tiles.length ? (
+        <section className="store-row" aria-labelledby="r-themes">
+          <div className="store-row-head">
+            <div>
+              <p className="store-row-kicker">Pick your world</p>
+              <h2 id="r-themes" className="store-row-title">
+                Shop by theme
+              </h2>
+            </div>
+            <a href={regionPath(region, "/themes")} className="store-row-all">
+              All themes <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div className="theme-tiles">
+            {tiles.map((t) => (
+              <a key={t.slug} href={regionPath(region, `/themes/${t.slug}`)} className="theme-tile" style={{ ["--tc" as string]: themeColor(t.theme) }}>
+                <span className="theme-tile-img">
+                  <img src={t.image!} alt="" width={160} height={120} loading="lazy" decoding="async" />
+                </span>
+                <span className="theme-tile-name">{t.theme}</span>
+                <span className="theme-tile-sub">
+                  {t.inStock} in stock{t.medianOff != null && t.medianOff > 0 ? ` · typically ${t.medianOff}% off` : ""}
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <Row id="r-big" kicker="2,000+ pieces" title="Big builds" href={regionPath(region, "/stats#big")} items={big} />
+      <Row id="r-figs" kicker="Most minifigures" title="Packed with minifigures" href={regionPath(region, "/stats#figs")} items={figsRow} />
+      <Row id="r-most" kicker="Easy to find" title="Stocked by the most stores" items={most.slice(0, 12)} />
+
+      <section className="store-row" aria-labelledby="r-price">
+        <div className="store-row-head">
+          <div>
+            <p className="store-row-kicker">Any budget</p>
+            <h2 id="r-price" className="store-row-title">
+              Shop by price
+            </h2>
+          </div>
+        </div>
+        <div className="price-bands">
+          {BANDS.map((b) => (
+            <a key={b.slug} href={regionPath(region, `/price/${b.slug}`)}>
+              <b>{bandLabel(b, region)}</b>
+              <span>{inBand(region, b).length} sets</span>
             </a>
           ))}
-          <a href={regionPath(region, "/themes")}>All themes</a>
         </div>
+      </section>
+
+      <section className="how card pad">
         <h2>How BrickCompare works</h2>
-        <div className="prose">
-          <p>
-            We read the LEGO shelves of {stores} stores in {inRegion(region)}
-            {R.legoLocale ? " and LEGO.com itself" : ""} up to twice a day and match each listing to one set by its LEGO set number, nothing else. Prices are the store&rsquo;s own, in {R.currency}, with the time we read
-            them. A price far from LEGO&rsquo;s RRP is left out rather than guessed at.
-          </p>
-          <p>
-            <a href="/methodology">How we compare</a> · <a href="/collection">Track your collection</a> · <a href={regionPath(region, "/minifigures")}>Minifigures</a>
-          </p>
-        </div>
-      </main>
-    </>
+        <ol className="how-steps">
+          <li>
+            <b>We check the stores.</b> {stores} shops{R.legoLocale ? " and LEGO.com" : ""} in {inRegion(region)}, up to twice a day.
+          </li>
+          <li>
+            <b>We match by set number.</b> Only the real set, sealed and new. Nothing used, nothing guessed.
+          </li>
+          <li>
+            <b>You pick the store.</b> Cheapest first, in {R.currency}, with the time we checked.
+          </li>
+        </ol>
+        <p className="small muted">
+          <a href="/methodology">How we compare</a> · <a href="/collection">Track your collection</a> · <a href={regionPath(region, "/minifigures")}>Minifigures</a> · <a href={regionPath(region, "/years")}>Sets by year</a>
+        </p>
+      </section>
+    </main>
   );
 }
 
-function Section({ title, href, items, empty }: { title: string; href?: string; items: ReturnType<typeof pricedSets>; empty?: string }) {
-  if (!items.length && !empty) return null;
-  return (
-    <section>
-      <div className="section-head">
-        <h2>{title}</h2>
-        {href ? <a href={href}>See all</a> : null}
-      </div>
-      {items.length ? <SetGrid items={items} /> : <p className="muted">{empty}</p>}
-    </section>
-  );
+export function bandLabel(b: Band, region: Region): string {
+  const s = REGION[region].symbol;
+  return b.hi === Infinity ? `${s}${b.lo / 100} and up` : b.lo === 0 ? `Under ${s}${b.hi / 100}` : `${s}${b.lo / 100} to ${s}${b.hi / 100}`;
 }
 
 // ---------- retiring soon ----------
@@ -144,7 +202,8 @@ export function RetiringSoon({ region }: { region: Region }) {
         Sets LEGO.com marks &ldquo;Retiring soon&rdquo; in {inRegion(region)}, the ones it has flagged longest first (LEGO does not publish exact dates). Each with today&rsquo;s lowest in-stock price across the
         stores we track and LEGO&rsquo;s RRP. Retired sets often rise in price once stores sell out, but that is never guaranteed.
       </p>
-      <SetGrid items={list} ranked />
+      <GridControls themes={[...new Set(list.map((v) => v.set.theme))].sort()} />
+      <SetGrid items={list} ranked controls />
     </main>
   );
 }
@@ -165,7 +224,8 @@ export function Deals({ region }: { region: Region }) {
       <h1>Best LEGO deals in {inRegion(region)}</h1>
       <p className="prose muted">Real store prices against LEGO&rsquo;s own RRP in {REGION[region].currency}. A set shows here when it is in stock at 5% or more under RRP.</p>
       <h2>Biggest discounts</h2>
-      <SetGrid items={deals(region).slice(0, 24)} ranked />
+      <GridControls themes={[...new Set(deals(region).slice(0, 96).map((v) => v.set.theme))].sort()} />
+      <SetGrid items={deals(region).slice(0, 96)} ranked controls />
       <h2 id="value">Best value per piece (300+ pieces)</h2>
       <SetGrid items={bestValue(region).slice(0, 12)} ranked />
       {DEAL_THEMES.map((th) => {
@@ -195,13 +255,31 @@ export function themesMetadata(region: Region): Metadata {
 }
 
 export function Themes({ region }: { region: Region }) {
+  const ts = themeStats(region);
   return (
     <main className="wrap">
       <h1>LEGO themes in {inRegion(region)}</h1>
+      <p className="muted">Every theme we price, with how many sets are in stock and how far under RRP they usually sell.</p>
+      <div className="theme-tiles">
+        {ts
+          .filter((t) => t.image)
+          .map((t) => (
+            <a key={t.slug} href={regionPath(region, `/themes/${t.slug}`)} className="theme-tile" style={{ ["--tc" as string]: themeColor(t.theme) }}>
+              <span className="theme-tile-img">
+                <img src={t.image!} alt="" width={160} height={120} loading="lazy" decoding="async" />
+              </span>
+              <span className="theme-tile-name">{t.theme}</span>
+              <span className="theme-tile-sub">
+                {t.sets} sets{t.medianOff != null && t.medianOff > 0 ? ` · typically ${t.medianOff}% off` : ""}
+              </span>
+            </a>
+          ))}
+      </div>
+      <h2>Every theme</h2>
       <div className="chips">
-        {themes(region).map((x) => (
+        {ts.map((x) => (
           <a key={x.slug} href={regionPath(region, `/themes/${x.slug}`)}>
-            {x.theme} <span className="muted">{x.count}</span>
+            {x.theme} <span className="muted">{x.sets}</span>
           </a>
         ))}
       </div>
@@ -241,13 +319,38 @@ export function ThemePage({ slug, region }: { slug: string; region: Region }) {
         <a href={regionPath(region, "/")}>Home</a> / <a href={regionPath(region, "/themes")}>Themes</a> / {t.theme}
       </p>
       <h1>LEGO {t.theme} sets in {inRegion(region)}</h1>
-      <p className="muted">
-        {t.list.length} sets priced · {ret.length} retiring soon · cheapest in stock{" "}
-        {(() => {
-          const c = t.list.filter((v) => v.best).sort((a, b) => a.best! - b.best!)[0];
-          return c ? money(c.best, region) : "—";
-        })()}
-      </p>
+      {(() => {
+        const st = themeStats(region).find((x) => x.theme === t.theme);
+        if (!st) return null;
+        return (
+          <ul className="stat-tiles">
+            <li>
+              <span>Sets priced</span>
+              <b>{st.sets}</b>
+            </li>
+            <li>
+              <span>In stock today</span>
+              <b>{st.inStock}</b>
+            </li>
+            <li>
+              <span>Retiring soon</span>
+              <b>{st.retiring}</b>
+            </li>
+            <li>
+              <span>Typical discount</span>
+              <b>{st.medianOff != null ? `${st.medianOff}%` : "—"}</b>
+            </li>
+            <li>
+              <span>Typical price per piece</span>
+              <b>{perPiece(st.medianPpp, region)}</b>
+            </li>
+            <li>
+              <span>Cheapest in stock</span>
+              <b>{st.cheapest ? money(st.cheapest.best, region) : "—"}</b>
+            </li>
+          </ul>
+        );
+      })()}
       {d.length ? (
         <>
           <h2>Best {t.theme} deals</h2>
@@ -260,9 +363,10 @@ export function ThemePage({ slug, region }: { slug: string; region: Region }) {
           <SetGrid items={ret} />
         </>
       ) : null}
-      <h2>{t.list.length > 120 ? `The newest 120 of ${t.list.length} ${t.theme} sets we price` : `Every ${t.theme} set we price`}</h2>
-      <SetGrid items={t.list.slice(0, 120)} />
-      {t.list.length > 120 ? <p className="muted"><a href={regionPath(region, "/search")}>Search</a> for any other {t.theme} set by number or name.</p> : null}
+      <h2>{t.list.length > 240 ? `The newest 240 of ${t.list.length} ${t.theme} sets we price` : `Every ${t.theme} set we price`}</h2>
+      <GridControls />
+      <SetGrid items={t.list.slice(0, 240)} controls />
+      {t.list.length > 240 ? <p className="muted"><a href={regionPath(region, "/search")}>Search</a> for any other {t.theme} set by number or name.</p> : null}
     </main>
   );
 }

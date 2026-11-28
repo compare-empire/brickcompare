@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/site.config";
-import { deals, isIndexable, pricedSets, retiringSoon, themes } from "@/lib/data";
+import { BANDS, deals, inBand, isIndexable, pricedSets, retiringSoon, setsOfYear, themes, years } from "@/lib/data";
 import { regionPath, REGIONS } from "@/lib/regions";
 
 // Only pages we want in Google: a set page only in a market where 2+ stores have it in stock, themes with 2+ such sets. lastmod is
@@ -18,6 +18,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (deals(r).length) add(regionPath(r, "/deals"));
     add(regionPath(r, "/themes"));
     for (const t of themes(r)) if (sets.filter((v) => v.set.theme === t.theme).length >= 2) add(regionPath(r, `/themes/${t.slug}`));
+    if (pricedSets(r).length > 50) add(regionPath(r, "/stats"));
+    for (const b of BANDS) if (inBand(r, b).length >= 4) add(regionPath(r, `/price/${b.slug}`));
+    for (const y of years(r)) if (setsOfYear(r, y.year).filter((v) => v.inStockStores >= 2).length >= 4) add(regionPath(r, `/years/${y.year}`));
     for (const v of sets) add(regionPath(r, `/set/${v.slug}`));
   }
   for (const p of ["/about", "/methodology"]) add(p);
