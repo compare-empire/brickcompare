@@ -1,6 +1,6 @@
 # Working in this repo
 
-BrickCompare (brickcompare.app, not bought yet: the owner approves a domain in writing) compares prices for sealed LEGO
+BrickCompare (brickcompare.app, bought on Vercel 2026-11-28 with the owner's written yes: US$9.99, renews US$15) compares prices for sealed LEGO
 sets and minifigures across real stores in the US, Australia, the UK, Canada, Europe and Singapore. It is an original
 Compare Empire site. It copies BrickEconomy's functions and none of its content, data or branding. It is built on the
 static engine of TCG Prices and DexCompare: data in GitHub, pages on Vercel's CDN. Read `README.md`, then `DECISIONS.md`.

@@ -18,5 +18,11 @@ dependency on Neon... copy what we've done and all the learnings."
   any keyset share. Amazon's API needs per-site sales first.
 - **Not read:** Walmart, Target, BrickLink and Zavvi (bot protection or terms). Each becomes a row only through a feed or
   an affiliate programme the owner joins.
-- **Domain:** brickcompare.app is available (RDAP, 28 Nov). The owner approves a purchase in writing. Until then the site
+- **Domain:** brickcompare.app (bought 28 Nov, entry below). Before it was connected, the site
   lives at brickcompare.vercel.app.
+
+## 2026-11-28: brickcompare.app bought; first release urgent
+
+The owner said "lets do brickcompare.app and deploy urgently", then "buy the domain if its less than $20". It was bought
+on Vercel for US$9.99 plus US$1.00 estimated tax, and renews at US$15 a year. The first production build carried
+`[deploy]` at the owner's request. Later releases ride the data commit (`RELEASES` is `on`).
