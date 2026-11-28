@@ -87,3 +87,11 @@ The owner wrote "deploy urgently now ignoring limit" at 11:22 UTC, three hours a
 `[urgent]` floor would hold the release to 17:51 UTC). `scripts/vercel-ignore-build.sh` now takes `[owner-now]` in the
 subject as the owner's own override, as MTG Compare's did the same morning. It still needs `[deploy]`. Never use it
 without the owner saying so in his own words.
+
+## 2026-11-28: Search Console file and IndexNow
+
+Bill asked whether the site is indexed. Google Search Console verifies brickcompare.app by its HTML file
+(`public/googlec1280b5bb3baf61c.html`; never remove it, or the property loses verification). IndexNow tells Bing and
+the others about each sitemap page once, when it first qualifies (`scripts/indexnow-submit.ts`, after the tests in
+`refresh-prices.yml`, only while `RELEASES` is on; what was sent is `data/state/indexnow.json`). The key is public by
+design and served at `/indexnow-key.txt`.

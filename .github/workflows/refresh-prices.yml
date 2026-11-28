@@ -65,6 +65,10 @@ jobs:
         run: npx tsx scripts/import.ts
       - name: Tests
         run: npm test
+      # Only once the site is released: the key file must be live for IndexNow to accept the ping.
+      - name: IndexNow
+        if: vars.RELEASES == 'on'
+        run: npx tsx scripts/indexnow-submit.ts || true
       - name: Commit
         env:
           RELEASES: ${{ vars.RELEASES }}
