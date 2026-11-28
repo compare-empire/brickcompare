@@ -1,0 +1,41 @@
+name: Verify offers
+# On demand, read-only: re-reads a sample of the store rows the site shows on each store's own page (scripts/verify-offers.ts)
+# and reports price, stock and set mismatches. Commits nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      sets:
+        description: "Set numbers whose every in-stock row is checked"
+        required: false
+        default: ""
+      region:
+        description: "Region for those sets"
+        required: false
+        default: "au"
+      sample:
+        description: "Random sets per region (cheapest row each)"
+        required: false
+        default: "50"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsx scripts/verify-offers.ts
+        env:
+          VERIFY_SETS: ${{ inputs.sets }}
+          VERIFY_REGION: ${{ inputs.region }}
+          VERIFY_SAMPLE: ${{ inputs.sample }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-report
+          path: data/cache/verify-report.json
