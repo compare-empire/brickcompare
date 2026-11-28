@@ -38,7 +38,8 @@ the preview passes the owner's acceptance list. Never put either marker in a sub
   Year retired is never shown as a fact. A value forecast, if one is ever added, is labelled an estimate.
 - A minifigure's value is the cheapest set that contains it. No loose-figure price is claimed.
 - eBay and Amazon are tagged search links with no price, except Amazon's own US price on the price table's Amazon row, from
-  the Creators API at build, shown with its time for at most 24 hours and never committed (owner, 2026-11-29; DECISIONS.md) (EPN campaign 5339155912, customid
+  the Creators API at build, shown with its time for at most 24 hours and never committed (owner, 2026-11-29; DECISIONS.md). **Switched off: no Amazon keys in this repo until the site
+  reaches about 500 visitors a day (owner, 2026-11-29); then add `AMAZON_CREATORS_US_*` and it turns on** (EPN campaign 5339155912, customid
   `brick-<region>-<placement>-<set>`; Amazon tags in `src/lib/regions.ts`). Owner, 2026-11-28: they come FIRST in every price
   table and the quick view with coloured buttons ("Check eBay" blue, "Check Amazon" orange), as on RiftCompare; store rows keep
   the text "link". They are labelled Ad and never counted as "the cheapest". No eBay Browse calls until the owner gives the

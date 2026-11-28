@@ -132,3 +132,6 @@ unread; their affiliate feeds are the only way in, Walmart applied on Impact 202
 - US only for now. Credentials `AMAZON_CREATORS_US_*` (or the family's `AMAZON_CREATORS_AU_*`), GitHub secrets and Vercel
   Production; until they exist every run writes `{"state":"off"}` and nothing changes. Ops check "Amazon ASINs (US)".
 - This replaces "eBay and Amazon are tagged search links with no price" for the US Amazon row (CLAUDE.md updated).
+- **Off until about 500 visitors a day (owner, 2026-11-29):** "If Brick Compare reaches, let's just say like 500 visitors a
+  day, then we will add the API back." The family's Creators API quota is limited, so no `AMAZON_CREATORS_*` key is added to
+  this repo before then; the code stays in place, switched off (state "off"), and the Amazon row keeps its search link.
