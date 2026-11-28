@@ -206,7 +206,8 @@ function ownOffers(region: Region, known: Set<string>, run: OwnFile | null): { s
   const prevFile = `data/prices/${region.toLowerCase()}.json`;
   const prev = existsSync(prevFile) ? (JSON.parse(readFileSync(prevFile, "utf8")) as RegionPrices) : null;
   const add = (n: string, o: Offer) => {
-    if (!known.has(n) || refuseListing(n, "", o.u)) return;
+    // A URL that ends in the store's own product id (Boscov's: /product/lego-creator-retro-camera/817939) is judged by the handle before it.
+    if (!known.has(n) || refuseListing(n, "", o.u.replace(/\/\d+$/, ""))) return;
     const list = offers.get(n) ?? [];
     list.push(o);
     offers.set(n, list);
