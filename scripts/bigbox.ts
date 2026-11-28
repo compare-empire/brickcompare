@@ -28,7 +28,8 @@ const unesc = (s: string) => s.replace(/\\u0026/g, "&").replace(/\\u2019|’/g, 
 const setOf = (title: string) => legoSetOf({ title, vendor: "LEGO", variants: [{ sku: null }] });
 
 function keep(store: string, mine: Map<string, Listing>, l: Listing) {
-  if (refuseListing(l.n, l.title ?? "", l.u)) return;
+  // Boscov's URLs end in the store's own product id (/product/lego-creator-retro-camera/817939): the handle is the part before it.
+  if (refuseListing(l.n, l.title ?? "", l.u.replace(/\/\d+$/, ""))) return;
   if (!(l.p >= 500) || l.p >= 999_900) return;
   const was = mine.get(l.n);
   if (!was || (l.st && !was.st) || (l.st === was.st && l.p < was.p)) mine.set(l.n, { ...l, s: store });
