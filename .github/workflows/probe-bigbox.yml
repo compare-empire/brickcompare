@@ -16,4 +16,4 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npx tsx scripts/probe/bigbox2.ts
+      - run: npx tsx scripts/probe/bigbox3.ts
