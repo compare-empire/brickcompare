@@ -1,5 +1,5 @@
 "use client";
-// Quick view (DexCompare's): the "Quick view" button on any set card opens a dialog with that set's prices in this market,
+// Quick view (DexCompare's): a click on any set card opens a dialog with that set's prices in this market,
 // eBay first as an Ad row with its coloured button (no price claimed; no Amazon link in an overlay: Amazon's Operating
 // Agreement, family rule 2026-11-02, so Amazon stays on the set page), then every store, cheapest in stock first. Data
 // comes from /api/quick/<market>/<set>, CDN-cached; nothing is stored. One listener for the whole page.
@@ -37,8 +37,9 @@ export function QuickView() {
   const [err, setErr] = useState(false);
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const b = (e.target as HTMLElement | null)?.closest<HTMLElement>(".qv-btn");
-      if (!b) return;
+      const b = (e.target as HTMLElement | null)?.closest<HTMLElement>("a.set-link[data-qv]");
+      // Modified clicks keep their normal meaning (new tab, new window, download).
+      if (!b || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       const n = b.dataset.qv!;
       const region = (b.dataset.m || "US") as Region;
@@ -113,7 +114,7 @@ export function QuickView() {
               <ShortlistButton n={d.n} m={m} name={d.name} />
             </div>
             <a className="btn qv-all" href={d.href}>
-              See the full page{d.more ? ` (${d.more} more stores)` : ""}, stats and price history
+              View full page{d.more ? ` (${d.more} more stores)` : ""}
             </a>
           </>
         ) : null}

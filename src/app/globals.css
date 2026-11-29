@@ -382,8 +382,6 @@ input.paid { width: 6rem; }
 /* ---------- set cards with a quick view ---------- */
 .set-card { position: relative; }
 .set-link { display: flex; flex-direction: column; flex: 1; color: inherit; text-decoration: none; }
-.qv-btn { display: inline-flex; align-items: center; gap: 0.3rem; position: absolute; right: 8px; top: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 800; font-size: 0.74rem; border-radius: 8px; padding: 0.25rem 0.55rem; cursor: pointer; font-family: var(--round); opacity: 0.94; }
-.qv-btn:hover, .qv-btn:focus-visible { border-color: var(--brand); color: var(--brand); opacity: 1; }
 dialog.qv { border: 0; padding: 0; border-radius: 18px; width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 40px); background: var(--card); color: var(--ink); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5); }
 dialog.qv::backdrop { background: rgba(10, 12, 18, 0.55); }
 .qv-in { position: relative; padding: 1.1rem 1.1rem 1.2rem; }
@@ -403,7 +401,6 @@ dialog.qv::backdrop { background: rgba(10, 12, 18, 0.55); }
 .qv-p { grid-column: 1; font-size: 0.88rem; }
 .qv-row .pbtn { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
 .qv-all { width: 100%; }
-@media (max-width: 640px) { .qv-label { display: none; } .qv-btn { padding: 0.32rem; border-radius: 50%; } .set-flags { right: 44px; } }
 .promo-pop .tag { align-self: flex-start; }
 .promo-pop .promo-title { padding-right: 1.6rem; }
 @media (max-width: 480px) { .qv-top { grid-template-columns: 96px 1fr; } }
