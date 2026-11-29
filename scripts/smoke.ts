@@ -58,7 +58,10 @@ function checkLinks(path: string, html: string, region: string) {
     }
   }
   const paid = (html.match(/data-paid="1"/g) ?? []).length;
-  const linkText = attr(html, /data-buy="[^"]+"[^>]*>([^<]*)</g).map((s) => s.trim());
+  // The "link" rule is for the price table's store rows only (data-r = their rank). Promos, the sticky bar and the coloured
+  // eBay/Amazon buttons carry their own owner-approved words (2026-11-28), and script payloads are not links at all.
+  const visible = html.replace(/<script\b[\s\S]*?<\/script>/g, "");
+  const linkText = attr(visible, /<a\b[^>]*\bdata-buy="(?!ebay"|amazon")[^"]+"[^>]*\bdata-r="\d+"[^>]*>([\s\S]*?)<\/a>/g).map((s) => s.replace(/<[^>]+>/g, "").trim());
   return { paid, linkText };
 }
 
@@ -116,7 +119,7 @@ async function main() {
     else if (rows < 2) oneStore++;
     const { paid, linkText } = checkLinks(path, body, r);
     if (r !== "SG" && paid < 2) paidMissing++;
-    for (const t of linkText) if (t !== "link" && !/^Check on (eBay|Amazon)$/.test(t)) fail(`${path}: buy link text "${t}"`);
+    for (const t of linkText) if (t !== "link") fail(`${path}: buy link text "${t}"`);
     if (!/class="chart"/.test(body) && !/started recording/.test(body)) warns.push(`${path}: no price chart`);
     collect(body);
   });
