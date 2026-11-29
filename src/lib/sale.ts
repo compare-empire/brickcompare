@@ -8,7 +8,7 @@ export type SalePhase = "blackFriday" | "cyberWeekend" | "cyberMonday" | "christ
 export const SALE = {
   start: Date.parse("2026-11-27T00:00:00Z"),
   blackFridayEnd: Date.parse("2026-11-28T10:00:00Z"),
-  cyberMonday: Date.parse("2026-11-30T05:00:00Z"),
+  cyberMonday: Date.parse("2026-11-29T21:00:00Z"), // 8AM Monday 30 Nov in Sydney (owner, 2026-11-30: "today is Cyber Monday")
   /** The Cyber Weekend bar ends with the US Cyber Monday (11 PM New York, 30 Nov). */
   end: Date.parse("2026-12-01T04:00:00Z"),
 };
