@@ -5,8 +5,8 @@ import { typicalPrice } from "../src/lib/estimate";
 
 const row = (price: number, inStock = true) => ({ price, inStock }) as never;
 
-test("the estimate is the median of in-stock store prices, rounded UP to a whole unit", () => {
-  assert.deepEqual(typicalPrice({ rows: [row(4999), row(5249), row(9999, false), row(5999)], rrp: 5999 }), { cents: 5300, basis: "stores", n: 3 });
+test("the estimate is the median of in-stock store prices, rounded to a whole unit", () => {
+  assert.deepEqual(typicalPrice({ rows: [row(4999), row(5249), row(9999, false), row(5999)], rrp: 5999 }), { cents: 5200, basis: "stores", n: 3 });
   assert.deepEqual(typicalPrice({ rows: [row(4999), row(5999)], rrp: null }), { cents: 5500, basis: "stores", n: 2 });
 });
 
@@ -28,5 +28,6 @@ test("the estimate never sits on the Amazon row and is always labelled", () => {
 
 test("rounding never puts the estimate under the cheapest real store", () => {
   const e = typicalPrice({ rows: [row(5049), row(5049)], rrp: null });
-  assert.equal(e?.cents, 5100);
+  assert.equal(e?.cents, 5049);
+  assert.equal(typicalPrice({ rows: [row(401), row(402)], rrp: null })?.cents, 401);
 });
