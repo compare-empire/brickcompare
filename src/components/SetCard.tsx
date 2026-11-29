@@ -24,7 +24,7 @@ export function SetCard({ v, rank }: { v: SetView; rank?: number }) {
       data-theme={v.set.theme}
       data-name={`${v.set.n} ${v.set.name}`.toLowerCase()}
     >
-      <a className="set-link" href={href}>
+      <a className="set-link" href={href} data-qv={v.set.n} data-m={v.region} aria-label={`${v.set.name}: quick view`}>
         <div className="set-img">
           {v.image ? (
             <img
@@ -77,19 +77,6 @@ export function SetCard({ v, rank }: { v: SetView; rank?: number }) {
           </p>
         </div>
       </a>
-      <button
-        type="button"
-        className="qv-btn"
-        data-qv={v.set.n}
-        data-m={v.region}
-        aria-label={`Quick view: ${v.set.name}`}
-      >
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" strokeWidth="2" />
-          <circle cx="12" cy="12" r="3" fill="currentColor" />
-        </svg>
-        <span className="qv-label">Quick view</span>
-      </button>
     </div>
   );
 }
