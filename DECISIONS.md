@@ -146,3 +146,17 @@ sort, the Cheapest badge, the best price, a deal, an alert, the feed or JSON-LD.
 Associates Program Policies (Participation Requirements 2(b), April 2026) let a site show a price for an Amazon product only
 when Amazon serves it or it comes from the Creators API / PA API, so any number there, estimated or not, risks the account.
 `tests/estimate.test.ts` pins both.
+
+## 2026-11-30: The shop-shelf redesign
+
+Bill: "use like a template or like a web design artifact for Claude that would make it significantly better". The look was
+first drawn as a Claude design canvas ("BrickCompare redesign": the live home page beside the new home, phone and set page,
+filled with that day's real US prices), then built here. A warm off-white page (`--bg #faf8f4`), white cards with hairlines,
+one orange accent taken from the brick logo, Bricolage Grotesque for headings and Inter for words and figures (fontsource,
+self-hosted; Nunito dropped). The header is white with a text theme menu instead of the black bar. The home hero is light: the
+same h1, the search and Penny on the left and today's biggest drop under RRP on the right (`HeroDeal`, a click opens the quick
+view like every set card; the three-product showcase stays as the fallback when that set has no photo), with three plain
+counts under the search. Four coloured feature banners became six "shop by" tiles (`ShopTiles`) and two calm banners (stats,
+collection). Cards, rows, the price table and the best-price box take the same tokens. Unchanged on purpose: every URL,
+title, description, h1 and JSON-LD; the eBay and Amazon rows first in price tables with the Amazon button in our charcoal
+(never Amazon's orange); store rows sorted by price; every promo placement and affiliate tag; one prompt per visit.
