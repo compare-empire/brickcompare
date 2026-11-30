@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/react";
+import { VercelPageViews } from "@/components/VercelPageViews";
 import { SITE } from "@/site.config";
 import { BuyClickTracker } from "@/components/BuyClickTracker";
 import { BottomNav, Header } from "@/components/Header";
@@ -67,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <QuickView />
         <PromoPop />
         <BuyClickTracker />
-        <Analytics />
+        <VercelPageViews />
       </body>
     </html>
   );
