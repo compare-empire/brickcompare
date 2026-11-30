@@ -7,7 +7,7 @@ import { money, perPiece, REGION, regionPath, type Region } from "@/lib/regions"
 import { jsonLd, regionAlternates } from "@/lib/seo";
 import { DEAL_THEMES, themeColor, themeSlug } from "@/lib/themes";
 import { SetGrid } from "@/components/SetCard";
-import { FeatureBanner, Row, Showcase, StoreHero } from "@/components/store/Store";
+import { FeatureBanner, HeroDeal, ICONS, Row, Showcase, ShopTiles, StoreHero } from "@/components/store/Store";
 import { RecentStrip } from "@/components/Recent";
 import { GridControls } from "@/components/GridControls";
 import { SITE } from "@/site.config";
@@ -44,7 +44,6 @@ export function Home({ region }: { region: Region }) {
   const tiles = themeStats(region).filter((t) => t.image && t.inStock >= 3).slice(0, 12);
   const stores = Object.keys(prices(region).stores).length;
   const updated = prices(region).updatedAt;
-  const imgs = (xs: SetView[]) => xs.filter((v) => v.image).slice(0, 3).map((v) => v.image!);
   const ld = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -55,7 +54,7 @@ export function Home({ region }: { region: Region }) {
   return (
     <main className="wrap home">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ld)} />
-      <StoreHero aside={<Showcase items={most} />}>
+      <StoreHero aside={top[0]?.image ? <HeroDeal v={top[0]} /> : <Showcase items={most} />}>
         <p className="hero-kicker">Sealed LEGO price comparison · {R.name}</p>
         <h1 className="hero-h1">
           Find the <span className="hl">cheapest</span> LEGO sets in {inRegion(region)}
@@ -73,35 +72,46 @@ export function Home({ region }: { region: Region }) {
           </button>
         </form>
         <MascotGuide examples={["Millennium Falcon", "Hogwarts", "Bluey", "Technic"]} submit />
-        <div className="hero-chips">
-          <a href={regionPath(region, "/deals")}>Deals</a>
-          <a href={regionPath(region, "/retiring-soon")}>Retiring soon</a>
-          <a href={regionPath(region, `/price/${BANDS[0].slug}`)}>Under {R.symbol}25</a>
-          <a href={regionPath(region, "/themes/star-wars")}>Star Wars</a>
-          <a href={regionPath(region, "/themes/friends")}>Friends</a>
-          <a href={regionPath(region, "/themes/technic")}>Technic</a>
-        </div>
+        <ul className="hero-stats">
+          <li>
+            <b>{live.length.toLocaleString("en-US")}</b>
+            <span>sets priced today</span>
+          </li>
+          {top.length ? (
+            <li>
+              <b>{top.length}</b>
+              <span>under RRP</span>
+            </li>
+          ) : null}
+          {retiringAll.length ? (
+            <li>
+              <b>{retiringAll.length}</b>
+              <span>retiring soon</span>
+            </li>
+          ) : null}
+        </ul>
         <p className="hero-meta">
-          <b>{live.length.toLocaleString("en-US")}</b> sets priced · <b>{retiringAll.length}</b> retiring soon · <b>{allSets().length.toLocaleString("en-US")}</b> in the catalogue
-          {updated ? <> · updated {updated.slice(0, 16).replace("T", " ")} UTC</> : null}
+          {allSets().length.toLocaleString("en-US")} sets in the catalogue{updated ? <> · updated {updated.slice(0, 16).replace("T", " ")} UTC</> : null}
         </p>
       </StoreHero>
 
-      <div className="feature-grid">
-        {retiringAll.length ? (
-          <FeatureBanner href={regionPath(region, "/retiring-soon")} tone="red" kicker="Last chance" title="Retiring soon" line={`${retiringAll.length} sets LEGO.com says are leaving. Grab them before prices climb.`} cta="See retiring sets" images={imgs(retiringAll)} />
-        ) : null}
-        {top.length ? (
-          <FeatureBanner href={regionPath(region, "/deals")} tone="blue" kicker="Today's deals" title={`Up to ${top[0].vsRrp}% under RRP`} line={`${top.length} sets selling under LEGO's own price right now.`} cta="Shop the deals" images={imgs(top)} />
-        ) : null}
-        {pocket.length ? (
-          <FeatureBanner href={regionPath(region, `/price/${BANDS[0].slug}`)} tone="yellow" kicker="Pocket money picks" title={`Sets under ${R.symbol}25`} line="Small builds, big fun. Great for gifts and first sets." cta="See them" images={imgs(pocket)} />
-        ) : null}
-        <FeatureBanner href={regionPath(region, "/stats")} tone="green" kicker="LEGO market stats" title="Which theme is cheapest?" line="Discounts, price per piece and record lows for every theme." cta="See the stats" images={[]} />
-      </div>
+      <ShopTiles
+        tiles={[
+          { href: regionPath(region, "/deals"), title: "Deals", line: top.length ? `${top.length} sets under RRP` : "Sets under RRP", tone: "green", icon: ICONS.tag },
+          { href: regionPath(region, "/retiring-soon"), title: "Retiring soon", line: retiringAll.length ? `${retiringAll.length} leaving LEGO.com` : "Leaving LEGO.com", tone: "yellow", icon: ICONS.hourglass },
+          { href: regionPath(region, `/price/${BANDS[0].slug}`), title: `Under ${R.symbol}25`, line: "Gifts and first sets", tone: "orange", icon: ICONS.coin },
+          { href: regionPath(region, `/years/${yearNow}`), title: `New in ${yearNow}`, line: "Just released", tone: "blue", icon: ICONS.star },
+          { href: regionPath(region, "/stats#big"), title: "Big builds", line: "2,000+ pieces", tone: "purple", icon: ICONS.layers },
+          { href: regionPath(region, "/minifigures"), title: "Minifigures", line: "Cheapest set with each", tone: "grey", icon: ICONS.person },
+        ]}
+      />
 
       <RecentStrip prefix={p} />
       <Row id="r-retiring" kicker="Leaving LEGO.com" title="Retiring soon" href={regionPath(region, "/retiring-soon")} items={retiringAll.slice(0, 12)} />
+      <div className="feature-grid">
+        <FeatureBanner href={regionPath(region, "/stats")} tone="ink" kicker="LEGO market stats" title="Which theme is cheapest?" line="Discounts, price per piece and record lows for every theme." cta="See the stats" images={[]} />
+        <FeatureBanner href="/collection" tone="peach" kicker="Free" title="What is your collection worth?" line="Add your sets and watch their value at today's prices." cta="Start a collection" images={[]} />
+      </div>
       <Row id="r-deals" kicker="Under RRP today" title="Biggest discounts" href={regionPath(region, "/deals")} items={top.slice(0, 12)} />
       <PromoCard region={region} placement="home-1" wide />
       <Row id="r-pocket" kicker="Pocket money" title={`Great sets under ${R.symbol}25`} href={regionPath(region, `/price/${BANDS[0].slug}`)} items={pocket} />

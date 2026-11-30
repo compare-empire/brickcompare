@@ -8,7 +8,8 @@ import { PromoPop } from "@/components/Promos";
 import { QuickView } from "@/components/QuickView";
 import { dealCounts, retiringCounts } from "@/lib/data";
 import { GA4_ID, ga4BootScript, ga4ScriptSrc } from "@/lib/ga4";
-import "@fontsource-variable/nunito/wght.css";
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/bricolage-grotesque/wght.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
