@@ -85,6 +85,19 @@ export function QuickView() {
               </div>
             </div>
             <ul className="qv-rows">
+              {d.rows.map((r) => (
+                <li key={r.id} className={r.inStock ? "qv-row" : "qv-row oos"}>
+                  <span className="qv-who">
+                    <span className="store">{r.store}</span> {r.cheapest ? <span className="badge save">Cheapest</span> : null}
+                  </span>
+                  <span className="qv-p">
+                    <b>{money(r.price, m)}</b> <span className="muted">{r.inStock ? "in stock as of" : "out of stock, checked"} {ago(r.seen)}</span>
+                  </span>
+                  <a className="pbtn store" href={r.url} rel="nofollow noopener" target="_blank" data-buy={r.id} data-m={m} data-p={d.n} data-s="quick">
+                    link
+                  </a>
+                </li>
+              ))}
               {d.ebay ? (
                 <li className="qv-row paid">
                   <span className="qv-who">
@@ -96,19 +109,6 @@ export function QuickView() {
                   </a>
                 </li>
               ) : null}
-              {d.rows.map((r) => (
-                <li key={r.id} className={r.inStock ? "qv-row" : "qv-row oos"}>
-                  <span className="qv-who">
-                    <span className="store">{r.store}</span> {r.cheapest ? <span className="badge save">Cheapest</span> : null}
-                  </span>
-                  <span className="qv-p">
-                    <b>{money(r.price, m)}</b> <span className="muted">{r.inStock ? "in stock" : "out of stock"} · {ago(r.seen)}</span>
-                  </span>
-                  <a className="pbtn store" href={r.url} rel="nofollow noopener" target="_blank" data-buy={r.id} data-m={m} data-p={d.n} data-s="quick">
-                    link
-                  </a>
-                </li>
-              ))}
             </ul>
             <div className="qv-actions">
               <ShortlistButton n={d.n} m={m} name={d.name} />

@@ -1,5 +1,6 @@
 // The price table: every store that sells the set in this market, cheapest in stock first, each in its own currency, with when we
-// last read it. eBay and Amazon come FIRST with their own coloured buttons, as on RiftCompare (owner, 2026-11-28): labelled Ad,
+// last read it. eBay and Amazon come AFTER the stores, with their own coloured buttons (mobile test report, 2026-12-02, BUG-02:
+// testers read ads above the cheapest store as a paid-for ranking; owner reversed the 2026-11-28 "first" rule family-wide): labelled Ad,
 // never "Cheapest", outside the sort. eBay claims no price of its own: its row shows OUR labelled typical-price estimate
 // (lib/estimate.ts, owner 2026-11-29), never eBay's. Amazon (US) shows Amazon's own price with its time for at most 24
 // hours, fetched at build from the Creators API (owner, 2026-11-29; lib/amazon-live.ts), else its search link with no price.
@@ -28,13 +29,32 @@ export function PriceTable({ v }: { v: SetView }) {
             <th scope="col">Store</th>
             <th scope="col">Price ({REGION[v.region].currency})</th>
             <th scope="col">Stock</th>
-            <th scope="col">Checked</th>
+            <th scope="col">Stock as of</th>
             <th scope="col">
               <span className="sr-only">Go to store</span>
             </th>
           </tr>
         </thead>
         <tbody>
+          {v.rows.map((r, i) => (
+            <tr key={r.store.id} className={r.inStock ? undefined : "oos"}>
+              <td>
+                <span className="store">{r.store.name}</span>
+                {r === cheapest ? <span className="badge save">Cheapest</span> : null}
+                {r.isLego && v.rrp && r.price === v.rrp ? <span className="tag">RRP</span> : null}
+              </td>
+              <td className="num">{money(r.price, v.region)}</td>
+              <td>{r.inStock ? (r.note && r.isLego ? r.note : "In stock") : "Out of stock"}</td>
+              <td className="muted">
+                <Ago iso={r.seen} />
+              </td>
+              <td>
+                <a className="pbtn store" href={storeUrl(r.url)} rel="nofollow noopener" target="_blank" data-buy={r.store.id} data-m={v.region} data-p={v.set.n} data-r={i + 1}>
+                  link
+                </a>
+              </td>
+            </tr>
+          ))}
           {ebay ? (
             <tr className="ad-row paid-ebay">
               <td>
@@ -85,25 +105,6 @@ export function PriceTable({ v }: { v: SetView }) {
               </td>
             </tr>
           ) : null}
-          {v.rows.map((r, i) => (
-            <tr key={r.store.id} className={r.inStock ? undefined : "oos"}>
-              <td>
-                <span className="store">{r.store.name}</span>
-                {r === cheapest ? <span className="badge save">Cheapest</span> : null}
-                {r.isLego && v.rrp && r.price === v.rrp ? <span className="tag">RRP</span> : null}
-              </td>
-              <td className="num">{money(r.price, v.region)}</td>
-              <td>{r.inStock ? (r.note && r.isLego ? r.note : "In stock") : "Out of stock"}</td>
-              <td className="muted">
-                <Ago iso={r.seen} />
-              </td>
-              <td>
-                <a className="pbtn store" href={storeUrl(r.url)} rel="nofollow noopener" target="_blank" data-buy={r.store.id} data-m={v.region} data-p={v.set.n} data-r={i + 1}>
-                  link
-                </a>
-              </td>
-            </tr>
-          ))}
         </tbody>
       </table>
       {est ? (
