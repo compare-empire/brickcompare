@@ -160,3 +160,7 @@ counts under the search. Four coloured feature banners became six "shop by" tile
 collection). Cards, rows, the price table and the best-price box take the same tokens. Unchanged on purpose: every URL,
 title, description, h1 and JSON-LD; the eBay and Amazon rows first in price tables with the Amazon button in our charcoal
 (never Amazon's orange); store rows sorted by price; every promo placement and affiliate tag; one prompt per visit.
+
+## 2026-12-02: Mobile test findings applied (stores first, readable labels, stock as of)
+
+DexCompare's phone test (iPhone, Safari) found that ads above the cheapest store read as a paid-for ranking, and the owner reversed the family's "marketplaces first" rule. Here the eBay and Amazon rows (labelled Ad, coloured buttons unchanged) now sit after the store rows in the price table and the quick view, so the cheapest store leads. Stock reads "In stock as of <age>" (the table's Checked column is "Stock as of"; the quick view says "in stock as of 9 hours ago"), the "Ad" and "Estimate" tags and badges grow, and every `pbtn` is at least 44px tall. The search input was already 16px and full width. Nothing here changes URLs, titles or structured data.
