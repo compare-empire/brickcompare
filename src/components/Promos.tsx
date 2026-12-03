@@ -25,7 +25,15 @@ function links(region: Region, placement: string, n?: string, name?: string) {
 }
 
 /** Under the theme bar on every page: the market's eBay LEGO searches and eBay's own Deals page (eBay only: see above). */
+/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
+export const DEAL_STRIP_ON = false;
+
 export function DealStrip() {
+  if (!DEAL_STRIP_ON) return null;
+  return <DealStripOn />;
+}
+
+function DealStripOn() {
   const region = regionOfPath(usePathname() || "/");
   const items = [
     { href: ebaySearchUrl(region, "", "", "strip", "LEGO new sealed"), label: "LEGO deals on eBay", ghost: false },
@@ -52,7 +60,15 @@ export function DealStrip() {
 }
 
 /** A grid tile or a wide banner between rows: "Check on eBay / Amazon" for a theme, a set or LEGO in general. */
-export function PromoCard({ region, placement, theme, n, name, wide }: { region: Region; placement: string; theme?: string; n?: string; name?: string; wide?: boolean }) {
+/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
+export const PROMO_CARD_ON = false;
+
+export function PromoCard(props: { region: Region; placement: string; theme?: string; n?: string; name?: string; wide?: boolean }) {
+  if (!PROMO_CARD_ON) return null;
+  return <PromoCardOn {...props} />;
+}
+
+function PromoCardOn({ region, placement, theme, n, name, wide }: { region: Region; placement: string; theme?: string; n?: string; name?: string; wide?: boolean }) {
   const q = theme ? `LEGO ${theme}` : null;
   const e = n && name ? ebaySearchUrl(region, n, name, placement) : ebaySearchUrl(region, "", "", placement, q ? `${q} new sealed` : "LEGO new sealed");
   const a = n ? amazonSearchUrl(region, n, placement) : null;
