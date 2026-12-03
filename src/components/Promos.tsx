@@ -79,12 +79,18 @@ export function PromoCard({ region, placement, theme, n, name, wide }: { region:
 }
 
 /** The visit's one corner pop-up. On a set page it names that set (from #promo-ctx), elsewhere LEGO in general. */
+// OFF (owner, 2026-12-03: "are the pop up ads getting any clicks? if not then get rid of them as they cause annoyance").
+// Measured 2-3 Dec: about 1 click per 100 visitors who saw a pop-up, and A$52 of tagged sales in 30 days, nearly all in the
+// Cyber Weekend sale. The sale bar and the in-page offers stay. Set true to bring the pop-up back.
+export const PROMO_POP_ON = false;
+
 export function PromoPop() {
   const path = usePathname() || "/";
   const region = regionOfPath(path);
   const [open, setOpen] = useState(false);
   const [ctx, setCtx] = useState<{ n?: string; name?: string }>({});
   useEffect(() => {
+    if (!PROMO_POP_ON) return;
     if (/^\/((au|uk|ca|eu|sg)\/)?(collection|account|watches|privacy|terms|disclosure)/.test(path.replace(/^\//, "/"))) return;
     try {
       if (sessionStorage.getItem(PROMPTED)) return;
