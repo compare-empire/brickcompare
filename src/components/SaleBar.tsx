@@ -37,9 +37,10 @@ export function SaleBar({ region, deals, retiring }: { region: Region; deals: nu
         ) : null}
         {ebay ? (
           <a href={ebay} className="sale-ad" rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={region} data-paid="1" data-s="salebar">
-            eBay Daily Deals · Ad
+            eBay Daily Deals
           </a>
         ) : null}
+        {ebay ? <small style={{ fontSize: 9, lineHeight: 1, letterSpacing: "0.05em", textTransform: "uppercase", opacity: 0.7 }}>Ad</small> : null}
       </div>
       <button
         type="button"
