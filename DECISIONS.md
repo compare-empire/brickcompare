@@ -204,6 +204,14 @@ rows with eBay and TCGplayer at the top, the sale bar, the quick view's eBay and
 clicking visitors and about A$100 in 30 days), and the heavy-ad test's own placements until it is read on 10 Dec. Ads that stay are
 shown to everyone, Premium included.
 
+## Paid rows at the top of the quick view, styled as store rows (owner, 2026-12-05)
+
+Owner: "MAKE SURE EVERY SINGLE WEBSITE HAS EBAY/AMAZON/TCGPLAYER ROWS AT THE TOP". The quick view drew the eBay row after the
+store rows, with a different button. Now the eBay row (and the Amazon row on the set page) leads the price list in both the
+set page and the quick view, drawn exactly like a store row: the same grid and the same button class (`pbtn store`), with the
+"Ad" tag as the only mark. The coloured buttons and row tints are removed. Store rows keep the text "link"; the paid rows say
+"Check eBay" / "Check Amazon". Nothing is counted as a store, and no Amazon non-API number is shown. `tests/core.test.ts` pins it.
+
 ## 2026-12-05: the eBay estimate sits just under the lowest store price
 
 Bill: the estimated eBay price is too high; for every estimate (when there is no eBay price) make it just a little under the
