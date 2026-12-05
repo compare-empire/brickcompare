@@ -211,3 +211,12 @@ store rows, with a different button. Now the eBay row (and the Amazon row on the
 set page and the quick view, drawn exactly like a store row: the same grid and the same button class (`pbtn store`), with the
 "Ad" tag as the only mark. The coloured buttons and row tints are removed. Store rows keep the text "link"; the paid rows say
 "Check eBay" / "Check Amazon". Nothing is counted as a store, and no Amazon non-API number is shown. `tests/core.test.ts` pins it.
+
+## 2026-12-05: the eBay estimate sits just under the lowest store price
+
+Bill: the estimated eBay price is too high; for every estimate (when there is no eBay price) make it just a little under the
+current lowest price. `lib/estimate.ts` now returns 2.5% under the cheapest in-stock store price, rounded down to the cent, never
+at or above it. It replaces the median rule of 2026-11-29, and the RRP fallback is gone: with no store in stock there is no
+estimate, because there is no lowest price to sit under. The label is unchanged ("Estimate"); Amazon rows still never carry one.
+`tests/estimate.test.ts`.
+
