@@ -1,19 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "fs";
-import { typicalPrice } from "../src/lib/estimate";
+import { estimateBelowLowest } from "../src/lib/estimate";
 
 const row = (price: number, inStock = true) => ({ price, inStock }) as never;
 
-test("the estimate is the median of in-stock store prices, rounded to a whole unit", () => {
-  assert.deepEqual(typicalPrice({ rows: [row(4999), row(5249), row(9999, false), row(5999)], rrp: 5999 }), { cents: 5200, basis: "stores", n: 3 });
-  assert.deepEqual(typicalPrice({ rows: [row(4999), row(5999)], rrp: null }), { cents: 5500, basis: "stores", n: 2 });
+test("the estimate is 2.5% under the cheapest in-stock store price, rounded down to the cent", () => {
+  assert.deepEqual(estimateBelowLowest({ rows: [row(4999), row(5249), row(9999, false), row(5999)] }), { cents: 4874, n: 3 });
+  assert.deepEqual(estimateBelowLowest({ rows: [row(10000), row(13000)] }), { cents: 9750, n: 2 });
 });
 
-test("with fewer than two in-stock stores it falls back to RRP, else nothing (never invented)", () => {
-  assert.deepEqual(typicalPrice({ rows: [row(4000)], rrp: 4999 }), { cents: 4999, basis: "rrp", n: 0 });
-  assert.equal(typicalPrice({ rows: [row(4000)], rrp: null }), null);
-  assert.equal(typicalPrice({ rows: [], rrp: null }), null);
+test("with no in-stock store there is no estimate (never invented, never above the lowest)", () => {
+  assert.equal(estimateBelowLowest({ rows: [row(4000, false)] }), null);
+  assert.equal(estimateBelowLowest({ rows: [] }), null);
+  assert.equal(estimateBelowLowest({ rows: [row(1)] }), null);
 });
 
 test("the estimate never sits on the Amazon row and is always labelled", () => {
@@ -26,8 +26,9 @@ test("the estimate never sits on the Amazon row and is always labelled", () => {
   assert.ok(!ebayRow.includes("Cheapest"));
 });
 
-test("rounding never puts the estimate under the cheapest real store", () => {
-  const e = typicalPrice({ rows: [row(5049), row(5049)], rrp: null });
-  assert.equal(e?.cents, 5049);
-  assert.equal(typicalPrice({ rows: [row(401), row(402)], rrp: null })?.cents, 401);
+test("the estimate is always under the cheapest real store", () => {
+  for (const p of [5049, 401, 402, 99999]) {
+    const e = estimateBelowLowest({ rows: [row(p), row(p + 100)] });
+    assert.ok(e && e.cents < p && e.cents > 0, `${p} -> ${e?.cents}`);
+  }
 });
