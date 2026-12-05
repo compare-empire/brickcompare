@@ -220,3 +220,7 @@ at or above it. It replaces the median rule of 2026-11-29, and the RRP fallback 
 estimate, because there is no lowest price to sit under. The label is unchanged ("Estimate"); Amazon rows still never carry one.
 `tests/estimate.test.ts`.
 
+
+## 2026-12-05, owner (Bill): paid rows blend in as ordinary price rows at the top
+
+Owner: paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows. The eBay and Amazon rows of the price table and the quick view are ordinary rows at the top, the same row size, price size and `pbtn store` button as a store row. The unused `.pbtn.ebay` and `.pbtn.amazon` styles are left in the stylesheet, not used.
