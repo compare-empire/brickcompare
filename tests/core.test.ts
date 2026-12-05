@@ -85,15 +85,16 @@ test("every catalogue page has hreflang alternates", () => {
   }
 });
 
-test("price tables: eBay and Amazon first, then the stores (labelled Ad) with coloured buttons, every store row's link text exactly \"link\"", () => {
+test("price tables: eBay and Amazon first, then the stores (labelled Ad) in the same store-row style, every store row's link text exactly \"link\" (owner, 2026-12-05)", () => {
   const s = readFileSync("src/components/PriceTable.tsx", "utf8");
   const anchors = [...s.matchAll(/<a ([^>]*)>\s*([^<{]+?)\s*<\/a>/g)].map((m) => ({ attrs: m[1], text: m[2] }));
   assert.deepEqual(
     anchors.map((a) => a.text),
     ["Check eBay", "Check Amazon", "link"],
   );
-  assert.match(anchors[0].attrs, /pbtn ebay/);
-  assert.match(anchors[1].attrs, /pbtn amazon/);
+  assert.match(anchors[0].attrs, /pbtn store/);
+  assert.match(anchors[1].attrs, /pbtn store/);
+  assert.doesNotMatch(s, /pbtn (ebay|amazon)/);
   for (const a of anchors.slice(0, 2)) assert.match(a.attrs, /rel="sponsored/);
   assert.ok(s.indexOf('data-buy="ebay"') < s.indexOf("v.rows.map"), "eBay and Amazon lead the table as rows (owner, 2026-12-02)");
 });

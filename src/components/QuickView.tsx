@@ -85,6 +85,17 @@ export function QuickView() {
               </div>
             </div>
             <ul className="qv-rows">
+              {d.ebay ? (
+                <li className="qv-row paid">
+                  <span className="qv-who">
+                    <span className="store">eBay</span> <span className="tag">Ad</span>
+                  </span>
+                  <span className="muted qv-p">New, Buy It Now</span>
+                  <a className="pbtn store" href={d.ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={m} data-p={d.n} data-paid="1" data-s="quick">
+                    Check eBay
+                  </a>
+                </li>
+              ) : null}
               {d.rows.map((r) => (
                 <li key={r.id} className={r.inStock ? "qv-row" : "qv-row oos"}>
                   <span className="qv-who">
@@ -98,17 +109,6 @@ export function QuickView() {
                   </a>
                 </li>
               ))}
-              {d.ebay ? (
-                <li className="qv-row paid">
-                  <span className="qv-who">
-                    <span className="store">eBay</span> <span className="tag">Ad</span>
-                  </span>
-                  <span className="muted qv-p">New, Buy It Now</span>
-                  <a className="pbtn ebay" href={d.ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={m} data-p={d.n} data-paid="1" data-s="quick">
-                    Check eBay
-                  </a>
-                </li>
-              ) : null}
             </ul>
             <div className="qv-actions">
               <ShortlistButton n={d.n} m={m} name={d.name} />
