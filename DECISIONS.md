@@ -203,3 +203,12 @@ one: a placement stays only at 2+ clicks per 100 viewers or A$20+ a week outside
 rows with eBay and TCGplayer at the top, the sale bar, the quick view's eBay and TCGplayer pair where it earns (DexCompare: 186
 clicking visitors and about A$100 in 30 days), and the heavy-ad test's own placements until it is read on 10 Dec. Ads that stay are
 shown to everyone, Premium included.
+
+## 2026-12-05: the eBay estimate sits just under the lowest store price
+
+Bill: the estimated eBay price is too high; for every estimate (when there is no eBay price) make it just a little under the
+current lowest price. `lib/estimate.ts` now returns 2.5% under the cheapest in-stock store price, rounded down to the cent, never
+at or above it. It replaces the median rule of 2026-11-29, and the RRP fallback is gone: with no store in stock there is no
+estimate, because there is no lowest price to sit under. The label is unchanged ("Estimate"); Amazon rows still never carry one.
+`tests/estimate.test.ts`.
+
