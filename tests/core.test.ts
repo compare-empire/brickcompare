@@ -118,3 +118,15 @@ test("Amazon's Operating Agreement: no Amazon link in an overlay, only for one n
   assert.doesNotMatch(readFileSync("src/app/globals.css", "utf8"), /#ffa41c|#ff9900/i);
   assert.match(readFileSync("src/app/layout.tsx", "utf8"), /As an Amazon Associate we earn from qualifying purchases/);
 });
+
+test("phones see the eBay strip under the header, without scrolling (owner, 2026-12-10)", () => {
+  const p = readFileSync("src/components/Promos.tsx", "utf8");
+  assert.match(p, /export const DEAL_STRIP_PHONE_ON = true;/);
+  assert.match(p, /<DealStripOn tag="phone-strip" className="deal-strip-phone" \/>/);
+  const strip = p.slice(p.indexOf("function DealStripOn"), p.indexOf("export const PROMO_CARD_ON"));
+  assert.doesNotMatch(strip.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, ""), /amazon|position:\s*fixed|sticky/i, "eBay only, never floating");
+  assert.match(strip, /<span className="tag">Ad<\/span>/);
+  assert.match(strip, /rel="sponsored nofollow noopener"/);
+  assert.match(readFileSync("src/app/globals.css", "utf8"), /@media \(min-width: 768px\) \{ \.deal-strip-phone \{ display: none; \} \}/);
+  assert.match(readFileSync("src/components/Header.tsx", "utf8"), /<DealStrip \/>/);
+});
