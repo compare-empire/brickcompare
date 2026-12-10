@@ -28,29 +28,35 @@ function links(region: Region, placement: string, n?: string, name?: string) {
 /** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
 export const DEAL_STRIP_ON = false;
 
+/** Phones only, ON since 2026-12-10 (owner: "Mobile phone ads for our websites must be near the top … should appear without having to
+ *  scroll"): below 768px the same strip shows under the header (`.deal-strip-phone` hides it from 768px in globals.css), its links
+ *  tagged `phone-strip…` so they read apart from the old strip. A plain line in the server HTML, never fixed, no prompt, eBay only. */
+export const DEAL_STRIP_PHONE_ON = true;
+
 export function DealStrip() {
-  if (!DEAL_STRIP_ON) return null;
-  return <DealStripOn />;
+  if (DEAL_STRIP_ON) return <DealStripOn tag="strip" />;
+  if (DEAL_STRIP_PHONE_ON) return <DealStripOn tag="phone-strip" className="deal-strip-phone" />;
+  return null;
 }
 
-function DealStripOn() {
+function DealStripOn({ tag, className = "" }: { tag: string; className?: string }) {
   const region = regionOfPath(usePathname() || "/");
   const items = [
-    { href: ebaySearchUrl(region, "", "", "strip", "LEGO new sealed"), label: "LEGO deals on eBay", ghost: false },
-    { href: ebayDealsUrl(region, "strip-deals"), label: "eBay Daily Deals", ghost: true },
-    { href: ebaySearchUrl(region, "", "", "strip-retired", "LEGO retired set sealed"), label: "Retired sets", ghost: true },
-    { href: ebaySearchUrl(region, "", "", "strip-sw", "LEGO Star Wars new sealed"), label: "Star Wars", ghost: true },
-    { href: ebaySearchUrl(region, "", "", "strip-technic", "LEGO Technic new sealed"), label: "Technic", ghost: true },
-    { href: ebaySearchUrl(region, "", "", "strip-minifig", "LEGO minifigures new"), label: "Minifigures", ghost: true },
+    { href: ebaySearchUrl(region, "", "", tag, "LEGO new sealed"), label: "LEGO deals on eBay", ghost: false },
+    { href: ebayDealsUrl(region, `${tag}-deals`), label: "eBay Daily Deals", ghost: true },
+    { href: ebaySearchUrl(region, "", "", `${tag}-retired`, "LEGO retired set sealed"), label: "Retired sets", ghost: true },
+    { href: ebaySearchUrl(region, "", "", `${tag}-sw`, "LEGO Star Wars new sealed"), label: "Star Wars", ghost: true },
+    { href: ebaySearchUrl(region, "", "", `${tag}-technic`, "LEGO Technic new sealed"), label: "Technic", ghost: true },
+    { href: ebaySearchUrl(region, "", "", `${tag}-minifig`, "LEGO minifigures new"), label: "Minifigures", ghost: true },
   ].filter((x) => x.href);
   if (!items.length) return null;
   return (
-    <div className="deal-strip" role="complementary" aria-label="Ads">
+    <div className={`deal-strip ${className}`.trim()} role="complementary" aria-label="Ads">
       <div className="deal-strip-in">
         <span className="tag">Ad</span>
         <span className="deal-strip-on">On eBay:</span>
         {items.map((x) => (
-          <a key={x.label} className={x.ghost ? "pbtn ebay ghosted" : "pbtn ebay"} href={x.href!} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={region} data-paid="1" data-s="strip">
+          <a key={x.label} className={x.ghost ? "pbtn ebay ghosted" : "pbtn ebay"} href={x.href!} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={region} data-paid="1" data-s={tag}>
             {x.label}
           </a>
         ))}

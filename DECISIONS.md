@@ -224,3 +224,12 @@ estimate, because there is no lowest price to sit under. The label is unchanged 
 ## 2026-12-05, owner (Bill): paid rows blend in as ordinary price rows at the top
 
 Owner: paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows. The eBay and Amazon rows of the price table and the quick view are ordinary rows at the top, the same row size, price size and `pbtn store` button as a store row. The unused `.pbtn.ebay` and `.pbtn.amazon` styles are left in the stylesheet, not used.
+
+## Phone ads at the top, in the first screen (2026-12-10)
+
+Owner: "Mobile phone ads for our websites must be near the top … not near the bottom … should appear without having to scroll."
+Phones had no ad block here since 2026-12-03 (the in-content block, dock and strips are off); the only ads were the eBay and Amazon
+rows of a price table, a scroll down. Below 768px ONE eBay-only line now sits at the top of every page, under the header, never
+Amazon (no Amazon in strips), small Ad label, rel sponsored, its own tag so it reads apart, never fixed, no prompt. It supersedes, on
+phones only, the 2026-11-13 rule that the one ad block sits below the main content. Placement only, no copy, URL or metadata change
+(Google's spam update runs to about 22 Dec). Switch: `PHONE_TOP_ON` / `DEAL_STRIP_PHONE_ON`. Read 22 Dec with the other sites' phone read.

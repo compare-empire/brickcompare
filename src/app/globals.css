@@ -356,6 +356,8 @@ input.paid { width: 6rem; }
 .deal-strip { background: var(--card); border-bottom: 1px solid var(--line); }
 .deal-strip-in { max-width: 1240px; margin: 0 auto; padding: 0.45rem 16px; display: flex; gap: 0.5rem; align-items: center; overflow-x: auto; scrollbar-width: none; }
 .deal-strip-in::-webkit-scrollbar { display: none; }
+/* Phones only (owner, 2026-12-10: phone ads at the top, without scrolling; components/Promos.tsx DEAL_STRIP_PHONE_ON). */
+@media (min-width: 768px) { .deal-strip-phone { display: none; } }
 .deal-strip .pbtn { padding: 0.32rem 0.75rem; font-size: 0.82rem; }
 
 .promo-card { display: flex; flex-direction: column; gap: 0.35rem; justify-content: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1rem; min-width: 0; }
