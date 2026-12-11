@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { amazonSearchUrl, ebayDealsUrl, ebaySearchUrl } from "@/lib/affiliate";
 import type { Region } from "@/lib/regions";
 import { regionOfPath } from "./RegionNav";
+import { CORE_QUIET } from "@/lib/core-quiet";
 
 const PROMPTED = "bc:prompted";
 
@@ -31,7 +32,7 @@ export const DEAL_STRIP_ON = false;
 /** Phones only, ON since 2026-12-10 (owner: "Mobile phone ads for our websites must be near the top … should appear without having to
  *  scroll"): below 768px the same strip shows under the header (`.deal-strip-phone` hides it from 768px in globals.css), its links
  *  tagged `phone-strip…` so they read apart from the old strip. A plain line in the server HTML, never fixed, no prompt, eBay only. */
-export const DEAL_STRIP_PHONE_ON = true;
+export const DEAL_STRIP_PHONE_ON = !CORE_QUIET; // off while the core update rolls out (lib/core-quiet.ts)
 
 export function DealStrip() {
   if (DEAL_STRIP_ON) return <DealStripOn tag="strip" />;
