@@ -17,7 +17,14 @@ module.exports = {
   },
   async redirects() {
     // The shared alert service links "/{r}/set/…" with the market lowercased; the US is the root, so /us/… goes there.
-    return [{ source: "/us/:path*", destination: "/:path*", permanent: true }, { source: "/us", destination: "/", permanent: true }];
+    return [
+      // The Vercel project alias brickcompare.vercel.app 308s to https://brickcompare.app (2026-12-14, AEO research: Google listed mtgcompare.vercel.app beside
+      // mtgcompare.app). Only the project's own alias: deployment URLs keep serving for the deploy probes, and /api/* is left
+      // alone so a webhook or eBay POST is never sent through a redirect.
+      { source: "/", has: [{ type: "host", value: "brickcompare.vercel.app" }], destination: "https://brickcompare.app/", permanent: true },
+      { source: "/:path((?!api/).+)", has: [{ type: "host", value: "brickcompare.vercel.app" }], destination: "https://brickcompare.app/:path", permanent: true },
+      { source: "/us/:path*", destination: "/:path*", permanent: true }, { source: "/us", destination: "/", permanent: true },
+    ];
   },
   // The shared account and alert service on THIS site's own address: the browser's address bar never leaves the site.
   async rewrites() {
