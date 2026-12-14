@@ -233,3 +233,12 @@ rows of a price table, a scroll down. Below 768px ONE eBay-only line now sits at
 Amazon (no Amazon in strips), small Ad label, rel sponsored, its own tag so it reads apart, never fixed, no prompt. It supersedes, on
 phones only, the 2026-11-13 rule that the one ad block sits below the main content. Placement only, no copy, URL or metadata change
 (Google's spam update runs to about 22 Dec). Switch: `PHONE_TOP_ON` / `DEAL_STRIP_PHONE_ON`. Read 22 Dec with the other sites' phone read.
+
+## 2026-12-14 — Retiring soon: month in the title, the 2027 question answered honestly
+
+"lego retiring" searches more than double in Christmas week (Google Trends US: 36 → 88, 2025) and grow every year; people
+ask which sets retire next year. `/retiring-soon` (every region) now carries the data's month in its title ("December 2026",
+from `meta.json` `updatedAt`, never the request), a count line (sets leaving LEGO.com, how many are in stock under RRP today)
+and four questions with FAQPage JSON-LD. The answers say only what we know: LEGO publishes no list or dates, the page is
+LEGO.com's own flag, and we never forecast a price. URLs unchanged. Read in Search Console after Christmas (impressions and
+position for "lego retiring" queries vs the weeks before).

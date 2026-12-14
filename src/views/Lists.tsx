@@ -202,15 +202,50 @@ export function bandLabel(b: Band, region: Region): string {
 export function retiringMetadata(region: Region): Metadata {
   const n = retiringSoon(region).length;
   return {
-    title: { absolute: `LEGO sets retiring soon in ${inRegion(region)}: ${n} sets and their lowest prices` },
-    description: `Every LEGO set LEGO.com marks "Retiring soon" in ${inRegion(region)}, with today's lowest price at ${Object.keys(prices(region).stores).length} stores and LEGO's RRP. Updated twice a day.`,
+    title: { absolute: `LEGO sets retiring soon in ${inRegion(region)} (${monthYear()}): ${n} sets leaving LEGO.com, lowest prices` },
+    description: `Every LEGO set LEGO.com marks "Retiring soon" in ${inRegion(region)}: ${n} sets, the longest-flagged first, with today's lowest price at ${Object.keys(prices(region).stores).length} stores and LEGO's RRP. Which LEGO sets retire in 2027? Updated twice a day.`,
     alternates: regionAlternates("/retiring-soon", region, has((r) => retiringSoon(r).length)),
     robots: n ? undefined : { index: false, follow: true },
   };
 }
 
+/** "December 2026" from the data's own update time (never the request), so the title says how fresh the list is. */
+function monthYear(): string {
+  const d = new Date(meta().updatedAt || Date.now());
+  return d.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+/** Questions people search about retiring sets, answered only with what we know (LEGO publishes no dates). */
+function retiringFaq(region: Region, n: number, underRrp: number) {
+  return [
+    {
+      q: "Which LEGO sets are retiring in 2027?",
+      a: `LEGO does not publish a list or exact dates. The ${n} sets on this page are the ones LEGO.com marks "Retiring soon" in ${inRegion(region)} today; we add a set the day LEGO flags it, and the ones flagged longest come first.`,
+    },
+    {
+      q: "What does \u201cRetiring soon\u201d mean on LEGO.com?",
+      a: "LEGO is selling its last stock of the set. Once LEGO.com stops selling it, other stores usually keep it until their own stock runs out.",
+    },
+    {
+      q: "Where is a retiring LEGO set cheapest?",
+      a: `Each set below shows today's lowest in-stock price across the stores we track, next to LEGO's RRP. ${underRrp} of the ${n} are in stock under RRP somewhere right now.`,
+    },
+    {
+      q: "Do retired LEGO sets go up in value?",
+      a: "Many do once stores sell out, but it is never guaranteed, and we do not forecast prices.",
+    },
+  ];
+}
+
 export function RetiringSoon({ region }: { region: Region }) {
   const list = retiringSoon(region);
+  const underRrp = list.filter((v) => v.best && (v.vsRrp ?? 0) > 0).length;
+  const faq = retiringFaq(region, list.length, underRrp);
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
   return (
     <main className="wrap">
       <h1>LEGO sets retiring soon in {inRegion(region)}</h1>
@@ -218,8 +253,23 @@ export function RetiringSoon({ region }: { region: Region }) {
         Sets LEGO.com marks &ldquo;Retiring soon&rdquo; in {inRegion(region)}, the ones it has flagged longest first (LEGO does not publish exact dates). Each with today&rsquo;s lowest in-stock price across the
         stores we track and LEGO&rsquo;s RRP. Retired sets often rise in price once stores sell out, but that is never guaranteed.
       </p>
+      {list.length ? (
+        <p className="prose">
+          <b>{list.length}</b> sets leaving LEGO.com as of {monthYear()}; <b>{underRrp}</b> in stock under RRP today.
+        </p>
+      ) : null}
       <GridControls themes={[...new Set(list.map((v) => v.set.theme))].sort()} />
       <SetGrid items={list} ranked controls />
+      <section className="prose">
+        <h2>Retiring LEGO sets: questions</h2>
+        {faq.map((f) => (
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ld)} />
     </main>
   );
 }
