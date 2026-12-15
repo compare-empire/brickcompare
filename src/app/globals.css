@@ -582,3 +582,43 @@ h1, h2, .h3, .store-row-title, .feature-title, .hero-h1, .logo { letter-spacing:
   .store-row { margin-top: 2.25rem; }
 }
 .set-top .best { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 0.9rem 1.2rem; margin: 0.75rem 0; }
+
+/* Shopping refresh: no extra requests or entrance delay. */
+:root { --ce-highlight: var(--brand); }
+:is(.store-hero) {
+  background-image: radial-gradient(ellipse at 92% 8%,color-mix(in srgb,var(--ce-highlight) 12%,transparent),transparent 58%),
+    repeating-radial-gradient(ellipse 400px 320px at 105% 8%,transparent 0 22px,color-mix(in srgb,var(--ce-highlight) 7%,transparent) 23px,transparent 24px 31px);
+}
+:is(.set-card) {
+  border-radius: 15px !important;
+  box-shadow: 0 2px 3px rgb(0 0 0 / .03),0 7px 20px -15px rgb(0 0 0 / .23) !important;
+}
+:is(header,main) :is(input[type=search],form[role=search] input[type=text]):focus-visible {
+  outline: 2px solid var(--ce-highlight) !important;
+  outline-offset: 2px !important;
+}
+:is(.set-card,.feature-cta,a[rel~=sponsored]):focus-visible {
+  outline: 2px solid var(--ce-highlight);
+  outline-offset: 3px;
+}
+:is(.price,.pc-price,.or-price,.pb-price,.num,td.tabular-nums) { font-variant-numeric: tabular-nums; }
+:is([data-offer-row],tr:has(a[data-src]),[data-r]):focus-within { box-shadow: inset 3px 0 var(--ce-highlight); }
+@media (hover:hover) and (pointer:fine) {
+  :is(.set-card):hover {
+    border-color: color-mix(in srgb,var(--ce-highlight) 55%,transparent) !important;
+    box-shadow: 0 10px 24px -13px color-mix(in srgb,var(--ce-highlight) 42%,transparent) !important;
+  }
+  :is([data-offer-row],tr:has(a[data-src]),[data-r]):hover { box-shadow: inset 3px 0 var(--ce-highlight); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :is(.set-card,.feature-cta,a[rel~=sponsored],header input[type=search]) {
+    transition: border-color .17s ease, box-shadow .2s ease, background-color .17s ease, translate .2s ease, scale .15s ease;
+  }
+  :is(.feature-cta,a[rel~=sponsored]):active { scale: .975; }
+  @media (hover:hover) and (pointer:fine) {
+    :is(.set-card):hover { translate: 0 -2px; }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.set-card,.feature-cta,a[rel~=sponsored]) { transition: none !important; }
+}
