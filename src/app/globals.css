@@ -243,6 +243,8 @@ main.wrap { padding-bottom: 3rem; min-height: 60vh; }
 .stat-tiles em { font-style: normal; font-size: 0.78rem; color: var(--soft); }
 .stat-tiles em.up { color: var(--save); font-weight: 750; }
 .stat-tiles em.down { color: #c92a2a; font-weight: 750; }
+/* Phones (design pass 2026-12-16): two tiles a row; one a row pushed theme pages' first set to ~1100px. */
+@media (max-width: 479.98px) { .stat-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .stat-tiles li { padding: 0.55rem 0.7rem; } .stat-tiles b { font-size: 1.15rem; } }
 .movers { display: grid; gap: 12px; }
 @media (min-width: 768px) { .movers { grid-template-columns: 1fr 1fr; } }
 .mover-list { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
