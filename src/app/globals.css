@@ -624,3 +624,6 @@ h1, h2, .h3, .store-row-title, .feature-title, .hero-h1, .logo { letter-spacing:
 @media (prefers-reduced-motion:reduce) {
   :is(.set-card,.feature-cta,a[rel~=sponsored]) { transition: none !important; }
 }
+
+/* Phones (design pass 2026-12-16): shorter photo box and facts three a row bring the price table up ~175px. */
+@media (max-width: 519.98px) { .set-photo { aspect-ratio: 16 / 10; padding: 0.75rem; } .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .facts li { padding: 0.4rem 0.55rem; font-size: 0.9rem; } .facts span { font-size: 0.7rem; } }
