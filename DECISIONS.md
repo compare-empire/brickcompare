@@ -242,3 +242,13 @@ from `meta.json` `updatedAt`, never the request), a count line (sets leaving LEG
 and four questions with FAQPage JSON-LD. The answers say only what we know: LEGO publishes no list or dates, the page is
 LEGO.com's own flag, and we never forecast a price. URLs unchanged. Read in Search Console after Christmas (impressions and
 position for "lego retiring" queries vs the weeks before).
+
+## 2026-12-16: the takeover pop-up, eBay only
+
+Owner, 16 Dec: "apply the optimal recommendation to all our other sites too", "deploy these urgently. All sites should have popups",
+by the programmes each site has (here eBay; never Amazon in a pop-up), "Turn them on - the core update is not important". The shared
+kit (`lib/takeover-kit.ts`, `components/TakeoverKit.tsx`, the same files on every site; DexCompare's 11-16 Dec "h3" rules: every page,
+5 s close lock, once more 45 s after a close, at most 12 a visit, never while typing) through `components/SiteTakeover.tsx`, 16 Dec to
+16 Jan 2027. Tiles from `/api/takeover/<market>` (biggest deals under RRP, then retiring soon, with photos), each a tagged eBay Buy It
+Now search (customid `brick-<market>-takeover-<set>`), no eBay price claimed. This overrides the "ONE corner pop-up a visit" line while
+it runs: PromoPop stands down (`brickTakeoverLive`). Singapore has no eBay, so no pop-up there. Off: `SITE_TAKEOVER_ON = false`.
