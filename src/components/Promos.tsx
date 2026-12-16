@@ -10,6 +10,7 @@ import { amazonSearchUrl, ebayDealsUrl, ebaySearchUrl } from "@/lib/affiliate";
 import type { Region } from "@/lib/regions";
 import { regionOfPath } from "./RegionNav";
 import { CORE_QUIET } from "@/lib/core-quiet";
+import { brickTakeoverLive } from "./SiteTakeover";
 
 const PROMPTED = "bc:prompted";
 
@@ -114,6 +115,8 @@ export function PromoPop() {
   const [ctx, setCtx] = useState<{ n?: string; name?: string }>({});
   useEffect(() => {
     if (!PROMO_POP_ON) return;
+    // The takeover pop-up (SiteTakeover.tsx, 2026-12-16) is the visit's pop-up while it runs.
+    if (brickTakeoverLive()) return;
     if (/^\/((au|uk|ca|eu|sg)\/)?(collection|account|watches|privacy|terms|disclosure)/.test(path.replace(/^\//, "/"))) return;
     try {
       if (sessionStorage.getItem(PROMPTED)) return;

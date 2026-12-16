@@ -5,6 +5,7 @@ import { BuyClickTracker } from "@/components/BuyClickTracker";
 import { BottomNav, Header } from "@/components/Header";
 import { RegionSuggest } from "@/components/RegionSuggest";
 import { PromoPop } from "@/components/Promos";
+import { SiteTakeover } from "@/components/SiteTakeover";
 import { QuickView } from "@/components/QuickView";
 import { dealCounts, retiringCounts } from "@/lib/data";
 import { GA4_ID, ga4BootScript, ga4ScriptSrc } from "@/lib/ga4";
@@ -69,6 +70,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <BottomNav />
         <QuickView />
         <PromoPop />
+        {/* The takeover pop-up (owner, 2026-12-16): eBay only, browser only (SiteTakeover.tsx, lib/takeover-kit.ts). */}
+        <SiteTakeover />
         <BuyClickTracker />
         <VercelPageViews />
       </body>
