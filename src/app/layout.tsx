@@ -46,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap">
             <nav aria-label="Footer">
               <a href="/stats">LEGO stats</a>
+              <a href="/guides">Buying guides</a>
               <a href="/years">Sets by year</a>
               <a href="/price/under-25">Sets under $25</a>
               <a href="/themes">All themes</a>

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/site.config";
 import { BANDS, deals, inBand, isIndexable, pricedSets, retiringSoon, setsOfYear, themes, years } from "@/lib/data";
 import { regionPath, REGIONS } from "@/lib/regions";
+import { GUIDES } from "@/views/Guides";
 
 // Only pages we want in Google: a set page only in a market where 2+ stores have it in stock, themes with 2+ such sets. lastmod is
 // left out rather than "today" for everything (the sitemap does not churn).
@@ -24,5 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const v of sets) add(regionPath(r, `/set/${v.slug}`));
   }
   for (const p of ["/about", "/methodology", "/list-your-store"]) add(p);
+  add("/guides");
+  for (const g of GUIDES) add(`/guides/${g.slug}`);
   return out;
 }
