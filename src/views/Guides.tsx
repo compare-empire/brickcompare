@@ -17,6 +17,8 @@ export interface GuideMeta {
   date: string;
   cover: string;
   alt: string;
+  /** Rebrickable set photos (set numbers in data/catalog/sets.json) shown as the index thumbnail, owner 2026-12-17: real products. */
+  photoSets: string[];
 }
 
 export const GUIDES: GuideMeta[] = [
@@ -26,6 +28,7 @@ export const GUIDES: GuideMeta[] = [
     description: "We compared LEGO.com with every US store we track, set by set. How often LEGO.com is the cheapest, how often a store beats it, and when to look elsewhere.",
     date: "2026-12-17",
     cover: "/guides/is-lego-cheaper-on-lego-com.jpg",
+    photoSets: ["10316", "75192", "21330"],
     alt: "Is LEGO cheaper on LEGO.com? How often LEGO.com is the cheapest store, from today's US prices",
   },
   {
@@ -34,9 +37,20 @@ export const GUIDES: GuideMeta[] = [
     description: "LEGO sets under $25 and $25 to $50 that sell below LEGO's own price at three or more US stores today, ranked by the discount. Updated with every price check.",
     date: "2026-12-17",
     cover: "/guides/lego-gifts-under-50-on-sale.jpg",
+    photoSets: ["75398", "40747", "31161"],
     alt: "LEGO gifts under $50 on sale today, with the biggest discounts under LEGO's price",
   },
 ];
+
+/** Rebrickable's photo of each set used above (data/catalog/sets.json `img`; tests/guide-photos.test.ts checks them). */
+export const SET_PHOTOS: Record<string, string> = {
+  "10316": "https://cdn.rebrickable.com/media/sets/10316-1/132394.jpg",
+  "75192": "https://cdn.rebrickable.com/media/sets/75192-1/30881.jpg",
+  "21330": "https://cdn.rebrickable.com/media/sets/21330-1/94025.jpg",
+  "75398": "https://cdn.rebrickable.com/media/sets/75398-1/142250.jpg",
+  "40747": "https://cdn.rebrickable.com/media/sets/40747-1/134657.jpg",
+  "31161": "https://cdn.rebrickable.com/media/sets/31161-1/149707.jpg",
+};
 
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug) ?? null;
 
@@ -242,7 +256,11 @@ export function GuidesIndex() {
       <div className="feature-grid">
         {GUIDES.map((g) => (
           <a key={g.slug} href={`/guides/${g.slug}`} className="card" style={{ display: "block", textDecoration: "none" }}>
-            <img src={g.cover} alt={g.alt} width={1200} height={630} loading="lazy" style={{ width: "100%", height: "auto", borderRadius: 10 }} />
+            <div aria-hidden style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "center", aspectRatio: "1200 / 630", padding: 10, borderRadius: 10, background: "#fff", border: "1px solid rgba(0,0,0,.08)" }}>
+              {g.photoSets.map((n) => (
+                <img key={n} src={SET_PHOTOS[n]} alt="" loading="lazy" style={{ flex: "1 1 0", minWidth: 0, height: "100%", objectFit: "contain" }} />
+              ))}
+            </div>
             <h2 style={{ fontSize: "1.15rem", margin: "10px 0 4px" }}>{g.title}</h2>
             <p className="muted" style={{ margin: 0 }}>
               {g.description}
