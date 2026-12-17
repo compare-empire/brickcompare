@@ -15,6 +15,8 @@ export interface CatalogSet {
   img?: string;
   /** minifigures in the set (Rebrickable inventory), fig ids */
   figs?: string[];
+  /** built from LEGO.com's own listing because Rebrickable has not listed the number yet (lib/import/lego-stubs.ts) */
+  fromLego?: true;
 }
 
 export interface Minifig {

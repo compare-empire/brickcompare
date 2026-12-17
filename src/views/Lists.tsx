@@ -2,7 +2,7 @@ import { MascotGuide } from "@/components/MascotGuide";
 import { PromoCard } from "@/components/Promos";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { allSets, BANDS, bestValue, bigBuilds, deals, inBand, isIndexable, meta, mostFigs, mostStocked, pricedSets, prices, retiringSoon, themeBySlug, themes, themeStats, type Band, type SetView } from "@/lib/data";
+import { allSets, BANDS, bestValue, bigBuilds, comingSoon, deals, inBand, isIndexable, meta, mostFigs, mostStocked, pricedSets, prices, retiringSoon, themeBySlug, themes, themeStats, type Band, type SetView } from "@/lib/data";
 import { money, perPiece, REGION, regionPath, type Region } from "@/lib/regions";
 import { jsonLd, regionAlternates } from "@/lib/seo";
 import { DEAL_THEMES, themeColor, themeSlug } from "@/lib/themes";
@@ -37,6 +37,7 @@ export function Home({ region }: { region: Region }) {
     .filter((v) => v.isNew || v.set.year >= yearNow)
     .sort((a, b) => b.inStockStores - a.inStockStores)
     .slice(0, 12);
+  const soon = comingSoon(region).slice(0, 12);
   const most = mostStocked(region);
   const pocket = inBand(region, BANDS[0]).filter((v) => v.inStockStores >= 1).slice(0, 12);
   const big = bigBuilds(region).slice(0, 12);
@@ -116,6 +117,7 @@ export function Home({ region }: { region: Region }) {
       <PromoCard region={region} placement="home-1" wide />
       <Row id="r-pocket" kicker="Pocket money" title={`Great sets under ${R.symbol}25`} href={regionPath(region, `/price/${BANDS[0].slug}`)} items={pocket} />
       <Row id="r-new" kicker={`New in ${yearNow}`} title="New sets" href={regionPath(region, `/years/${yearNow}`)} items={fresh} />
+      <Row id="r-soon" kicker="Announced" title="Coming soon to LEGO.com" href={regionPath(region, `/years/${yearNow + 1}`)} items={soon} />
       <Row id="r-value" kicker="Most bricks for your money" title="Best value per piece" href={regionPath(region, "/deals#value")} items={value} />
       <PromoCard region={region} placement="home-2" theme="Star Wars" wide />
 

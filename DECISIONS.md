@@ -252,3 +252,16 @@ kit (`lib/takeover-kit.ts`, `components/TakeoverKit.tsx`, the same files on ever
 16 Jan 2027. Tiles from `/api/takeover/<market>` (biggest deals under RRP, then retiring soon, with photos), each a tagged eBay Buy It
 Now search (customid `brick-<market>-takeover-<set>`), no eBay price claimed. This overrides the "ONE corner pop-up a visit" line while
 it runs: PromoPop stands down (`brickTakeoverLive`). Singapore has no eBay, so no pop-up there. Off: `SITE_TAKEOVER_ON = false`.
+
+## 2026-12-17: LEGO.com's announced sets get a page before Rebrickable lists them
+
+Owner, 17 Dec: "make sure that all our sites are up to date, like the newest releases are on the websites". LEGO.com already listed
+about 180 sets of the 1 January 2027 wave (42248 Ferrari F80, 11392 Dune Sandworm, 43324 Lady and the Tramp, the 2027 Speed Champions
+and more), but the import dropped every set number Rebrickable's catalogue did not have yet, so none had a page. Now `legoStubs`
+(`lib/import/lego-stubs.ts`) adds a catalogue row for a LEGO.com set number Rebrickable lacks, from LEGO's own facts only (name, theme
+folded to ours, piece count, picture, the year from its "Coming soon on ..." text), marked `fromLego`. Parts, motors, key chains, magnets,
+Pick a Brick and "Create a minifigure" are refused, and nothing under 10 pieces except minifigure series. Rebrickable's row always wins
+the day it appears (stubs are dropped and rebuilt on every import). The set page is noindex like any set with fewer than 2 stores in
+stock, so no thin page reaches Google; the card says LEGO.com's own "Coming soon on <date>" instead of "Out of stock", and the home page
+has a "Coming soon to LEGO.com" row (biggest RRP first) linking to next year's list. URLs: `/set/<number>-<name>`; if Rebrickable's
+name differs when its row takes over, the old slug 308s to the new one like any wrong slug, so no URL 404s.
