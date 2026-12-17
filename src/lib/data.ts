@@ -152,6 +152,18 @@ export function retiringSoon(region: Region): SetView[] {
     .sort((a, b) => (a.lego?.rsSince ?? "9").localeCompare(b.lego?.rsSince ?? "9") || (b.vsRrp ?? -99) - (a.vsRrp ?? -99) || (b.rrp ?? 0) - (a.rrp ?? 0));
 }
 
+/** LEGO.com's own "Coming soon" or "Pre-order" flag: a set that is announced but not on sale yet. */
+export function isUpcoming(v: SetView): boolean {
+  return v.lego?.avail === "B_COMING_SOON_AT_DATE" || v.lego?.avail === "A_PRE_ORDER_FOR_DATE";
+}
+
+/** Sets LEGO.com lists as coming soon or on pre-order, biggest first (the next wave, e.g. 1 January). */
+export function comingSoon(region: Region): SetView[] {
+  return pricedSets(region)
+    .filter((v) => !v.best && isUpcoming(v))
+    .sort((a, b) => (b.rrp ?? 0) - (a.rrp ?? 0) || b.set.pieces - a.set.pieces);
+}
+
 export function deals(region: Region, theme?: string): SetView[] {
   return pricedSets(region)
     .filter((v) => v.vsRrp != null && v.vsRrp >= 5 && v.inStockStores >= 1 && (!theme || v.set.theme === theme))

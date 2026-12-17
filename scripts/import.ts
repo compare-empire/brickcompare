@@ -20,6 +20,7 @@ import { legoInStock } from "../src/lib/import/lego-com";
 import { plausible, tooCheap } from "../src/lib/import/guards";
 import { BIG_STORES } from "./bigbox";
 import { refuseListing } from "../src/lib/import/lego-title";
+import { legoStubs } from "../src/lib/import/lego-stubs";
 
 const SISTER_DIR = process.env.SISTER_DIR || "../compareempiretake2";
 const RB_DIR = process.env.REBRICKABLE_DIR || "data/cache/rebrickable";
@@ -277,7 +278,15 @@ function backfill(region: Region, known: Set<string>) {
 function main() {
   mkdirSync("data/catalog", { recursive: true });
   mkdirSync("data/prices", { recursive: true });
-  const { sets, figs } = buildCatalog();
+  const built = buildCatalog();
+  const figs = built.figs;
+  // Sets LEGO.com already lists that Rebrickable has not added yet (a new wave on "Coming soon" or pre-order). The committed
+  // catalogue (kept on runs without a Rebrickable download) carries last run's stubs: they are rebuilt, never kept.
+  const rbSets = built.sets.filter((s) => !s.fromLego);
+  const rbKnown = new Set(rbSets.map((s) => s.n));
+  const stubs = legoStubs(rbKnown, REGIONS.map((r) => legoListings(r).sets), Number(today.slice(0, 4)));
+  const sets = [...rbSets, ...stubs].sort((a, b) => a.n.localeCompare(b.n, "en", { numeric: true }));
+  console.log(`catalogue: ${rbSets.length} rows, ${stubs.length} LEGO.com-only sets added`);
   writeFileSync("data/catalog/sets.json", JSON.stringify(sets) + "\n");
   writeFileSync("data/catalog/minifigs.json", JSON.stringify(figs) + "\n");
   const known = new Set(sets.map((s) => s.n));

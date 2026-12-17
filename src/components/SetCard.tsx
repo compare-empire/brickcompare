@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { PromoCard } from "./Promos";
-import type { SetView } from "@/lib/data";
+import { isUpcoming, type SetView } from "@/lib/data";
 import { money, regionPath } from "@/lib/regions";
 import { themeColor } from "@/lib/themes";
 
@@ -65,7 +65,7 @@ export function SetCard({ v, rank }: { v: SetView; rank?: number }) {
             {v.best ? (
               <span className="price">{money(v.best, v.region)}</span>
             ) : (
-              <span className="muted">Out of stock</span>
+              <span className="muted">{isUpcoming(v) ? (v.lego?.availText ?? "Coming soon") : "Out of stock"}</span>
             )}
             {v.vsRrp != null && v.vsRrp >= 5 ? (
               <span className="badge save">-{v.vsRrp}%</span>
