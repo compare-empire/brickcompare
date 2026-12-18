@@ -61,6 +61,13 @@ the preview passes the owner's acceptance list. Never put either marker in a sub
   visit (after a scroll or 20 s, never while typing, never covering the page, closed for the visit, and not when the market
   suggestion already asked: they share `bc:prompted`). Every one is a tagged search, labelled Ad, rel sponsored, no price.
 
+## Guide thumbnails: a real set photo, always (owner, 2026-12-18)
+
+"Make sure all the guides we output have an image thumbnail of an actual product or card or item ... a requirement for any guide
+or blog we write in the future." Every guide in `src/views/Guides.tsx` names one to three sets (`photoSets`) whose Rebrickable
+photos (`SET_PHOTOS`, from `data/catalog/sets.json`) are its index thumbnail, its header picture, its JSON-LD image and its link
+preview. Never a drawn text-only cover, a generic illustration or AI art. `tests/guide-photos.test.ts`.
+
 ## Checks
 
 ```

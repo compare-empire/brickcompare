@@ -11,3 +11,13 @@ test("guide index thumbnails use real set photos from the catalogue", () => {
     for (const n of g.photoSets) assert.equal(SET_PHOTOS[n], sets.find((s) => s.n === n)?.img, `${g.slug}: ${n}`);
   }
 });
+
+// Owner, 2026-12-18: every guide's picture is a real product photo, its link preview and header included.
+test("guide link previews, JSON-LD and page headers are the set photos, never a drawn cover", () => {
+  const src = readFileSync(new URL("../src/views/Guides.tsx", import.meta.url), "utf8");
+  assert.match(src, /images: \[\{ url: SET_PHOTOS\[g\.photoSets\[0\]\]/);
+  assert.match(src, /twitter: \{ card: "summary_large_image", images: \[SET_PHOTOS\[g\.photoSets\[0\]\]\] \}/);
+  assert.match(src, /image: g\.photoSets\.map\(\(n\) => SET_PHOTOS\[n\]\)/);
+  assert.doesNotMatch(src, /g\.cover/);
+  for (const g of GUIDES) assert.ok(SET_PHOTOS[g.photoSets[0]]?.startsWith("https://cdn.rebrickable.com/"), g.slug);
+});
