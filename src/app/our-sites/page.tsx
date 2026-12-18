@@ -7,10 +7,12 @@ import { globalAlternates } from "@/lib/seo";
 export const dynamic = "force-static";
 export const metadata: Metadata = { title: "Our other sites", description: "Other independent price comparison sites run by the BrickCompare team.", alternates: globalAlternates("/our-sites") };
 
-// SportsCardCompare, MotorCompare and FigureCompare left on 2026-12-09: all paused (owner: cut the sites that are not earning).
+// SportsCardCompare and MotorCompare left on 2026-12-09: both paused (owner: cut the sites that are not earning).
+// FigureCompare back on 2026-12-18 (owner: 4-week trial).
 const SITES: [string, string, string][] = [
   ["Compare Empire", "https://compareempire.com", "Tech and appliance prices"],
   ["CamCompare", "https://www.camcompare.app", "Camera and lens prices"],
+  ["FigureCompare", "https://figurecompare.com", "Anime figure prices"],
   ["ScentCompare", "https://scentcompare.app", "Perfume and cologne prices"],
 ];
 
