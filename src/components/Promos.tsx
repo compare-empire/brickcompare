@@ -53,7 +53,7 @@ function DealStripOn({ tag, className = "" }: { tag: string; className?: string 
   ].filter((x) => x.href);
   if (!items.length) return null;
   return (
-    <div className={`deal-strip ${className}`.trim()} role="complementary" aria-label="Ads">
+    <div className={`deal-strip ${className}`.trim()} role="complementary" aria-label="Ads" data-place="deal-strip">
       <div className="deal-strip-in">
         <span className="tag">Ad</span>
         <span className="deal-strip-on">On eBay:</span>
@@ -82,7 +82,7 @@ function PromoCardOn({ region, placement, theme, n, name, wide }: { region: Regi
   const a = n ? amazonSearchUrl(region, n, placement) : null;
   if (!e && !a) return null;
   return (
-    <div className={wide ? "promo-card wide" : "promo-card"}>
+    <div className={wide ? "promo-card wide" : "promo-card"} data-place={wide ? "promo-banner" : "promo-card"}>
       <span className="tag">Ad</span>
       <p className="promo-title">{name ? `${name}: check eBay and Amazon` : theme ? `More ${theme} sets on eBay` : "Can't find it? Check eBay"}</p>
       <p className="promo-sub">New and sealed listings, opened in a new tab.</p>
@@ -151,7 +151,7 @@ export function PromoPop() {
   const ls = links(region, "popup", ctx.n, ctx.name);
   if (!ls.length) return null;
   return (
-    <aside className="promo-pop" role="complementary" aria-label="Ad">
+    <aside className="promo-pop" role="complementary" aria-label="Ad" data-ad="promo-pop">
       <button className="promo-x" aria-label="Close" onClick={() => setOpen(false)}>
         ×
       </button>
