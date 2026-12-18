@@ -265,3 +265,10 @@ the day it appears (stubs are dropped and rebuilt on every import). The set page
 stock, so no thin page reaches Google; the card says LEGO.com's own "Coming soon on <date>" instead of "Out of stock", and the home page
 has a "Coming soon to LEGO.com" row (biggest RRP first) linking to next year's list. URLs: `/set/<number>-<name>`; if Rebrickable's
 name differs when its row takes over, the old slug 308s to the new one like any wrong slug, so no URL 404s.
+
+## 2026-12-18: Ad placement impressions (boxes and cases programme, W1)
+
+No placement here sent an impression, so no click rate per placement could be worked out. `lib/ad-seen.ts` (the same file in every
+repo of the programme) watches every element with `data-ad` or `data-place` and sends ONE `ad_seen` {k: placement, w: 5} per page
+view when it is half in view, from 1 page view in 5 (Vercel bills per event; a reader multiplies by w). `AdSeenTracker` in the
+layout starts it on each page view. Hidden placements never count. Rift Compare's placement table reads it beside buy_click.

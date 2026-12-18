@@ -12,6 +12,7 @@ import { GA4_ID, ga4BootScript, ga4ScriptSrc } from "@/lib/ga4";
 import "@fontsource-variable/inter/wght.css";
 import "@fontsource-variable/bricolage-grotesque/wght.css";
 import "./globals.css";
+import { AdSeenTracker } from "@/components/AdSeenTracker";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteTakeover />
         <BuyClickTracker />
         <VercelPageViews />
+        <AdSeenTracker />
       </body>
     </html>
   );
