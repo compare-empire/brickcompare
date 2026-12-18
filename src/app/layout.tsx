@@ -51,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="/price/under-25">Sets under $25</a>
               <a href="/themes">All themes</a>
               <a href="/about">About</a>
+              <a href="/contact">Contact</a>
               <a href="/methodology">How we compare</a>
               <a href="/disclosure">Affiliate disclosure</a>
               <a href="/privacy">Privacy</a>
