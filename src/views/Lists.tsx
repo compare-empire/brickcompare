@@ -45,12 +45,27 @@ export function Home({ region }: { region: Region }) {
   const tiles = themeStats(region).filter((t) => t.image && t.inStock >= 3).slice(0, 12);
   const stores = Object.keys(prices(region).stores).length;
   const updated = prices(region).updatedAt;
+  // GEO (Bill, 18 Dec 2026): the site as one named entity (Organization with a logo, the same name as og:site_name), and the
+  // WebSite it publishes, so answer engines attribute what they quote to BrickCompare.
   const ld = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: SITE.name,
-    url: `${SITE.url}${regionPath(region, "/")}`,
-    potentialAction: { "@type": "SearchAction", target: `${SITE.url}${regionPath(region, "/search")}?q={q}`, "query-input": "required name=q" },
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE.url}/#org`,
+        name: SITE.name,
+        url: SITE.url,
+        logo: `${SITE.url}/apple-icon.png`,
+        contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: `${SITE.url}/contact` },
+      },
+      {
+        "@type": "WebSite",
+        name: SITE.name,
+        url: `${SITE.url}${regionPath(region, "/")}`,
+        publisher: { "@id": `${SITE.url}/#org` },
+        potentialAction: { "@type": "SearchAction", target: `${SITE.url}${regionPath(region, "/search")}?q={q}`, "query-input": "required name=q" },
+      },
+    ],
   };
   return (
     <main className="wrap home">
