@@ -15,7 +15,6 @@ export interface GuideMeta {
   title: string;
   description: string;
   date: string;
-  cover: string;
   alt: string;
   /** Rebrickable set photos (set numbers in data/catalog/sets.json) shown as the index thumbnail, owner 2026-12-17: real products. */
   photoSets: string[];
@@ -27,7 +26,6 @@ export const GUIDES: GuideMeta[] = [
     title: "Is LEGO cheaper on LEGO.com or at other stores?",
     description: "We compared LEGO.com with every US store we track, set by set. How often LEGO.com is the cheapest, how often a store beats it, and when to look elsewhere.",
     date: "2026-12-17",
-    cover: "/guides/is-lego-cheaper-on-lego-com.jpg",
     photoSets: ["10316", "75192", "21330"],
     alt: "Is LEGO cheaper on LEGO.com? How often LEGO.com is the cheapest store, from today's US prices",
   },
@@ -36,7 +34,6 @@ export const GUIDES: GuideMeta[] = [
     title: "LEGO gifts under $50 that are actually on sale today",
     description: "LEGO sets under $25 and $25 to $50 that sell below LEGO's own price at three or more US stores today, ranked by the discount. Updated with every price check.",
     date: "2026-12-17",
-    cover: "/guides/lego-gifts-under-50-on-sale.jpg",
     photoSets: ["75398", "40747", "31161"],
     alt: "LEGO gifts under $50 on sale today, with the biggest discounts under LEGO's price",
   },
@@ -59,8 +56,9 @@ export function guideMetadata(g: GuideMeta): Metadata {
     title: { absolute: `${g.title} | ${SITE.name}` },
     description: g.description,
     alternates: { canonical: `/guides/${g.slug}` },
-    openGraph: { siteName: SITE.name, type: "article", title: g.title, description: g.description, url: `/guides/${g.slug}`, images: [{ url: g.cover, width: 1200, height: 630, alt: g.alt }] },
-    twitter: { card: "summary_large_image", images: [g.cover] },
+    openGraph: { siteName: SITE.name, type: "article", title: g.title, description: g.description, url: `/guides/${g.slug}`, images: [{ url: SET_PHOTOS[g.photoSets[0]], alt: g.alt }] },
+    // A real set photo (owner, 2026-12-18), not the drawn cover.
+    twitter: { card: "summary_large_image", images: [SET_PHOTOS[g.photoSets[0]]] },
   };
 }
 
@@ -91,7 +89,7 @@ export function legoComStats() {
 
 function Shell({ g, children, faq }: { g: GuideMeta; children: React.ReactNode; faq: { q: string; a: string }[] }) {
   const ld = [
-    { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, datePublished: g.date, image: `${SITE.url}${g.cover}`, mainEntityOfPage: `${SITE.url}/guides/${g.slug}`, publisher: { "@type": "Organization", name: SITE.name } },
+    { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, datePublished: g.date, image: g.photoSets.map((n) => SET_PHOTOS[n]), mainEntityOfPage: `${SITE.url}/guides/${g.slug}`, publisher: { "@type": "Organization", name: SITE.name } },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ];
   return (
@@ -101,7 +99,12 @@ function Shell({ g, children, faq }: { g: GuideMeta; children: React.ReactNode; 
         <a href="/">Home</a> / <a href="/guides">Guides</a>
       </p>
       <h1>{g.title}</h1>
-      <img src={g.cover} alt={g.alt} width={1200} height={630} style={{ width: "100%", height: "auto", borderRadius: 12, margin: "8px 0 16px" }} />
+      {/* The sets the guide is about, photographed (owner, 2026-12-18: a real product photo, never a drawn cover). */}
+      <div style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "center", aspectRatio: "1200 / 630", padding: 12, margin: "8px 0 16px", borderRadius: 12, background: "#fff", border: "1px solid rgba(0,0,0,.08)" }}>
+        {g.photoSets.map((n, i) => (
+          <img key={n} src={SET_PHOTOS[n]} alt={i === 0 ? g.alt : ""} style={{ flex: "1 1 0", minWidth: 0, height: "100%", objectFit: "contain" }} />
+        ))}
+      </div>
       <div className="prose">{children}</div>
       <h2>Questions</h2>
       <div className="prose">
