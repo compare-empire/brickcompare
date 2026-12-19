@@ -1,4 +1,5 @@
 "use client";
+import { POPUPS_ON } from "@/lib/traffic-gate";
 // BrickCompare's takeover pop-up (owner, 2026-12-16: "apply the optimal recommendation to all our other sites too", "All sites
 // should have popups", by the programmes each site has: here eBay; never Amazon in a pop-up, Amazon's Operating Agreement). The
 // rules are lib/takeover-kit.ts, shared with the other sites. It replaces the corner card (PromoPop) while it runs, so a visitor
@@ -14,7 +15,7 @@ import { kitLive } from "@/lib/takeover-kit";
 import type { Region } from "@/lib/regions";
 
 // Off since 19 Dec 2026 (owner: "Tone it down"; the pop-up retention read found weak tile clicks here). Kit k3.
-export const SITE_TAKEOVER_ON = false;
+export const SITE_TAKEOVER_ON = (false) && POPUPS_ON; // traffic gate (owner, 19 Dec 2026)
 
 /** Whether the takeover runs now (PromoPop stands down while it does). */
 export const brickTakeoverLive = (now = Date.now()) => kitLive(now, SITE_TAKEOVER_ON, CORE_QUIET);
