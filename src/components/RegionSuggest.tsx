@@ -11,7 +11,9 @@ function guess(): Region | null {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
     if (/^Australia\//.test(tz)) return "AU";
     if (tz === "Europe/London" || tz === "Europe/Belfast") return "UK";
-    if (/^Europe\/(Dublin|Berlin|Paris|Amsterdam|Madrid|Rome|Brussels|Vienna|Lisbon|Helsinki|Luxembourg|Athens|Bratislava|Ljubljana|Tallinn|Riga|Vilnius|Valletta|Zagreb)$/.test(tz)) return "EU";
+    // Any other European clock is offered the EU (euro) prices, as DexCompare does: the EU shops ship across Europe, and a
+    // shopper in Warsaw, Stockholm or Prague is closer to a euro price than a US one (owner, 2026-12-19: "EU prices on the websites").
+    if (/^Europe\//.test(tz)) return "EU";
     if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal)$/.test(tz)) return "CA";
     if (tz === "Asia/Singapore") return "SG";
   } catch {}
