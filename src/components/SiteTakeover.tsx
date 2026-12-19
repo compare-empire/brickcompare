@@ -13,7 +13,8 @@ import { ebayDealsUrl } from "@/lib/affiliate";
 import { kitLive } from "@/lib/takeover-kit";
 import type { Region } from "@/lib/regions";
 
-export const SITE_TAKEOVER_ON = true;
+// Off since 19 Dec 2026 (owner: "Tone it down"; the pop-up retention read found weak tile clicks here). Kit k3.
+export const SITE_TAKEOVER_ON = false;
 
 /** Whether the takeover runs now (PromoPop stands down while it does). */
 export const brickTakeoverLive = (now = Date.now()) => kitLive(now, SITE_TAKEOVER_ON, CORE_QUIET);
