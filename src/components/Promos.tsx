@@ -1,4 +1,5 @@
 "use client";
+import { ADS_ON, POPUPS_ON } from "@/lib/traffic-gate";
 // eBay and Amazon promos across the site (owner, 2026-11-28: "check on ebay or check on amazon … as many as possible", and
 // affiliate links under the nav bar). Amazon only where Amazon's Operating Agreement allows (below). Every one is a tagged SEARCH link with no price claimed, labelled Ad and rel sponsored,
 // never "the cheapest" and never a store row. The corner card is the visit's ONE pop-up: it waits for a scroll or 20 seconds,
@@ -28,12 +29,12 @@ function links(region: Region, placement: string, n?: string, name?: string) {
 
 /** Under the theme bar on every page: the market's eBay LEGO searches and eBay's own Deals page (eBay only: see above). */
 /** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
-export const DEAL_STRIP_ON = false;
+export const DEAL_STRIP_ON = (false) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 
 /** Phones only, ON since 2026-12-10 (owner: "Mobile phone ads for our websites must be near the top … should appear without having to
  *  scroll"): below 768px the same strip shows under the header (`.deal-strip-phone` hides it from 768px in globals.css), its links
  *  tagged `phone-strip…` so they read apart from the old strip. A plain line in the server HTML, never fixed, no prompt, eBay only. */
-export const DEAL_STRIP_PHONE_ON = !CORE_QUIET; // off while the core update rolls out (lib/core-quiet.ts)
+export const DEAL_STRIP_PHONE_ON = (!CORE_QUIET) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 
 export function DealStrip() {
   if (DEAL_STRIP_ON) return <DealStripOn tag="strip" />;
@@ -69,7 +70,7 @@ function DealStripOn({ tag, className = "" }: { tag: string; className?: string 
 
 /** A grid tile or a wide banner between rows: "Check on eBay / Amazon" for a theme, a set or LEGO in general. */
 /** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
-export const PROMO_CARD_ON = false;
+export const PROMO_CARD_ON = (false) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 
 export function PromoCard(props: { region: Region; placement: string; theme?: string; n?: string; name?: string; wide?: boolean }) {
   if (!PROMO_CARD_ON) return null;
@@ -106,7 +107,7 @@ function PromoCardOn({ region, placement, theme, n, name, wide }: { region: Regi
 // OFF (owner, 2026-12-03: "are the pop up ads getting any clicks? if not then get rid of them as they cause annoyance").
 // Measured 2-3 Dec: about 1 click per 100 visitors who saw a pop-up, and A$52 of tagged sales in 30 days, nearly all in the
 // Cyber Weekend sale. The sale bar and the in-page offers stay. Set true to bring the pop-up back.
-export const PROMO_POP_ON = false;
+export const PROMO_POP_ON = (false) && POPUPS_ON; // traffic gate (owner, 19 Dec 2026)
 
 export function PromoPop() {
   const path = usePathname() || "/";
