@@ -282,3 +282,38 @@ export function guidesIndexMetadata(): Metadata {
     alternates: { canonical: "/guides" },
   };
 }
+
+/**
+ * The home page's guides row (owner, 2026-12-20: "blogs and guides are our biggest lever to get visitors ... I see a lot of sites
+ * putting it on the homepage"): every guide as a photo card, right after the first product row. The guides read US prices, so
+ * the kicker says so on the other regions' homes. A sideways row on a phone (globals.css .guide-row).
+ */
+export function GuidesRow({ us }: { us: boolean }) {
+  return (
+    <section className="store-row" aria-labelledby="r-guides">
+      <div className="store-row-head">
+        <div>
+          <p className="store-row-kicker">{us ? "Read before you buy" : "Read before you buy · US prices"}</p>
+          <h2 id="r-guides" className="store-row-title">
+            LEGO buying guides
+          </h2>
+        </div>
+        <a href="/guides" className="store-row-all">
+          All guides <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div className="guide-row">
+        {[...GUIDES].sort((a, b) => b.date.localeCompare(a.date)).map((g) => (
+          <a key={g.slug} href={`/guides/${g.slug}`} className="guide-tile">
+            <span className="guide-tile-img">
+              {g.photoSets.map((n, i) => (
+                <img key={n} src={SET_PHOTOS[n]} alt={i === 0 ? g.alt : ""} loading="lazy" decoding="async" />
+              ))}
+            </span>
+            <span className="guide-tile-name">{g.title}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}

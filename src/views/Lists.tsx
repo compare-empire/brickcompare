@@ -12,6 +12,7 @@ import { RecentStrip } from "@/components/Recent";
 import { GridControls } from "@/components/GridControls";
 import { SITE } from "@/site.config";
 import { inRegion } from "./SetPage";
+import { GuidesRow } from "./Guides";
 
 const has = (fn: (r: Region) => number) => (r: Region) => fn(r) > 0;
 
@@ -124,6 +125,8 @@ export function Home({ region }: { region: Region }) {
 
       <RecentStrip prefix={p} />
       <Row id="r-retiring" kicker="Leaving LEGO.com" title="Retiring soon" href={regionPath(region, "/retiring-soon")} items={retiringAll.slice(0, 12)} />
+      {/* Guides right after the first product row, on phones too (owner, 2026-12-20). */}
+      <GuidesRow us={region === "US"} />
       <div className="feature-grid">
         <FeatureBanner href={regionPath(region, "/stats")} tone="ink" kicker="LEGO market stats" title="Which theme is cheapest?" line="Discounts, price per piece and record lows for every theme." cta="See the stats" images={[]} />
         <FeatureBanner href="/collection" tone="peach" kicker="Free" title="What is your collection worth?" line="Add your sets and watch their value at today's prices." cta="Start a collection" images={[]} />
