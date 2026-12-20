@@ -21,3 +21,11 @@ test("guide link previews, JSON-LD and page headers are the set photos, never a 
   assert.doesNotMatch(src, /g\.cover/);
   for (const g of GUIDES) assert.ok(SET_PHOTOS[g.photoSets[0]]?.startsWith("https://cdn.rebrickable.com/"), g.slug);
 });
+
+// Owner, 2026-12-20: guides are the biggest visitor lever; the home page shows them right after the first product row.
+test("the home page shows the guides row right after the first product row", () => {
+  const src = readFileSync(new URL("../src/views/Lists.tsx", import.meta.url), "utf8");
+  const guides = src.indexOf("<GuidesRow");
+  assert.ok(guides > src.indexOf('<Row id="r-retiring"'), "guides before the first product row");
+  assert.ok(guides < src.indexOf('<Row id="r-deals"'), "guides after the deals row");
+});
