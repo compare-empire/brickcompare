@@ -304,3 +304,13 @@ Bill: "blogs and guides are our biggest lever to get visitors ... I see a lot of
 had no guides at all. `GuidesRow` (views/Guides.tsx) shows every guide as a photo card (its Rebrickable set photos) right after the
 "Retiring soon" row, on every region's home (the kicker says "US prices" outside the US, because the guides read US prices); a
 sideways row on a phone. `tests/guide-photos.test.ts` pins the position.
+
+## 2026-12-21: the top banner ad is gone, and phones see the products sooner
+
+Owner, 21 Dec: a visitor opened the site on a phone and saw "a search bar and 21 things I could either click or toggle" before any
+product, which "made me not want to delve further"; then "The top banner ad … adds nothing … we probably should just get rid of it
+completely". The compact top ad strip of 2026-12-10 is switched off for good (`PHONE_TOP_ON = false`, the same switch pattern as the
+other ad switches; set it back only with the owner). It is not moved anywhere else: phones keep the price rows' paid links and the
+quick views. Where the home hero had extra rows on phones (the season line, Penny's "Try" chips, the market flags, the rating line and
+the sister-sites row), they now show from md (768px) up only, so a phone shows the title, the search, one row of ways in and then the
+products. The header keeps the market switcher and the search.
