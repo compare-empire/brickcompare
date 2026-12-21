@@ -10,7 +10,6 @@ import { useEffect, useState } from "react";
 import { amazonSearchUrl, ebayDealsUrl, ebaySearchUrl } from "@/lib/affiliate";
 import type { Region } from "@/lib/regions";
 import { regionOfPath } from "./RegionNav";
-import { CORE_QUIET } from "@/lib/core-quiet";
 import { brickTakeoverLive } from "./SiteTakeover";
 
 const PROMPTED = "bc:prompted";
@@ -33,8 +32,9 @@ export const DEAL_STRIP_ON = (false) && ADS_ON; // traffic gate (owner, 19 Dec 2
 
 /** Phones only, ON since 2026-12-10 (owner: "Mobile phone ads for our websites must be near the top … should appear without having to
  *  scroll"): below 768px the same strip shows under the header (`.deal-strip-phone` hides it from 768px in globals.css), its links
- *  tagged `phone-strip…` so they read apart from the old strip. A plain line in the server HTML, never fixed, no prompt, eBay only. */
-export const DEAL_STRIP_PHONE_ON = (!CORE_QUIET) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
+ *  tagged `phone-strip…` so they read apart from the old strip. A plain line in the server HTML, never fixed, no prompt, eBay only.
+ *  OFF for good since 2026-12-21 (owner: "The top banner ad … adds nothing … we probably should just get rid of it completely"). */
+export const DEAL_STRIP_PHONE_ON: boolean = false && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 
 export function DealStrip() {
   if (DEAL_STRIP_ON) return <DealStripOn tag="strip" />;
