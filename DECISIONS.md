@@ -375,3 +375,8 @@ were still a 404. On 21 December Bing held 247 of our pages; the sitemap has 3,1
 - Year and price pages had no answer under their heading, only a count. They open with the same line as themes and deals now, from one
   place (`lib/list-answer.ts`), which is also what the ping compares.
 - The ops monitor turns RED when no ping was accepted for 7 days. Undo: revert this change; the record is `data/state/indexnow.json`.
+
+## 2026-12-22: Released the same day, on the owner's yes
+
+The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
+these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
