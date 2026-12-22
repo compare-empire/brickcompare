@@ -9,6 +9,7 @@ import { SiteTakeover } from "@/components/SiteTakeover";
 import { QuickView } from "@/components/QuickView";
 import { dealCounts, retiringCounts } from "@/lib/data";
 import { GA4_ID, ga4BootScript, ga4ScriptSrc } from "@/lib/ga4";
+import { SHARE_IMAGE } from "@/lib/seo";
 import localFont from "next/font/local";
 import "./globals.css";
 import { AdSeenTracker } from "@/components/AdSeenTracker";
@@ -26,8 +27,9 @@ export const metadata: Metadata = {
   verification: { other: { "msvalidate.01": "9E3EA64D3A88B952B09C8768AA04AECE" } },
   title: { default: `${SITE.name}: compare sealed LEGO set prices`, template: `%s | ${SITE.name}` },
   description: "Compare sealed LEGO set prices across stores in the US, Australia, the UK, Canada, Europe and Singapore. Retiring soon, best deals, price history and your collection's value.",
-  openGraph: { siteName: SITE.name, type: "website", locale: "en", images: [{ url: "/og.png", width: 1200, height: 630, alt: "BrickCompare: sealed LEGO set prices, compared" }] },
-  twitter: { card: "summary_large_image", images: ["/og.png"] },
+  openGraph: { siteName: SITE.name, type: "website", locale: "en", images: [SHARE_IMAGE] },
+  // No picture here: X then takes each page's own openGraph picture. A set page's link showed the home page's picture on X until 2026-12-23.
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
 

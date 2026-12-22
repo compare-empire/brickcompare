@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import { SITE } from "@/site.config";
-import { REGION, REGIONS, type Region } from "./regions";
+import { REGION, REGIONS, regionPath, type Region } from "./regions";
+
+/** What Reddit, Discord, X and WhatsApp show with a link to a page that has no picture of its own (DECISIONS.md, 2026-12-23). */
+export const SHARE_IMAGE = { url: "/og.jpg", width: 2400, height: 1260, alt: "BrickCompare: LEGO set prices, side by side. Grogu, Pikachu, the Back to the Future Time Machine, a bouquet of roses and Stitch, built from LEGO bricks" };
+
+/** What apps show with a link to a page about one thing: its own photo, or the site's picture when it has none. Title: the page's own. */
+export function linkCard(photo: string | null | undefined, region: Region, path: string): Metadata["openGraph"] {
+  return { siteName: SITE.name, type: "website", locale: "en", url: `${SITE.url}${regionPath(region, path)}`, images: [photo ? { url: photo } : SHARE_IMAGE] };
+}
 
 /** Canonical + hreflang for a page that exists in every market. `indexable` says which markets' versions are in the cluster. */
 export function regionAlternates(path: string, self: Region, indexable: (r: Region) => boolean = () => true): Metadata["alternates"] {
