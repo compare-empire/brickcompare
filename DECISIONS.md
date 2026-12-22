@@ -314,3 +314,8 @@ other ad switches; set it back only with the owner). It is not moved anywhere el
 quick views. Where the home hero had extra rows on phones (the season line, Penny's "Try" chips, the market flags, the rating line and
 the sister-sites row), they now show from md (768px) up only, so a phone shows the title, the search, one row of ways in and then the
 products. The header keeps the market switcher and the search.
+
+## No ad in the bar above the header (2026-12-22)
+
+Bill, 22 Dec: growing new and returning visitors comes first, and annoying ads go. The bar on top of every page kept our own deals and
+retiring-soon links and loses its "eBay Daily Deals" ad. Paid price rows and the set page's "Check on eBay" button are unchanged.

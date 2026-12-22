@@ -421,8 +421,7 @@ time.stale { color: #b45309; font-weight: 700; }
 .sale-main { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3rem 0.55rem; color: #fff; text-decoration: none; }
 .sale-chip { background: var(--yellow); color: #1b1300; font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.15rem 0.45rem; border-radius: 5px; }
 .sale-cta { background: var(--yellow); color: #1b1300; font-weight: 850; border-radius: 999px; padding: 0.12rem 0.7rem; }
-.sale-sub, .sale-ad { color: #d4d6dc; font-size: 0.82rem; text-underline-offset: 2px; }
-.sale-ad { color: #9fb6ff; }
+.sale-sub { color: #d4d6dc; font-size: 0.82rem; text-underline-offset: 2px; }
 .sale-x { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #9aa0aa; font-size: 1.3rem; line-height: 1; cursor: pointer; padding: 0.3rem 0.5rem; }
 @media (max-width: 640px) { .sale-sub { display: none; } }
 .qv-actions { margin: 0 0 0.6rem; }
@@ -432,7 +431,7 @@ time.stale { color: #b45309; font-weight: 700; }
 .jump-prices { display: inline-block; margin: 0.4rem 0 0.2rem; font-weight: 800; color: var(--brand); }
 @media (min-width: 900px) { .jump-prices { display: none; } }
 #prices { scroll-margin-top: 12px; }
-@media (max-width: 640px) { .sale-bar-in { font-size: 0.8rem; gap: 0.2rem 0.6rem; padding: 0.35rem 40px 0.35rem 12px; } .sale-cta { display: none; } .sale-main b { text-decoration: underline; text-underline-offset: 2px; } .sale-ad { font-size: 0.76rem; } }
+@media (max-width: 640px) { .sale-bar-in { font-size: 0.8rem; gap: 0.2rem 0.6rem; padding: 0.35rem 40px 0.35rem 12px; } .sale-cta { display: none; } .sale-main b { text-decoration: underline; text-underline-offset: 2px; } }
 
 /* The labelled estimate (lib/estimate.ts): muted, never styled like a live price. */
 .price-table td.est { color: var(--soft); font-style: italic; }
