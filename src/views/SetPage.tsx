@@ -17,6 +17,7 @@ import { storeUrl } from "@/lib/affiliate";
 import { PromoCard } from "@/components/Promos";
 import { ShortlistButton } from "@/components/Shortlist";
 import { themeColor } from "@/lib/themes";
+import { BuyBarReveal } from "@/components/BuyBarReveal";
 
 function load(slug: string, region: Region): SetView {
   const n = setNumberFromSlug(slug);
@@ -334,14 +335,15 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
         </>
       ) : null}
       {v.bestRow ? (
-        <div className="sticky-buy" aria-label="Best price">
+        // Slid in only once the visitor has scrolled past the price table (owner, 2026-12-22: calmer pages).
+        <BuyBarReveal anchor="#prices + .table-wrap" className="sticky-buy">
           <span>
             <b>{money(v.best, region)}</b> <span className="muted">at {v.bestRow.store.name}</span>
           </span>
           <a className="btn" href={storeUrl(v.bestRow.url)} rel="nofollow noopener" target="_blank" data-buy={v.bestRow.store.id} data-m={region} data-p={set.n} data-r="sticky">
             Go to store
           </a>
-        </div>
+        </BuyBarReveal>
       ) : null}
     </main>
   );

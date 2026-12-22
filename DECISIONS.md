@@ -315,6 +315,15 @@ quick views. Where the home hero had extra rows on phones (the season line, Penn
 the sister-sites row), they now show from md (768px) up only, so a phone shows the title, the search, one row of ways in and then the
 products. The header keeps the market switcher and the search.
 
+
+## 2026-12-22: The phone buy bar waits until the price table has scrolled away (owner: "make it better")
+
+After "I want all the intrusive stuff removed", the owner took our recommendation for the buy bar stuck to the bottom of phone
+product pages: it no longer covers the hero or the price table. `BuyBarReveal` slides it up only once the price table has gone
+above the top of the screen; hidden, it is `data-buybar="hidden"`, aria-hidden and inert. It is one line and one button (the
+cheapest price, the store, its button): the paid-alternative line and any second eBay button left the bar (they stay in the hero
+and the price table). `tests/buybar-reveal.test.ts`.
+
 ## No ad in the bar above the header (2026-12-22)
 
 Bill, 22 Dec: growing new and returning visitors comes first, and annoying ads go. The bar on top of every page kept our own deals and
