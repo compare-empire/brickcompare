@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 
-import { REGION, regionFromParam, type Region } from "@/lib/regions";
+import { inRegion, REGION, regionFromParam, type Region } from "@/lib/regions";
 import { regionAlternates } from "@/lib/seo";
 import { Search } from "@/components/Search";
-import { inRegion } from "@/views/SetPage";
 
 export const dynamic = "force-dynamic";
 const reg = (_p?: string): Region => "US";
