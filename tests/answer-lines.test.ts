@@ -26,6 +26,8 @@ test("a list opens with its best discount against RRP, or its cheapest set", () 
   const s = { n: "76444", name: "Diagon Alley Wizarding Shops", price: "A$224.00", store: "Hobby Warehouse", off: 25, seen: at };
   assert.equal(topSetLine("discount", "AU", s), "Biggest discount in Australia on 22 December 2026: 76444 Diagon Alley Wizarding Shops, A$224.00 at Hobby Warehouse, 25% under RRP.");
   assert.equal(topSetLine("cheapest", "AU", { ...s, off: null }), "Cheapest in stock in Australia on 22 December 2026: 76444 Diagon Alley Wizarding Shops, A$224.00 at Hobby Warehouse.");
+  // A shop whose own name ends in a full stop ends the sentence with it.
+  assert.match(topSetLine("cheapest", "AU", { ...s, off: null, store: "Geek & Co." }), / at Geek & Co\.$/);
   assert.equal(retiringLine("UK", { seen: at, sets: 103, underRrp: 56 }), "LEGO.com marks 103 sets “Retiring soon” in the UK as of 22 December 2026; BrickCompare finds 56 of them in stock under RRP today.");
 });
 
