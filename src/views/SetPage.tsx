@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { SITE } from "@/site.config";
 import { change, figIndex, getSet, history, isIndexable, pricedSets, setStats, setView, type SetView } from "@/lib/data";
-import { money, perPiece, REGION, regionPath, REGIONS, type Region } from "@/lib/regions";
+import { inRegion, money, perPiece, REGION, regionPath, REGIONS, type Region } from "@/lib/regions";
+import { priceLabel, readDay } from "@/lib/answer-lines";
 import { jsonLd, regionAlternates } from "@/lib/seo";
 import { setNumberFromSlug, setSlug, themeSlug } from "@/lib/themes";
 import { PriceTable } from "@/components/PriceTable";
@@ -33,10 +34,6 @@ const indexableIn = (n: string) => (r: Region) => {
   const v = setView(n, r);
   return !!v && isIndexable(v);
 };
-
-export function inRegion(r: Region): string {
-  return ({ US: "the US", AU: "Australia", UK: "the UK", CA: "Canada", EU: "Europe", SG: "Singapore" } as const)[r];
-}
 
 function title(v: SetView): string {
   const base = `LEGO ${v.set.n} ${v.set.name}`;
@@ -88,11 +85,12 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
   const ppp = v.best && set.pieces ? v.best / set.pieces : null;
   const R = REGION[region];
   const st = setStats(v);
+  const lastSeen = v.rows.map((r) => r.seen).sort().at(-1);
 
   const faq: [string, string][] = [
     [
       `What is the cheapest price for LEGO ${set.n} ${set.name} in ${inRegion(region)}?`,
-      v.bestRow ? `${money(v.best, region)} at ${v.bestRow.store.name}, checked ${v.bestRow.seen.slice(0, 10)}. We compare ${v.rows.length} store${v.rows.length === 1 ? "" : "s"} in ${inRegion(region)}.` : `No store we track has it in stock in ${inRegion(region)} right now. Set an alert and we will email you when it is back.`,
+      v.bestRow ? `${money(v.best, region)} at ${v.bestRow.store.name}, checked ${readDay(v.bestRow.seen, region)}. We compare ${v.rows.length} store${v.rows.length === 1 ? "" : "s"} in ${inRegion(region)}.` : `No store we track has it in stock in ${inRegion(region)} right now. Set an alert and we will email you when it is back.`,
     ],
     [`What is the RRP of LEGO ${set.n}?`, v.rrp ? `LEGO's own list price in ${inRegion(region)} is ${money(v.rrp, region)}${v.vsRrp != null && v.vsRrp > 0 ? `, so today's best price is ${v.vsRrp}% under RRP` : ""}.` : `LEGO.com does not list it in ${inRegion(region)} right now, so we do not show an RRP rather than guess one.`],
     [`How many pieces are in LEGO ${set.n} ${set.name}?`, `${set.pieces.toLocaleString("en-US")} pieces${figs.length ? ` and ${figs.length} minifigure${figs.length === 1 ? "" : "s"}` : ""}. It was released in ${set.year}${set.sub ? ` in the ${set.theme} ${set.sub} line` : ` in the ${set.theme} theme`}.`],
@@ -154,10 +152,12 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
             LEGO {set.theme} {set.n} {set.name}
           </h1>
           <div className="best">
-            {v.best ? <span className="price">{money(v.best, region)}</span> : <span className="muted">Not in stock at any store we track in {inRegion(region)}</span>}
-            {v.bestRow ? <span className="muted">at {v.bestRow.store.name}</span> : null}
-            {v.vsRrp != null && v.vsRrp >= 1 ? <span className="badge save">{v.vsRrp}% under RRP</span> : null}
-            {v.retiringSoon ? <span className="badge retiring">Retiring soon{v.lego?.rsSince ? ` · flagged since ${v.lego.rsSince.slice(0, 10)}` : ""}</span> : null}
+            {/* Country, day and our name with the price: often all an AI answer sees of the page (lib/answer-lines.ts). */}
+            {v.rows.length ? <span className="best-when">{priceLabel({ region, seen: v.bestRow?.seen ?? lastSeen, stores: v.rows.length, inStock: !!v.bestRow })}</span> : null}{" "}
+            {v.best ? <span className="price">{money(v.best, region)}</span> : <span className="muted">Not in stock at any store we track in {inRegion(region)}</span>}{" "}
+            {v.bestRow ? <span className="muted">at {v.bestRow.store.name}</span> : null}{" "}
+            {v.vsRrp != null && v.vsRrp >= 1 ? <span className="badge save">{v.vsRrp}% under RRP</span> : null}{" "}
+            {v.retiringSoon ? <span className="badge retiring">Retiring soon</span> : null}
           </div>
           <CheckElsewhere region={region} n={set.n} name={set.name} placement="hero" />
           {v.rows.length ? (
@@ -167,31 +167,37 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
           ) : null}
           <ul className="facts">
             <li>
-              <span>Set number</span>
+              <span>Set number</span>{" "}
               {set.n}
             </li>
             <li>
-              <span>Released</span>
+              <span>Theme</span>{" "}
+              {set.theme}
+            </li>
+            <li>
+              <span>Released</span>{" "}
               {set.year}
             </li>
             <li>
-              <span>Pieces</span>
+              <span>Pieces</span>{" "}
               {set.pieces.toLocaleString("en-US")}
             </li>
             <li>
-              <span>Minifigures</span>
+              <span>Minifigures</span>{" "}
               {figs.length || "—"}
             </li>
             <li>
-              <span>RRP ({R.short})</span>
+              <span>RRP ({R.short})</span>{" "}
               {v.rrp ? money(v.rrp, region) : "—"}
             </li>
-            {v.retiringSoon ? null : (
-              <li>
-                <span>Retirement</span>
-                Not announced
-              </li>
-            )}
+            <li>
+              <span>Per 100 pieces</span>{" "}
+              {ppp ? money(Math.round(ppp * 100), region) : "—"}
+            </li>
+            <li>
+              <span>Retirement</span>{" "}
+              {v.retiringSoon ? "Retiring soon" : "Not announced"}
+            </li>
           </ul>
           <div className="set-actions">
             <AddToCollection n={set.n} market={region} name={`${set.n} ${set.name}`} href={regionPath(region, path)} img={v.image} best={v.best} />

@@ -3,8 +3,7 @@
 // (DexCompare's RegionSuggest). It is the page's one prompt; dismissed, it stays gone in this browser. Never a redirect.
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { REGION, type Region } from "@/lib/regions";
-import { regionOfPath } from "./RegionNav";
+import { pathInMarket, REGION, regionOfPath, type Region } from "@/lib/regions";
 
 function guess(): Region | null {
   try {
@@ -42,7 +41,7 @@ export function RegionSuggest() {
       <span>
         Shopping from {R.name}? See prices in {R.currency} at stores that ship to you.
       </span>
-      <a className="btn sm" href={`${R.prefix}${path === "/" ? "" : path}`}>
+      <a className="btn sm" href={pathInMarket(path, to)}>
         Show {R.short} prices
       </a>
       <button

@@ -3,11 +3,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allMinifigs, isIndexable, minifigView, pricedSets } from "@/lib/data";
 import { ebaySearchUrl } from "@/lib/affiliate";
-import { money, regionPath, type Region } from "@/lib/regions";
+import { inRegion, money, regionPath, type Region } from "@/lib/regions";
 import { jsonLd, regionAlternates } from "@/lib/seo";
 import { FigTiles } from "@/components/FigTiles";
 import { SetGrid } from "@/components/SetCard";
-import { inRegion } from "./SetPage";
 
 /** Minifigures that come in a set we price in this market, the rarest (fewest sets) first. */
 function figsIn(region: Region) {

@@ -24,6 +24,10 @@ module.exports = {
       { source: "/", has: [{ type: "host", value: "brickcompare.vercel.app" }], destination: "https://brickcompare.app/", permanent: true },
       { source: "/:path((?!api/).+)", has: [{ type: "host", value: "brickcompare.vercel.app" }], destination: "https://brickcompare.app/:path", permanent: true },
       { source: "/us/:path*", destination: "/:path*", permanent: true }, { source: "/us", destination: "/", permanent: true },
+      // Pages that exist once, asked for with a market in front (our own country links sent people to /uk/guides until 2026-12-22).
+      { source: `/${R}/:page(guides|shortlist|our-sites|list-your-store|contact|about|methodology|collection|watches|account|disclosure|privacy|terms)/:rest*`, destination: "/:page/:rest*", permanent: true },
+      // AI readers ask for the long version of llms.txt by name.
+      { source: "/llms-full.txt", destination: "/llms.txt", permanent: true },
     ];
   },
   // The shared account and alert service on THIS site's own address: the browser's address bar never leaves the site.

@@ -295,6 +295,7 @@ main.wrap { padding-bottom: 3rem; min-height: 60vh; }
 .facts span { display: block; font-size: 0.75rem; color: var(--soft); font-weight: 600; }
 .best { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.9rem; margin: 0.5rem 0; }
 .best .price { font-size: 2.2rem; color: var(--accent); }
+.best-when { flex-basis: 100%; font-size: 0.8rem; color: var(--soft); }
 .set-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .breadcrumbs { font-size: 0.85rem; color: var(--soft); margin: 1rem 0 0; }
 .breadcrumbs a { color: var(--soft); }

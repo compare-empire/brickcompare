@@ -33,6 +33,26 @@ export const REGION: Record<Region, RegionInfo> = {
 
 export const PREFIXED: readonly Region[] = REGIONS.filter((r) => r !== "US");
 
+/** How a sentence says the market: "in the US", "in Australia". */
+export function inRegion(r: Region): string {
+  return ({ US: "the US", AU: "Australia", UK: "the UK", CA: "Canada", EU: "Europe", SG: "Singapore" } as const)[r];
+}
+
+/** The pages every market has its own copy of (src/app/[region]); any other page exists once, at the root. */
+const MARKET_PAGE = /^\/($|(deals|retiring-soon|themes|minifigures|minifig|price|search|set|stats|years)(\/|$))/;
+
+/** The market a path is in: its prefix, else the US. */
+export function regionOfPath(path: string): Region {
+  return regionFromParam(path.split("/")[1]) ?? "US";
+}
+
+/** The same page in another market, or that market's home when the page has no copy there (a guide, the shortlist): never a dead link. */
+export function pathInMarket(path: string, to: Region): string {
+  const from = regionOfPath(path);
+  const rest = from === "US" ? path : path.slice(REGION[from].prefix.length) || "/";
+  return regionPath(to, MARKET_PAGE.test(rest) ? rest : "/");
+}
+
 /** "au" → "AU"; anything that is not a prefixed region → null (the page 404s). */
 export function regionFromParam(p: string | undefined): Region | null {
   if (!p) return null;
