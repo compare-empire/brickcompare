@@ -13,7 +13,7 @@ import { GridControls } from "@/components/GridControls";
 import { SITE } from "@/site.config";
 import { GuidesRow } from "./Guides";
 import { retiringLine } from "@/lib/answer-lines";
-import { listAnswer } from "@/lib/list-answer";
+import { homeAnswer, listAnswer } from "@/lib/list-answer";
 
 const has = (fn: (r: Region) => number) => (r: Region) => fn(r) > 0;
 
@@ -91,7 +91,8 @@ export function Home({ region }: { region: Region }) {
           Find the <span className="hl">cheapest</span> LEGO sets in {inRegion(region)}
         </h1>
         <p className="hero-sub">
-          {stores} stores{R.legoLocale ? " and LEGO.com" : ""} side by side, in {R.currency}. See what is on sale, what is retiring soon and what your collection is worth.
+          {homeAnswer(region)}
+          {stores > 1 ? ` ${SITE.name} puts ${stores} stores side by side${R.legoLocale ? ", LEGO.com included" : ""}.` : ""}
         </p>
         <form className="hero-search" action={regionPath(region, "/search")} method="get" role="search">
           <label className="sr-only" htmlFor="home-q">

@@ -380,3 +380,16 @@ were still a 404. On 21 December Bing held 247 of our pages; the sitemap has 3,1
 
 The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
 these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
+
+## 2026-12-22: The home page opens with a price
+
+- We counted which pages ChatGPT opens for its users on every site (Vercel's own request counts, 24 hours to 07:00 UTC). The home pages
+  lead, about 570 times in the day; here it was 98 of 258. It said how many stores we read and never a price or a date, and an
+  assistant's index keeps about 200 characters from the heading on.
+- `/` and every market's home page (`homeAnswer`, `lib/list-answer.ts`): "Cheapest LEGO Eevee (72151) in the US on December 21, 2026:
+  US$47.99 at Best Buy, 20% under RRP. BrickCompare puts 33 stores side by side, LEGO.com included." Of the sets the most stores there
+  have in stock, the first one on sale (5% or more under RRP, as /deals counts it), else the most stocked. Not the biggest discount: that
+  is /deals' own line, and often a set hardly any store carries.
+- It takes the place of the old sentence, so the hero is no longer. That one counted LEGO.com twice ("33 stores and LEGO.com"; it is one of
+  the 33) and said "1 stores" in Singapore.
+- Titles, headings, descriptions and links are unchanged (Google's freeze to 25 December). `tests/answer-lines.test.ts`.

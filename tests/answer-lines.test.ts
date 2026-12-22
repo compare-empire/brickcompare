@@ -2,9 +2,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
-import { priceLabel, readDay, retiringLine, topSetLine } from "../src/lib/answer-lines";
+import { homeSetLine, priceLabel, readDay, retiringLine, topSetLine } from "../src/lib/answer-lines";
+import { homeAnswer } from "../src/lib/list-answer";
 import { pathInMarket, PREFIXED, REGION, REGIONS } from "../src/lib/regions";
-import { deals, prices, themes, themeStats } from "../src/lib/data";
+import { deals, mostStocked, prices, themes, themeStats } from "../src/lib/data";
 
 const at = "2026-12-22T01:41:18.755Z";
 
@@ -29,6 +30,21 @@ test("a list opens with its best discount against RRP, or its cheapest set", () 
   // A shop whose own name ends in a full stop ends the sentence with it.
   assert.match(topSetLine("cheapest", "AU", { ...s, off: null, store: "Geek & Co." }), / at Geek & Co\.$/);
   assert.equal(retiringLine("UK", { seen: at, sets: 103, underRrp: 56 }), "LEGO.com marks 103 sets “Retiring soon” in the UK as of 22 December 2026; BrickCompare finds 56 of them in stock under RRP today.");
+});
+
+test("the home page opens with a set, its price, a store and a day, inside the first 200 characters", () => {
+  const s = { n: "72151", name: "Eevee", price: "US$47.99", store: "Best Buy", off: 20, seen: at };
+  assert.equal(homeSetLine("US", s), "Cheapest LEGO Eevee (72151) in the US on December 21, 2026: US$47.99 at Best Buy, 20% under RRP.");
+  assert.equal(homeSetLine("SG", { ...s, price: "S$47.99", store: "Geek & Co.", off: null }), "Cheapest LEGO Eevee (72151) in Singapore on 22 December 2026: S$47.99 at Geek & Co.");
+  for (const r of REGIONS) {
+    const line = homeAnswer(r);
+    assert.ok(line, `${r} has a set in stock`);
+    assert.match(line.slice(0, 200), /^Cheapest LEGO .+ in .+ on .*20\d\d: .*\d\.\d\d at \S/, r);
+    const v = mostStocked(r).find((x) => line.includes(`(${x.set.n})`))!;
+    assert.ok(v.bestRow!.inStock && v.bestRow!.price === v.best && line.includes(v.bestRow!.store.name), `${r}: ${line}`);
+    // On sale when any widely stocked set is; a set at or over RRP never claims a discount.
+    assert.ok((v.vsRrp ?? 0) >= 5 || !mostStocked(r).some((x) => (x.vsRrp ?? 0) >= 5), `${r}: ${line}`);
+  }
 });
 
 test("the store named in the line has that set in stock at that price", () => {
