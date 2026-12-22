@@ -9,10 +9,16 @@ import { SiteTakeover } from "@/components/SiteTakeover";
 import { QuickView } from "@/components/QuickView";
 import { dealCounts, retiringCounts } from "@/lib/data";
 import { GA4_ID, ga4BootScript, ga4ScriptSrc } from "@/lib/ga4";
-import "@fontsource-variable/inter/wght.css";
-import "@fontsource-variable/bricolage-grotesque/wght.css";
+import localFont from "next/font/local";
 import "./globals.css";
 import { AdSeenTracker } from "@/components/AdSeenTracker";
+
+// Fonts (2026-12-22, the family's way since 18 Nov): the latin files of the same two variable fonts, bundled through next/font (OFL,
+// src/fonts) instead of @fontsource's CSS. next/font preloads them and draws the first paint in a fallback sized to match, and
+// "optional" never swaps a face in after the text is laid out: with @fontsource's swap the hero re-wrapped when the font landed and
+// moved by up to 86 pixels (layout shift 0.128 on the live home page at 1280 x 800; Google's limit is 0.1).
+const inter = localFont({ src: "../fonts/Inter-latin.woff2", weight: "100 900", style: "normal", display: "optional", variable: "--font-inter", adjustFontFallback: "Arial" });
+const bricolage = localFont({ src: "../fonts/BricolageGrotesque-latin.woff2", weight: "200 800", style: "normal", display: "optional", variable: "--font-bricolage", adjustFontFallback: "Arial" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -29,7 +35,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${bricolage.variable}`}>
       {GA4_ID ? (
         <head>
           <script async src={ga4ScriptSrc(GA4_ID)} />

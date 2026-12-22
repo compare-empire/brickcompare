@@ -398,3 +398,17 @@ these changes"), rather than waiting for the next scheduled build. This entry is
 
 A second release of what merged after the first one. The owner asked for urgent release of the 22 December work ("When all pending tasks are done do an urgent deploys of all
 these changes"), rather than waiting for the next scheduled build. This entry is the second release; no code changes with it.
+
+## 2026-12-22: The pages stop jumping when the fonts land
+
+- Checking the second release in a real browser, the home page jumped while it loaded at 1280 x 800: layout shift 0.128 on the live site (0.087 on
+  /au), and Google's limit is 0.1. The hero is centred beside the deal card, so when the heading and the line under it re-wrapped in their
+  own fonts, everything in it moved by up to 86 pixels.
+- Cause: this was the one site still loading its fonts through @fontsource's CSS, which draws the text in the computer's own font first and
+  swaps ours in later. Every other site bundles them through next/font since 18 November ("Speed up sites on mobile").
+- Now the same here: the latin files of the same Inter and Bricolage Grotesque (`src/fonts`, OFL), preloaded, with a fallback sized to
+  match and `display: "optional"`, so a font that arrives late is used from the next page on and never moves this one.
+- Measured on two production builds with the fonts held back 0.9 seconds and two other computers' system fonts: home 0.059 to 0.192 before,
+  0 after; a set page on a phone up to 0.154 before, 0 after. With the fonts loaded, 7 pages at 1280 and 390 pixels have every piece of
+  text in the same place as before.
+- `tests/core.test.ts` pins it.

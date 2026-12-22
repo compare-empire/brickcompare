@@ -130,3 +130,11 @@ test("phones see the eBay strip under the header, without scrolling (owner, 2026
   assert.match(readFileSync("src/app/globals.css", "utf8"), /@media \(min-width: 768px\) \{ \.deal-strip-phone \{ display: none; \} \}/);
   assert.match(readFileSync("src/components/Header.tsx", "utf8"), /<DealStrip \/>/);
 });
+
+test("fonts are bundled and never swapped in after the text is drawn (layout shift, 2026-12-22)", () => {
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  assert.ok(!/import ["']@fontsource/.test(layout), "@fontsource's CSS swaps the font in late and the hero jumps");
+  const fonts = layout.match(/localFont\(\{[^}]*\}\)/g) ?? [];
+  assert.equal(fonts.length, 2);
+  for (const f of fonts) assert.ok(/display: "optional"/.test(f) && /adjustFontFallback: "Arial"/.test(f), f);
+});
