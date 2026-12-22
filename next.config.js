@@ -28,6 +28,8 @@ module.exports = {
       { source: `/${R}/:page(guides|shortlist|our-sites|list-your-store|contact|about|methodology|collection|watches|account|disclosure|privacy|terms)/:rest*`, destination: "/:page/:rest*", permanent: true },
       // AI readers ask for the long version of llms.txt by name.
       { source: "/llms-full.txt", destination: "/llms.txt", permanent: true },
+      // The link picture until 2026-12-23: apps that kept its address get the new one.
+      { source: "/og.png", destination: "/og.jpg", permanent: true },
     ];
   },
   // The shared account and alert service on THIS site's own address: the browser's address bar never leaves the site.

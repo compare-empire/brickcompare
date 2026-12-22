@@ -2,7 +2,7 @@
  * Our own mark (owner, 2026-11-28: "the brickcompare logo should look more like a lego piece"): one generic 2x2 studded
  * building brick, drawn flat in three-quarter view in the site's orange. Plain studs, no lettering, no red square: nothing
  * of LEGO's own logo. A Santa hat on the back stud until 27 December (the family's, lib/sale.ts hatOn). The same drawing is
- * src/app/icon.svg (favicon), src/app/apple-icon.png and public/og.png.
+ * src/app/icon.svg (favicon) and src/app/apple-icon.png, and stands on the link picture (public/og.jpg).
  */
 import { hatOn } from "@/lib/sale";
 

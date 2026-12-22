@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { allMinifigs, isIndexable, minifigView, pricedSets } from "@/lib/data";
 import { ebaySearchUrl } from "@/lib/affiliate";
 import { inRegion, money, regionPath, type Region } from "@/lib/regions";
-import { jsonLd, regionAlternates } from "@/lib/seo";
+import { jsonLd, linkCard, regionAlternates } from "@/lib/seo";
 import { FigTiles } from "@/components/FigTiles";
 import { SetGrid } from "@/components/SetCard";
 
@@ -56,6 +56,7 @@ export function minifigMetadata(id: string, region: Region): Metadata {
     description: `${m.fig.name} comes in ${m.fig.sets.length} LEGO set${m.fig.sets.length === 1 ? "" : "s"}. ${m.cheapest ? `The cheapest way to get it new in ${inRegion(region)} today is set ${m.cheapest.set.n} at ${money(m.cheapest.best, region)}.` : ""}`,
     alternates: regionAlternates(`/minifig/${id}`, region, (r) => !!minifigView(id, r)?.sets.some(isIndexable)),
     robots: ok ? undefined : { index: false, follow: true },
+    openGraph: linkCard(m.fig.img, region, `/minifig/${id}`),
   };
 }
 

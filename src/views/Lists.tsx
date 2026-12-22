@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allSets, BANDS, bestValue, bigBuilds, comingSoon, deals, inBand, isIndexable, meta, mostFigs, mostStocked, pricedSets, prices, retiringSoon, themeBySlug, themes, themeStats, type Band, type SetView } from "@/lib/data";
 import { inRegion, money, perPiece, REGION, regionPath, type Region } from "@/lib/regions";
-import { jsonLd, regionAlternates } from "@/lib/seo";
+import { jsonLd, linkCard, regionAlternates } from "@/lib/seo";
 import { DEAL_THEMES, themeColor, themeSlug } from "@/lib/themes";
 import { SetGrid } from "@/components/SetCard";
 import { FeatureBanner, HeroDeal, ICONS, Row, Showcase, ShopTiles, StoreHero } from "@/components/store/Store";
@@ -402,6 +402,7 @@ export function themeMetadata(slug: string, region: Region): Metadata {
     description: `${t.list.length} LEGO ${t.theme} sets priced at stores in ${inRegion(region)} today, with RRP, discounts and sets retiring soon.`,
     alternates: regionAlternates(`/themes/${slug}`, region, (r) => (themeSets(slug, r)?.list.filter(isIndexable).length ?? 0) >= 2),
     robots: ok ? undefined : { index: false, follow: true },
+    openGraph: linkCard(t.list.find((v) => v.best && v.image)?.image, region, `/themes/${slug}`),
   };
 }
 

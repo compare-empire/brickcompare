@@ -4,7 +4,7 @@ import { SITE } from "@/site.config";
 import { change, figIndex, getSet, history, isIndexable, pricedSets, setStats, setView, type SetView } from "@/lib/data";
 import { inRegion, money, perPiece, REGION, regionPath, REGIONS, type Region } from "@/lib/regions";
 import { priceLabel, readDay } from "@/lib/answer-lines";
-import { jsonLd, regionAlternates } from "@/lib/seo";
+import { jsonLd, linkCard, regionAlternates } from "@/lib/seo";
 import { setNumberFromSlug, setSlug, themeSlug } from "@/lib/themes";
 import { PriceTable } from "@/components/PriceTable";
 import { CheckElsewhere } from "@/components/CheckElsewhere";
@@ -58,7 +58,7 @@ export function setMetadata(slug: string, region: Region): Metadata {
     description: `Compare ${set.theme} ${set.n} ${set.name} prices across ${REGION[region].name} stores. ${bits.join(", ")}. Price history and alerts.`,
     alternates: regionAlternates(path, region, indexableIn(set.n)),
     robots: isIndexable(v) ? undefined : { index: false, follow: true },
-    openGraph: { title: title(v), images: [{ url: v.image ?? "/og.png" }], url: `${SITE.url}${regionPath(region, path)}` },
+    openGraph: linkCard(v.image, region, path),
   };
 }
 

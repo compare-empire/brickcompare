@@ -412,3 +412,19 @@ these changes"), rather than waiting for the next scheduled build. This entry is
   0 after; a set page on a phone up to 0.154 before, 0 after. With the fonts loaded, 7 pages at 1280 and 390 pixels have every piece of
   text in the same place as before.
 - `tests/core.test.ts` pins it.
+
+## 2026-12-23: The home page's link picture shows real sets
+
+Reddit, Discord, X and WhatsApp show this picture with a link to the home page and with every page that has no picture of its own. It was a
+drawn brick and words. Now it is five sets that many stores have in stock today, on a white shelf (owner, 2026-12-18: a real product photo,
+never a text cover). The photos are Rebrickable's, as on the set pages.
+
+- One fixed file, `public/og.jpg` (owner, 2026-10-14). TCG Prices' `docs/share-image/` (`Specifxx/tcgcompare`) draws it, as it does for the
+  card sites; its README says how to draw it again.
+- No price and no store count on it, because nothing refreshes it.
+- `/og.png`, the old picture's address, goes to the new one.
+- On X, a link to a set showed the home page's picture instead of the set: the layout named that picture for X on every page, and set pages
+  named their own photo only for the other apps. The layout names none for X now, so X takes each page's own (`linkCard`, `lib/seo.ts`).
+- A link to a minifigure or a theme shows a photo of it too. Both showed the home page's picture everywhere.
+- Reddit keeps the picture a link had when it was posted, so old posts do not change.
+- `tests/home-picture.test.ts`: the declared size, under the 600 KB WhatsApp shows, the old address, and each page's own photo.
