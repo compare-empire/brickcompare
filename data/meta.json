@@ -1,376 +1,376 @@
 {
- "updatedAt": "2026-12-21T23:13:19.902Z",
+ "updatedAt": "2026-12-22T11:42:36.816Z",
  "catalog": {
   "sets": 15856,
-  "minifigs": 15565
+  "minifigs": 15566
  },
  "regions": {
   "US": {
-   "sets": 2210,
+   "sets": 2212,
    "setsWithTwoStores": 524,
    "stores": 33,
    "refused": [],
    "storesRead": {
     "us-optaylors": {
-     "at": "2026-12-20T22:43:03.216Z",
+     "at": "2026-12-22T01:46:54.668Z",
      "offers": 284,
      "taken": 282
     },
     "us-timbuktoys": {
-     "at": "2026-12-20T22:45:14.099Z",
+     "at": "2026-12-22T01:49:00.764Z",
      "offers": 136,
      "taken": 136
     },
     "us-timelesstoyschicago": {
-     "at": "2026-12-20T22:45:22.483Z",
-     "offers": 48,
-     "taken": 45
+     "at": "2026-12-22T01:49:11.226Z",
+     "offers": 49,
+     "taken": 46
     },
     "us-toysrus": {
-     "at": "2026-12-20T22:45:43.705Z",
-     "offers": 13,
+     "at": "2026-12-22T01:49:29.704Z",
+     "offers": 12,
      "taken": 9
     },
     "own-puzzledgamer": {
-     "at": "2026-12-21T23:09:15.711Z",
+     "at": "2026-12-22T11:42:02.897Z",
      "offers": 7,
      "taken": 7
     },
     "own-usagundamstore": {
-     "at": "2026-12-21T23:09:14.393Z",
+     "at": "2026-12-22T11:42:01.485Z",
      "offers": 274,
      "taken": 273
     },
     "own-atlantiscomics": {
-     "at": "2026-12-21T23:09:15.101Z",
+     "at": "2026-12-22T11:42:02.440Z",
      "offers": 402,
      "taken": 401
     },
     "own-joshscards": {
-     "at": "2026-12-21T23:09:14.829Z",
+     "at": "2026-12-22T11:42:02.131Z",
      "offers": 232,
      "taken": 229
     },
     "own-flipsidegaming": {
-     "at": "2026-12-21T23:09:13.846Z",
+     "at": "2026-12-22T11:42:00.863Z",
      "offers": 219,
      "taken": 219
     },
     "own-cosmicdestroyers": {
-     "at": "2026-12-21T23:09:16.110Z",
+     "at": "2026-12-22T11:42:01.455Z",
      "offers": 199,
      "taken": 198
     },
     "own-redraccoongames": {
-     "at": "2026-12-21T23:09:18.811Z",
+     "at": "2026-12-22T11:42:06.170Z",
      "offers": 878,
      "taken": 878
     },
     "own-toynk": {
-     "at": "2026-12-21T23:09:16.225Z",
+     "at": "2026-12-22T11:42:03.256Z",
      "offers": 195,
      "taken": 195
     },
     "own-brickandboardgames": {
-     "at": "2026-12-21T23:09:15.300Z",
+     "at": "2026-12-22T11:42:02.249Z",
      "offers": 128,
      "taken": 128
     },
     "own-galactictoys": {
-     "at": "2026-12-21T23:09:15.140Z",
+     "at": "2026-12-22T11:42:02.155Z",
      "offers": 109,
      "taken": 109
     },
     "own-lthobbies": {
-     "at": "2026-12-21T23:09:15.529Z",
+     "at": "2026-12-22T11:42:02.564Z",
      "offers": 108,
      "taken": 108
     },
     "own-collectorstore": {
-     "at": "2026-12-21T23:09:15.473Z",
+     "at": "2026-12-22T11:42:02.446Z",
      "offers": 101,
      "taken": 101
     },
     "own-gamersguildaz": {
-     "at": "2026-12-21T23:09:15.925Z",
+     "at": "2026-12-22T11:42:02.855Z",
      "offers": 102,
      "taken": 102
     },
     "own-bamgoodbricks": {
-     "at": "2026-12-21T23:09:21.733Z",
+     "at": "2026-12-22T11:42:07.159Z",
      "offers": 85,
      "taken": 85
     },
     "own-rocketcitytoys": {
-     "at": "2026-12-21T23:09:17.402Z",
+     "at": "2026-12-22T11:42:04.245Z",
      "offers": 63,
      "taken": 63
     },
     "own-millenniumgames": {
-     "at": "2026-12-21T23:09:18.796Z",
+     "at": "2026-12-22T11:42:05.654Z",
      "offers": 61,
      "taken": 61
     },
     "own-dxgamesllc": {
-     "at": "2026-12-21T23:09:16.282Z",
+     "at": "2026-12-22T11:42:03.142Z",
      "offers": 53,
      "taken": 53
     },
     "own-kollectkorner": {
-     "at": "2026-12-21T23:09:16.210Z",
+     "at": "2026-12-22T11:42:03.103Z",
      "offers": 45,
      "taken": 43
     },
     "own-baxtersrealm": {
-     "at": "2026-12-21T23:09:16.426Z",
+     "at": "2026-12-22T11:42:03.165Z",
      "offers": 40,
      "taken": 40
     },
     "own-j2games": {
-     "at": "2026-12-21T23:09:16.568Z",
+     "at": "2026-12-22T11:42:03.332Z",
      "offers": 26,
      "taken": 26
     },
     "own-robohunters": {
-     "at": "2026-12-21T23:09:16.636Z",
+     "at": "2026-12-22T11:42:03.519Z",
      "offers": 25,
      "taken": 25
     },
     "own-minmaxgames": {
-     "at": "2026-12-21T23:09:16.687Z",
+     "at": "2026-12-22T11:42:03.585Z",
      "offers": 20,
      "taken": 20
     },
     "own-gamersngeeks": {
-     "at": "2026-12-21T23:09:16.724Z",
+     "at": "2026-12-22T11:42:03.453Z",
      "offers": 12,
      "taken": 12
     },
     "own-toynadoalley": {
-     "at": "2026-12-21T23:09:16.856Z",
+     "at": "2026-12-22T11:42:03.601Z",
      "offers": 12,
      "taken": 12
     },
     "own-sweetsandgeeks": {
-     "at": "2026-12-21T23:09:17.161Z",
+     "at": "2026-12-22T11:42:03.861Z",
      "offers": 12,
      "taken": 11
     },
     "us-bestbuy": {
-     "at": "2026-12-21T23:08:20.802Z",
-     "offers": 18,
-     "taken": 18
+     "at": "2026-12-22T11:28:28.831Z",
+     "offers": 19,
+     "taken": 19
     },
     "us-gamestop": {
-     "at": "2026-12-21T23:12:37.346Z",
+     "at": "2026-12-22T11:32:42.208Z",
      "offers": 167,
      "taken": 167
     },
     "us-boscovs": {
-     "at": "2026-12-21T23:13:19.094Z",
-     "offers": 187,
-     "taken": 187
+     "at": "2026-12-22T11:33:31.989Z",
+     "offers": 192,
+     "taken": 192
     }
    },
    "lego": {
-    "updatedAt": "2026-12-21T23:07:23.200Z",
-    "listings": 1192,
+    "updatedAt": "2026-12-22T11:27:28.110Z",
+    "listings": 1194,
     "run": {
-     "mode": "quick",
-     "pages": 12,
-     "listings": 1192,
-     "at": "2026-12-21T23:07:23.200Z"
+     "mode": "full",
+     "pages": 115,
+     "listings": 1194,
+     "at": "2026-12-22T11:27:28.110Z"
     }
    },
    "backfilledDays": 0
   },
   "AU": {
-   "sets": 3120,
-   "setsWithTwoStores": 688,
+   "sets": 3136,
+   "setsWithTwoStores": 689,
    "stores": 19,
    "refused": [],
    "storesRead": {
     "brickbuilder": {
-     "at": "2026-12-20T22:20:47.771Z",
+     "at": "2026-12-22T01:25:20.460Z",
      "offers": 569,
      "taken": 566
     },
     "brickresales": {
-     "at": "2026-12-20T22:21:08.782Z",
-     "offers": 646,
-     "taken": 368
+     "at": "2026-12-22T01:25:47.524Z",
+     "offers": 683,
+     "taken": 405
     },
     "brickville": {
-     "at": "2026-12-20T22:20:57.246Z",
-     "offers": 784,
-     "taken": 730
+     "at": "2026-12-22T01:25:36.575Z",
+     "offers": 816,
+     "taken": 760
     },
     "discounttoyco": {
-     "at": "2026-12-20T22:22:51.426Z",
+     "at": "2026-12-22T01:27:14.800Z",
      "offers": 415,
      "taken": 414
     },
     "hobbyco": {
-     "at": "2026-12-20T22:24:12.791Z",
+     "at": "2026-12-22T01:28:38.272Z",
      "offers": 792,
      "taken": 783
     },
     "hobbywarehouse": {
-     "at": "2026-12-20T22:24:13.791Z",
+     "at": "2026-12-22T01:28:43.686Z",
      "offers": 91,
      "taken": 91
     },
     "kidstuff": {
-     "at": "2026-12-20T22:24:23.084Z",
-     "offers": 199,
-     "taken": 199
+     "at": "2026-12-22T01:29:02.971Z",
+     "offers": 198,
+     "taken": 198
     },
     "theplayroom": {
-     "at": "2026-12-20T22:29:36.922Z",
+     "at": "2026-12-22T01:34:09.566Z",
      "offers": 693,
      "taken": 686
     },
     "toottoottoys": {
-     "at": "2026-12-20T22:30:51.972Z",
+     "at": "2026-12-22T01:35:24.635Z",
      "offers": 198,
      "taken": 196
     },
     "toybricks": {
-     "at": "2026-12-20T22:31:36.585Z",
+     "at": "2026-12-22T01:36:07.827Z",
      "offers": 214,
      "taken": 212
     },
     "toysrus": {
-     "at": "2026-12-20T22:31:16.516Z",
-     "offers": 274,
-     "taken": 274
+     "at": "2026-12-22T01:35:32.875Z",
+     "offers": 268,
+     "taken": 268
     },
     "toyworld": {
-     "at": "2026-12-20T22:31:20.316Z",
-     "offers": 674,
-     "taken": 673
+     "at": "2026-12-22T01:35:36.836Z",
+     "offers": 663,
+     "taken": 662
     },
     "toyworldbendigo": {
-     "at": "2026-12-20T22:31:58.879Z",
-     "offers": 565,
-     "taken": 562
+     "at": "2026-12-22T01:36:14.528Z",
+     "offers": 562,
+     "taken": 559
     },
     "toyworldfrankston": {
-     "at": "2026-12-20T22:32:25.786Z",
+     "at": "2026-12-22T01:36:57.909Z",
      "offers": 1282,
      "taken": 1258
     },
     "toyworldwarrnambool": {
-     "at": "2026-12-20T22:32:14.424Z",
+     "at": "2026-12-22T01:36:47.782Z",
      "offers": 300,
      "taken": 300
     },
     "own-cherrycollectables": {
-     "at": "2026-12-21T23:09:06.315Z",
+     "at": "2026-12-22T11:41:53.832Z",
      "offers": 164,
      "taken": 164
     },
     "own-grailborne": {
-     "at": "2026-12-21T23:09:05.686Z",
+     "at": "2026-12-22T11:41:53.316Z",
      "offers": 16,
      "taken": 16
     },
     "own-frenlybricks": {
-     "at": "2026-12-21T23:09:08.767Z",
+     "at": "2026-12-22T11:41:56.376Z",
      "offers": 14,
      "taken": 14
     }
    },
    "lego": {
-    "updatedAt": "2026-12-21T23:07:23.200Z",
-    "listings": 1025,
+    "updatedAt": "2026-12-22T11:27:28.110Z",
+    "listings": 1026,
     "run": {
-     "mode": "quick",
-     "pages": 13,
-     "listings": 1025,
-     "at": "2026-12-21T23:07:23.200Z"
+     "mode": "full",
+     "pages": 106,
+     "listings": 1026,
+     "at": "2026-12-22T11:27:28.110Z"
     }
    },
    "backfilledDays": 0
   },
   "UK": {
-   "sets": 2506,
-   "setsWithTwoStores": 637,
+   "sets": 2509,
+   "setsWithTwoStores": 635,
    "stores": 25,
    "refused": [],
    "storesRead": {
     "uk-ajtoys": {
-     "at": "2026-12-20T22:47:25.417Z",
+     "at": "2026-12-22T01:51:11.477Z",
      "offers": 448,
      "taken": 447
     },
     "uk-barndawg": {
-     "at": "2026-12-20T22:49:34.985Z",
-     "offers": 46,
-     "taken": 42
+     "at": "2026-12-22T01:53:14.891Z",
+     "offers": 45,
+     "taken": 41
     },
     "uk-birminghammuseums": {
-     "at": "2026-12-20T22:50:03.977Z",
+     "at": "2026-12-22T01:53:42.710Z",
      "offers": 172,
      "taken": 167
     },
     "uk-brickabrac": {
-     "at": "2026-12-20T22:50:49.568Z",
+     "at": "2026-12-22T01:54:29.073Z",
      "offers": 592,
      "taken": 588
     },
     "uk-brickbin": {
-     "at": "2026-12-20T22:50:51.057Z",
+     "at": "2026-12-22T01:54:30.597Z",
      "offers": 118,
      "taken": 117
     },
     "uk-bricksandbits": {
-     "at": "2026-12-20T22:51:01.949Z",
+     "at": "2026-12-22T01:54:40.731Z",
      "offers": 67,
      "taken": 67
     },
     "uk-brickshack": {
-     "at": "2026-12-20T22:51:03.725Z",
+     "at": "2026-12-22T01:54:42.713Z",
      "offers": 276,
      "taken": 275
     },
     "uk-fenwick": {
-     "at": "2026-12-20T22:57:04.172Z",
+     "at": "2026-12-22T02:00:34.687Z",
      "offers": 49,
      "taken": 49
     },
     "uk-hadleybricks": {
-     "at": "2026-12-20T22:56:57.019Z",
+     "at": "2026-12-22T02:00:36.084Z",
      "offers": 763,
      "taken": 760
     },
     "uk-hamleys": {
-     "at": "2026-12-20T22:56:58.058Z",
-     "offers": 83,
-     "taken": 82
+     "at": "2026-12-22T02:00:47.459Z",
+     "offers": 77,
+     "taken": 76
     },
     "uk-moonstoystore": {
-     "at": "2026-12-20T23:01:28.515Z",
+     "at": "2026-12-22T02:04:48.740Z",
      "offers": 374,
      "taken": 373
     },
     "uk-samturner": {
-     "at": "2026-12-20T23:04:32.395Z",
+     "at": "2026-12-22T02:08:41.447Z",
      "offers": 338,
      "taken": 336
     },
     "uk-starlings": {
-     "at": "2026-12-20T23:04:15.737Z",
+     "at": "2026-12-22T02:08:23.457Z",
      "offers": 214,
      "taken": 214
     },
     "uk-toybarnhaus": {
-     "at": "2026-12-20T23:05:02.173Z",
+     "at": "2026-12-22T02:09:11.160Z",
      "offers": 178,
      "taken": 178
     },
     "uk-toysntuck": {
-     "at": "2026-12-20T23:05:46.477Z",
+     "at": "2026-12-22T02:09:49.854Z",
      "offers": 831,
      "taken": 826
     },
@@ -380,292 +380,292 @@
      "taken": 0
     },
     "uk-truetoys": {
-     "at": "2026-12-20T23:05:36.405Z",
+     "at": "2026-12-22T02:09:50.142Z",
      "offers": 541,
      "taken": 541
     },
     "uk-zatu": {
-     "at": "2026-12-20T23:08:59.875Z",
-     "offers": 318,
-     "taken": 318
+     "at": "2026-12-22T02:13:29.040Z",
+     "offers": 316,
+     "taken": 316
     },
     "own-totalcards": {
-     "at": "2026-12-21T23:09:15.289Z",
+     "at": "2026-12-22T11:42:02.259Z",
      "offers": 609,
      "taken": 608
     },
     "own-toystreet": {
-     "at": "2026-12-21T23:09:13.285Z",
-     "offers": 234,
-     "taken": 234
+     "at": "2026-12-22T11:42:00.305Z",
+     "offers": 228,
+     "taken": 228
     },
     "own-infinitycollectables": {
-     "at": "2026-12-21T23:09:13.582Z",
+     "at": "2026-12-22T11:42:01.229Z",
      "offers": 373,
      "taken": 371
     },
     "own-gatesgardencentre": {
-     "at": "2026-12-21T23:09:12.178Z",
+     "at": "2026-12-22T11:41:59.252Z",
      "offers": 88,
      "taken": 87
     },
     "own-hokeypokegames": {
-     "at": "2026-12-21T23:09:12.096Z",
+     "at": "2026-12-22T11:41:59.418Z",
      "offers": 37,
      "taken": 37
     },
     "own-booghe": {
-     "at": "2026-12-21T23:09:12.927Z",
-     "offers": 18,
-     "taken": 18
+     "at": "2026-12-22T11:42:00.334Z",
+     "offers": 19,
+     "taken": 19
     },
     "own-boardgame": {
-     "at": "2026-12-21T23:09:12.492Z",
+     "at": "2026-12-22T11:41:59.659Z",
      "offers": 18,
      "taken": 18
     }
    },
    "lego": {
-    "updatedAt": "2026-12-21T23:07:23.200Z",
-    "listings": 1111,
+    "updatedAt": "2026-12-22T11:27:28.110Z",
+    "listings": 1112,
     "run": {
-     "mode": "quick",
-     "pages": 14,
-     "listings": 1111,
-     "at": "2026-12-21T23:07:23.200Z"
+     "mode": "full",
+     "pages": 114,
+     "listings": 1112,
+     "at": "2026-12-22T11:27:28.110Z"
     }
    },
    "backfilledDays": 0
   },
   "CA": {
-   "sets": 1836,
-   "setsWithTwoStores": 352,
+   "sets": 1839,
+   "setsWithTwoStores": 349,
    "stores": 26,
    "refused": [],
    "storesRead": {
     "ca-mastermind": {
-     "at": "2026-12-20T23:09:43.206Z",
-     "offers": 95,
-     "taken": 95
+     "at": "2026-12-22T02:14:12.497Z",
+     "offers": 96,
+     "taken": 96
     },
     "own-kingdomtitansca": {
-     "at": "2026-12-21T23:09:10.883Z",
+     "at": "2026-12-22T11:41:58.341Z",
      "offers": 350,
      "taken": 350
     },
     "own-acgamesonline": {
-     "at": "2026-12-21T23:09:07.474Z",
+     "at": "2026-12-22T11:41:55.022Z",
      "offers": 281,
      "taken": 280
     },
     "own-hobbyexpertca": {
-     "at": "2026-12-21T23:09:08.127Z",
+     "at": "2026-12-22T11:41:55.670Z",
      "offers": 325,
      "taken": 321
     },
     "own-blackknightgamesca": {
-     "at": "2026-12-21T23:09:06.431Z",
+     "at": "2026-12-22T11:41:53.743Z",
      "offers": 177,
      "taken": 177
     },
     "own-amazingstoriesgamesca": {
-     "at": "2026-12-21T23:09:06.461Z",
-     "offers": 175,
-     "taken": 175
+     "at": "2026-12-22T11:41:54.248Z",
+     "offers": 177,
+     "taken": 177
     },
     "own-pokejeuxca": {
-     "at": "2026-12-21T23:09:06.475Z",
-     "offers": 90,
-     "taken": 90
+     "at": "2026-12-22T11:41:53.857Z",
+     "offers": 91,
+     "taken": 91
     },
     "own-hobbiesville": {
-     "at": "2026-12-21T23:09:10.905Z",
+     "at": "2026-12-22T11:41:58.302Z",
      "offers": 140,
      "taken": 140
     },
     "own-bentogaming": {
-     "at": "2026-12-21T23:09:06.337Z",
+     "at": "2026-12-22T11:41:53.883Z",
      "offers": 98,
      "taken": 98
     },
     "own-nabemacollectibles": {
-     "at": "2026-12-21T23:09:06.939Z",
+     "at": "2026-12-22T11:41:54.286Z",
      "offers": 83,
      "taken": 81
     },
     "own-shopverse": {
-     "at": "2026-12-21T23:09:06.872Z",
-     "offers": 81,
-     "taken": 81
+     "at": "2026-12-22T11:41:54.242Z",
+     "offers": 83,
+     "taken": 83
     },
     "own-tistaminis": {
-     "at": "2026-12-21T23:09:06.974Z",
+     "at": "2026-12-22T11:41:54.339Z",
      "offers": 75,
      "taken": 74
     },
     "own-pvpshoppe": {
-     "at": "2026-12-21T23:09:11.310Z",
+     "at": "2026-12-22T11:41:58.599Z",
      "offers": 189,
      "taken": 189
     },
     "own-manaloungeca": {
-     "at": "2026-12-21T23:09:08.404Z",
+     "at": "2026-12-22T11:41:56.101Z",
      "offers": 65,
      "taken": 65
     },
     "own-toysnowman": {
-     "at": "2026-12-21T23:09:07.302Z",
+     "at": "2026-12-22T11:41:54.558Z",
      "offers": 48,
      "taken": 48
     },
     "own-cardcastergames": {
-     "at": "2026-12-21T23:09:07.384Z",
+     "at": "2026-12-22T11:41:54.857Z",
      "offers": 47,
      "taken": 47
     },
     "own-tcgandgames": {
-     "at": "2026-12-21T23:09:07.344Z",
+     "at": "2026-12-22T11:41:54.551Z",
      "offers": 38,
      "taken": 38
     },
     "own-cmdstoreca": {
-     "at": "2026-12-21T23:09:07.762Z",
+     "at": "2026-12-22T11:41:54.960Z",
      "offers": 37,
      "taken": 36
     },
     "own-gameslandca": {
-     "at": "2026-12-21T23:09:07.606Z",
+     "at": "2026-12-22T11:41:54.861Z",
      "offers": 36,
      "taken": 36
     },
     "own-topshelfcoca": {
-     "at": "2026-12-21T23:09:07.658Z",
+     "at": "2026-12-22T11:41:55.106Z",
      "offers": 32,
      "taken": 32
     },
     "own-exorgames": {
-     "at": "2026-12-21T23:09:07.830Z",
+     "at": "2026-12-22T11:41:55.159Z",
      "offers": 17,
      "taken": 17
     },
     "own-trinityhobby": {
-     "at": "2026-12-21T23:09:07.995Z",
+     "at": "2026-12-22T11:41:55.194Z",
      "offers": 17,
      "taken": 17
     },
     "own-cartessportivesrivesud": {
-     "at": "2026-12-21T23:09:07.927Z",
+     "at": "2026-12-22T11:41:55.273Z",
      "offers": 14,
      "taken": 14
     },
     "own-ptccollectibles": {
-     "at": "2026-12-21T23:09:08.051Z",
+     "at": "2026-12-22T11:41:55.382Z",
      "offers": 14,
      "taken": 14
     },
     "own-danireon": {
-     "at": "2026-12-21T23:09:08.549Z",
+     "at": "2026-12-22T11:41:55.890Z",
      "offers": 13,
      "taken": 12
     },
     "own-multiversca": {
-     "at": "2026-12-21T23:09:08.317Z",
+     "at": "2026-12-22T11:41:55.530Z",
      "offers": 0,
      "taken": 0
     }
    },
    "lego": {
-    "updatedAt": "2026-12-21T23:07:23.200Z",
-    "listings": 1116,
+    "updatedAt": "2026-12-22T11:27:28.110Z",
+    "listings": 1095,
     "run": {
-     "mode": "quick",
-     "pages": 10,
-     "listings": 1116,
-     "at": "2026-12-21T23:07:23.200Z"
+     "mode": "full",
+     "pages": 109,
+     "listings": 1095,
+     "at": "2026-12-22T11:27:28.110Z"
     }
    },
    "backfilledDays": 0
   },
   "EU": {
-   "sets": 4547,
-   "setsWithTwoStores": 692,
+   "sets": 4488,
+   "setsWithTwoStores": 720,
    "stores": 14,
    "refused": [],
    "storesRead": {
     "own-2ttoysnl": {
-     "at": "2026-12-21T23:09:49.246Z",
-     "offers": 3666,
-     "taken": 3577
+     "at": "2026-12-22T11:42:36.346Z",
+     "offers": 3578,
+     "taken": 3490
     },
     "own-collectorexpertde": {
-     "at": "2026-12-21T23:09:12.995Z",
+     "at": "2026-12-22T11:42:00.317Z",
      "offers": 372,
      "taken": 372
     },
     "own-peeronlinede": {
-     "at": "2026-12-21T23:09:14.461Z",
+     "at": "2026-12-22T11:42:01.833Z",
      "offers": 466,
      "taken": 454
     },
     "own-tradingtoysde": {
-     "at": "2026-12-21T23:09:46.389Z",
+     "at": "2026-12-22T11:42:33.519Z",
      "offers": 992,
      "taken": 947
     },
     "own-daansshop": {
-     "at": "2026-12-21T23:09:09.220Z",
+     "at": "2026-12-22T11:41:56.450Z",
      "offers": 133,
      "taken": 133
     },
     "own-dadiemattonciniit": {
-     "at": "2026-12-21T23:09:10.981Z",
+     "at": "2026-12-22T11:41:58.190Z",
      "offers": 6,
      "taken": 6
     },
     "own-toytreasure": {
-     "at": "2026-12-21T23:09:09.216Z",
+     "at": "2026-12-22T11:41:56.656Z",
      "offers": 116,
      "taken": 116
     },
     "own-brickznmoremyshopify": {
-     "at": "2026-12-21T23:09:12.452Z",
+     "at": "2026-12-22T11:41:59.674Z",
      "offers": 113,
      "taken": 113
     },
     "own-gamestimeaversa": {
-     "at": "2026-12-21T23:09:09.788Z",
+     "at": "2026-12-22T11:41:57.233Z",
      "offers": 53,
      "taken": 50
     },
     "own-mcgillicuddystoyshopie": {
-     "at": "2026-12-21T23:09:11.629Z",
+     "at": "2026-12-22T11:41:59.121Z",
      "offers": 51,
      "taken": 51
     },
     "own-bsastoreit": {
-     "at": "2026-12-21T23:09:11.718Z",
+     "at": "2026-12-22T11:41:58.568Z",
      "offers": 29,
      "taken": 29
     },
     "own-cardverseit": {
-     "at": "2026-12-21T23:09:11.313Z",
+     "at": "2026-12-22T11:41:58.480Z",
      "offers": 16,
      "taken": 16
     },
     "own-playmaniacde": {
-     "at": "2026-12-21T23:09:11.645Z",
+     "at": "2026-12-22T11:41:58.689Z",
      "offers": 14,
      "taken": 14
     }
    },
    "lego": {
-    "updatedAt": "2026-12-21T23:07:23.200Z",
+    "updatedAt": "2026-12-22T11:27:28.110Z",
     "listings": 1156,
     "run": {
-     "mode": "quick",
-     "pages": 14,
+     "mode": "full",
+     "pages": 113,
      "listings": 1156,
-     "at": "2026-12-21T23:07:23.200Z"
+     "at": "2026-12-22T11:27:28.110Z"
     }
    },
    "backfilledDays": 0
@@ -677,7 +677,7 @@
    "refused": [],
    "storesRead": {
     "sg-metro": {
-     "at": "2026-12-20T23:10:54.687Z",
+     "at": "2026-12-22T02:15:18.568Z",
      "offers": 441,
      "taken": 441
     }
