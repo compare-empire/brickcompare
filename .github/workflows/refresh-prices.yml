@@ -15,6 +15,7 @@ on:
         default: quick
 permissions:
   contents: write
+  statuses: read
 concurrency:
   group: brickcompare-data
   cancel-in-progress: false
@@ -85,10 +86,6 @@ jobs:
         run: npx tsx scripts/amazon-asins.ts || echo "::warning::Amazon ASIN pass failed; yesterday's ASINs are kept"
       - name: Tests
         run: npm test
-      # Only once the site is released: the key file must be live for IndexNow to accept the ping.
-      - name: IndexNow
-        if: vars.RELEASES == 'on'
-        run: npx tsx scripts/indexnow-submit.ts || true
       - name: Commit
         env:
           RELEASES: ${{ vars.RELEASES }}
@@ -100,3 +97,22 @@ jobs:
           marker=""; [ "$RELEASES" = "on" ] && marker=" [deploy]"
           git commit -q -m "data: prices $(date -u +%Y-%m-%dT%H:%MZ)${marker}"
           for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1
+      # Bing and the engines that read its index hear about a page once the release is live, never before (scripts/wait-release.sh,
+      # 2026-12-22): pinged sooner, a new page was still a 404 and new words were not there yet. Never fatal; off while RELEASES is.
+      - name: Wait until the release is live
+        id: live
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: bash scripts/wait-release.sh
+      - name: IndexNow
+        if: steps.live.outcome == 'success'
+        run: npx tsx scripts/indexnow-submit.ts || true
+      # What was sent, so the next run sends only what changed. No release marker: it must never build the site.
+      - name: Commit IndexNow record
+        run: |
+          git add data/state/indexnow.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "data: IndexNow record"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; echo "::warning::IndexNow record not kept; the same pages go again next run"

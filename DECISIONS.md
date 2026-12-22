@@ -358,3 +358,20 @@ open about 290 of this site's pages a day, most of them sets, themes and the hom
 - **Long lists fold after 24 sets** with "Show all" (`GRID_FOLD`); every card stays in the HTML. Retiring soon was 29,000px on a phone.
 - **Minifigures are photo tiles** (`FigTiles`), with the cheapest set and its price on the index.
 - Phones: the header search is hidden where the page has its own search box (home, search); the sale bar is one line.
+
+## Bing hears about a page when it is live, and again when it says something new (2026-12-22)
+
+Bing's index is what Bing, Copilot, Yahoo and most of DuckDuckGo answer from. `scripts/indexnow-submit.ts` told it of each page once, ever:
+3,717 of the 3,928 addresses on 28 November, more than two weeks before this site was in Bing at all (verified 16 December), and nothing
+since when a price or a page's words changed. It also ran before the data commit, so the few new pages a day were announced while they
+were still a 404. On 21 December Bing held 247 of our pages; the sitemap has 3,162.
+
+- The ping now runs after the release is live. `scripts/wait-release.sh` (TCG Prices' file) watches Vercel's own status on the data commit
+  for up to 25 minutes; no release, or a failed one, sends nothing and what changed stays due.
+- A page goes again when it says something new: a theme, year or price page when its first line names another set, price or store (not when
+  only the day moves), a set page when its lowest in-stock price moves 5% or more, a market's home page and daily lists once a day, a guide
+  when it is edited. New wording of the price line on set pages sends all of them once.
+- The old record held only days, so it starts again: all 3,162 pages go in the first two runs (2,000 a run, as before).
+- Year and price pages had no answer under their heading, only a count. They open with the same line as themes and deals now, from one
+  place (`lib/list-answer.ts`), which is also what the ping compares.
+- The ops monitor turns RED when no ping was accepted for 7 days. Undo: revert this change; the record is `data/state/indexnow.json`.
