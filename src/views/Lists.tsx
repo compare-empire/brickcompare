@@ -1,4 +1,3 @@
-import { MascotGuide } from "@/components/MascotGuide";
 import { PromoCard } from "@/components/Promos";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -103,7 +102,6 @@ export function Home({ region }: { region: Region }) {
             Search
           </button>
         </form>
-        <MascotGuide examples={["Millennium Falcon", "Hogwarts", "Bluey", "Technic"]} submit />
         <ul className="hero-stats">
           <li>
             <b>{live.length.toLocaleString("en-US")}</b>
