@@ -1,9 +1,8 @@
 "use client";
-// The bar above the header (lib/sale.ts): the season's chip, our own count of sets under RRP linking our deals page, the
-// retiring-soon count, and eBay's own Deals page as a labelled ad. A bar in the page, never a pop-up; the ✕ hides it for the
+// The bar above the header (lib/sale.ts): the season's chip, our own count of sets under RRP linking our deals page and the
+// retiring-soon count; no ad since 22 Dec 2026 (owner). A bar in the page, never a pop-up; the ✕ hides it for the
 // visit. The season is read again in the browser so a page the CDN kept switches on time.
 import { useEffect, useState } from "react";
-import { ebayDealsUrl } from "@/lib/affiliate";
 import { REGION, type Region } from "@/lib/regions";
 import { SALE_LABEL, saleWords, salePhase, type SalePhase } from "@/lib/sale";
 
@@ -21,7 +20,6 @@ export function SaleBar({ region, deals, retiring }: { region: Region; deals: nu
   }, []);
   if (closed) return null;
   const p = REGION[region].prefix;
-  const ebay = ebayDealsUrl(region, "salebar");
   return (
     <div className="sale-bar" data-sale={phase}>
       <div className="sale-bar-in">
@@ -35,12 +33,6 @@ export function SaleBar({ region, deals, retiring }: { region: Region; deals: nu
             {retiring} retiring soon
           </a>
         ) : null}
-        {ebay ? (
-          <a href={ebay} className="sale-ad" rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={region} data-paid="1" data-s="salebar">
-            eBay Daily Deals
-          </a>
-        ) : null}
-        {ebay ? <small style={{ fontSize: 9, lineHeight: 1, letterSpacing: "0.05em", textTransform: "uppercase", opacity: 0.7 }}>Ad</small> : null}
       </div>
       <button
         type="button"
