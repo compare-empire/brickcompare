@@ -53,6 +53,11 @@ export function topSetLine(kind: "discount" | "cheapest", region: Region, s: Ans
   return `${lead} in ${inRegion(region)}${onDay(s.seen, region)}: ${s.n} ${s.name}, ${s.price} at ${s.store}${kind === "discount" && s.off ? `, ${s.off}% under RRP` : ""}.`.replace(/\.\.$/, ".");
 }
 
+/** The home page: "Cheapest LEGO Eevee (72151) in the US on December 21, 2026: US$47.99 at Best Buy, 20% under RRP." */
+export function homeSetLine(region: Region, s: AnswerSet): string {
+  return `Cheapest LEGO ${s.name} (${s.n}) in ${inRegion(region)}${onDay(s.seen, region)}: ${s.price} at ${s.store}${s.off ? `, ${s.off}% under RRP` : ""}.`.replace(/\.\.$/, ".");
+}
+
 /** The retiring page's count: LEGO.com's own flag, and how many of those sets sell under RRP. */
 export function retiringLine(region: Region, o: { seen: string | null | undefined; sets: number; underRrp: number }): string {
   const day = readDay(o.seen, region);
