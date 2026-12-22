@@ -328,3 +328,22 @@ and the price table). `tests/buybar-reveal.test.ts`.
 
 Bill, 22 Dec: growing new and returning visitors comes first, and annoying ads go. The bar on top of every page kept our own deals and
 retiring-soon links and loses its "eBay Daily Deals" ad. Paid price rows and the set page's "Check on eBay" button are unchanged.
+
+## The first line says where, when and who checked; no more dead country links (2026-12-22)
+
+Bill, 22 Dec: "Im starting to realise how important AEO is so we need to focus". Studies of ChatGPT's own index this month found that
+its free, instant answers use a page's title and about 200 characters from its heading on, and open no page at all. Ours read "LEGO
+Star Wars 75413 Republic Juggernaut A$249.99at Discount Toy CoAdCheck on eBay…": no country, no day, no name to credit. Assistants
+open about 290 of this site's pages a day, most of them sets, themes and the home page.
+
+- Set pages: a small line over the price, "Lowest price in Australia on 22 December 2026 · BrickCompare checked 7 stores". The day is
+  when the cheapest store was read, in the market's own clock. Nothing in stock: no lowest price is claimed.
+- Theme and deals pages open with their best discount against LEGO's RRP (or the theme's cheapest set) in one sentence; the retiring
+  page opens with its count, and its long paragraph lost what the questions below already say. No title, heading or link changed
+  (Google freeze to 25 Dec).
+- **Country links never lead to a dead page.** The country switcher and "Shopping from the UK? Show UK prices" put the market in front of
+  any address, so from a guide they opened /uk/guides/…, a 404 (seven requests in the day to 22 Dec). `pathInMarket`
+  (`lib/regions.ts`) goes to the same page only where the market has its own copy (the folders in `src/app/[region]`), else to that
+  market's home. The addresses already out there redirect (`next.config.js`), a year with no sets in a market goes to its /years, and
+  /llms-full.txt to /llms.txt. A new page under `src/app/[region]`, or one that exists once, must join these lists:
+  `tests/answer-lines.test.ts` fails otherwise.

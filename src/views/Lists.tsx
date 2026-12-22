@@ -3,7 +3,7 @@ import { PromoCard } from "@/components/Promos";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allSets, BANDS, bestValue, bigBuilds, comingSoon, deals, inBand, isIndexable, meta, mostFigs, mostStocked, pricedSets, prices, retiringSoon, themeBySlug, themes, themeStats, type Band, type SetView } from "@/lib/data";
-import { money, perPiece, REGION, regionPath, type Region } from "@/lib/regions";
+import { inRegion, money, perPiece, REGION, regionPath, type Region } from "@/lib/regions";
 import { jsonLd, regionAlternates } from "@/lib/seo";
 import { DEAL_THEMES, themeColor, themeSlug } from "@/lib/themes";
 import { SetGrid } from "@/components/SetCard";
@@ -11,10 +11,24 @@ import { FeatureBanner, HeroDeal, ICONS, Row, Showcase, ShopTiles, StoreHero } f
 import { RecentStrip } from "@/components/Recent";
 import { GridControls } from "@/components/GridControls";
 import { SITE } from "@/site.config";
-import { inRegion } from "./SetPage";
 import { GuidesRow } from "./Guides";
+import { retiringLine, topSetLine } from "@/lib/answer-lines";
 
 const has = (fn: (r: Region) => number) => (r: Region) => fn(r) > 0;
+
+/** A list's answer in words: its best discount under RRP, else its cheapest set in stock (lib/answer-lines.ts). */
+function AnswerLine({ region, discount, cheapest }: { region: Region; discount?: SetView; cheapest?: SetView | null }) {
+  const v = discount ?? cheapest;
+  if (!v?.bestRow) return null;
+  const line = topSetLine(discount ? "discount" : "cheapest", region, { n: v.set.n, name: v.set.name, price: money(v.best, region), store: v.bestRow.store.name, off: v.vsRrp, seen: v.bestRow.seen });
+  const stores = Object.keys(prices(region).stores).length;
+  return (
+    <p className="prose">
+      {line}
+      {stores > 1 ? ` ${SITE.name} compares ${stores} stores.` : ""}
+    </p>
+  );
+}
 
 // ---------- home ----------
 export function homeMetadata(region: Region): Metadata {
@@ -269,15 +283,10 @@ export function RetiringSoon({ region }: { region: Region }) {
   return (
     <main className="wrap">
       <h1>LEGO sets retiring soon in {inRegion(region)}</h1>
+      {list.length ? <p className="prose">{retiringLine(region, { seen: prices(region).updatedAt, sets: list.length, underRrp })}</p> : null}
       <p className="prose muted">
-        Sets LEGO.com marks &ldquo;Retiring soon&rdquo; in {inRegion(region)}, the ones it has flagged longest first (LEGO does not publish exact dates). Each with today&rsquo;s lowest in-stock price across the
-        stores we track and LEGO&rsquo;s RRP. Retired sets often rise in price once stores sell out, but that is never guaranteed.
+        The ones flagged longest come first; LEGO does not publish exact dates.
       </p>
-      {list.length ? (
-        <p className="prose">
-          <b>{list.length}</b> sets leaving LEGO.com as of {monthYear()}; <b>{underRrp}</b> in stock under RRP today.
-        </p>
-      ) : null}
       <GridControls themes={[...new Set(list.map((v) => v.set.theme))].sort()} />
       <SetGrid items={list} ranked controls />
       <section className="prose">
@@ -308,6 +317,7 @@ export function Deals({ region }: { region: Region }) {
   return (
     <main className="wrap">
       <h1>Best LEGO deals in {inRegion(region)}</h1>
+      <AnswerLine region={region} discount={deals(region)[0]} />
       <p className="prose muted">Real store prices against LEGO&rsquo;s own RRP in {REGION[region].currency}. A set shows here when it is in stock at 5% or more under RRP.</p>
       <h2>Biggest discounts</h2>
       <GridControls themes={[...new Set(deals(region).slice(0, 96).map((v) => v.set.theme))].sort()} />
@@ -405,6 +415,7 @@ export function ThemePage({ slug, region }: { slug: string; region: Region }) {
         <a href={regionPath(region, "/")}>Home</a> / <a href={regionPath(region, "/themes")}>Themes</a> / {t.theme}
       </p>
       <h1>LEGO {t.theme} sets in {inRegion(region)}</h1>
+      <AnswerLine region={region} discount={d[0]} cheapest={themeStats(region).find((x) => x.theme === t.theme)?.cheapest} />
       {(() => {
         const st = themeStats(region).find((x) => x.theme === t.theme);
         if (!st) return null;

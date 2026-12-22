@@ -2,15 +2,14 @@ import { PromoCard } from "@/components/Promos";
 // The stats and browse pages (owner, 2026-11-28: "more stats like brickeconomy"): every figure is computed from today's store
 // prices, our own recorded daily lows and Rebrickable's catalogue. Nothing is estimated except where a page says so.
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { bandBySlug, BANDS, bigBuilds, deals, inBand, movers, mostFigs, pricedSets, retiringSoon, setsOfYear, themeStats, years, type SetView } from "@/lib/data";
-import { money, perPiece, REGION, regionPath, type Region } from "@/lib/regions";
+import { inRegion, money, perPiece, REGION, regionPath, type Region } from "@/lib/regions";
 import { regionAlternates } from "@/lib/seo";
 import { themeColor } from "@/lib/themes";
 import { SetGrid } from "@/components/SetCard";
 import { GridControls } from "@/components/GridControls";
 import { Row } from "@/components/store/Store";
-import { inRegion } from "./SetPage";
 import { bandLabel } from "./Lists";
 
 const setHref = (v: SetView) => regionPath(v.region, `/set/${v.slug}`);
@@ -192,7 +191,8 @@ export function YearPage({ y, region }: { y: string; region: Region }) {
   const year = yearOk(y);
   if (!year) notFound();
   const list = setsOfYear(region, year);
-  if (!list.length) notFound();
+  // A year this market has no set of (another market's page or a guessed address): the market's own years, never a dead end.
+  if (!list.length) redirect(regionPath(region, "/years"));
   return (
     <main className="wrap">
       <p className="breadcrumbs">
