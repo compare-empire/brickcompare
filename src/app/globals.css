@@ -27,8 +27,8 @@
   --warn-bg: #fff3c4;
   --head: #ffffff;
   --bar: #17171b;
-  --round: "Bricolage Grotesque Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --round: var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
