@@ -12,15 +12,15 @@ import { RecentStrip } from "@/components/Recent";
 import { GridControls } from "@/components/GridControls";
 import { SITE } from "@/site.config";
 import { GuidesRow } from "./Guides";
-import { retiringLine, topSetLine } from "@/lib/answer-lines";
+import { retiringLine } from "@/lib/answer-lines";
+import { listAnswer } from "@/lib/list-answer";
 
 const has = (fn: (r: Region) => number) => (r: Region) => fn(r) > 0;
 
-/** A list's answer in words: its best discount under RRP, else its cheapest set in stock (lib/answer-lines.ts). */
-function AnswerLine({ region, discount, cheapest }: { region: Region; discount?: SetView; cheapest?: SetView | null }) {
-  const v = discount ?? cheapest;
-  if (!v?.bestRow) return null;
-  const line = topSetLine(discount ? "discount" : "cheapest", region, { n: v.set.n, name: v.set.name, price: money(v.best, region), store: v.bestRow.store.name, off: v.vsRrp, seen: v.bestRow.seen });
+/** A list's answer in words, right under its heading (lib/list-answer.ts). */
+export function AnswerLine({ region, list }: { region: Region; list: readonly SetView[] }) {
+  const line = listAnswer(region, list);
+  if (!line) return null;
   const stores = Object.keys(prices(region).stores).length;
   return (
     <p className="prose">
@@ -317,7 +317,7 @@ export function Deals({ region }: { region: Region }) {
   return (
     <main className="wrap">
       <h1>Best LEGO deals in {inRegion(region)}</h1>
-      <AnswerLine region={region} discount={deals(region)[0]} />
+      <AnswerLine region={region} list={deals(region)} />
       <p className="prose muted">Real store prices against LEGO&rsquo;s own RRP in {REGION[region].currency}. A set shows here when it is in stock at 5% or more under RRP.</p>
       <h2>Biggest discounts</h2>
       <GridControls themes={[...new Set(deals(region).slice(0, 96).map((v) => v.set.theme))].sort()} />
@@ -415,7 +415,7 @@ export function ThemePage({ slug, region }: { slug: string; region: Region }) {
         <a href={regionPath(region, "/")}>Home</a> / <a href={regionPath(region, "/themes")}>Themes</a> / {t.theme}
       </p>
       <h1>LEGO {t.theme} sets in {inRegion(region)}</h1>
-      <AnswerLine region={region} discount={d[0]} cheapest={themeStats(region).find((x) => x.theme === t.theme)?.cheapest} />
+      <AnswerLine region={region} list={t.list} />
       {(() => {
         const st = themeStats(region).find((x) => x.theme === t.theme);
         if (!st) return null;

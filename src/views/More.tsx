@@ -10,7 +10,7 @@ import { themeColor } from "@/lib/themes";
 import { SetGrid } from "@/components/SetCard";
 import { GridControls } from "@/components/GridControls";
 import { Row } from "@/components/store/Store";
-import { bandLabel } from "./Lists";
+import { AnswerLine, bandLabel } from "./Lists";
 
 const setHref = (v: SetView) => regionPath(v.region, `/set/${v.slug}`);
 
@@ -201,6 +201,7 @@ export function YearPage({ y, region }: { y: string; region: Region }) {
       <h1>
         LEGO sets from {year} in {inRegion(region)}
       </h1>
+      <AnswerLine region={region} list={list} />
       <p className="muted">
         {list.length} sets priced · {list.filter((v) => v.best).length} in stock · {list.filter((v) => v.retiringSoon).length} retiring soon
       </p>
@@ -236,6 +237,7 @@ export function BandPage({ slug, region }: { slug: string; region: Region }) {
       <h1>
         LEGO sets {bandLabel(b, region).replace(/^Under/, "under")} in {inRegion(region)}
       </h1>
+      <AnswerLine region={region} list={list} />
       <div className="chips band-chips">
         {BANDS.map((x) => (
           <a key={x.slug} href={regionPath(region, `/price/${x.slug}`)} aria-current={x.slug === slug ? "page" : undefined}>

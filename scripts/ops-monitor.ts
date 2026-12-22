@@ -32,6 +32,10 @@ async function main() {
   // shown, not RED: the row keeps its search link. A pass that has not run for 36 hours is RED.
   const amz = existsSync("data/amazon/status-us.json") ? JSON.parse(readFileSync("data/amazon/status-us.json", "utf8")) : null;
   if (amz) add("Amazon ASINs (US)", amz.state !== "ok" || hours(amz.at) <= 36, `${amz.state}${amz.known != null ? `, ${amz.known} ASINs known` : ""}${amz.note ? `: ${amz.note}` : ""}, last ${amz.at}`);
+  // Bing (and Copilot, Yahoo and DuckDuckGo, which read its index) hears of changed pages after each release (scripts/indexnow-submit.ts),
+  // twice a day. A week with none accepted means the wait never sees a release live, or IndexNow refuses the key.
+  const ping = existsSync("data/state/indexnow.json") ? (JSON.parse(readFileSync("data/state/indexnow.json", "utf8")).at as string | undefined) : undefined;
+  add("Bing told of changed pages in the last 7 days", hours(ping ?? "2026-12-22T12:00:00Z") <= 168, `last ${ping ?? "none yet since 22 December 2026"}; steps "Wait until the release is live" and "IndexNow" of Refresh prices`);
   const site = process.env.SITE_URL;
   if (site) {
     for (const path of ["/", "/au", "/retiring-soon", "/alert-feed.json"]) {
