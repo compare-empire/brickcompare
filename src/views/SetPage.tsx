@@ -17,6 +17,7 @@ import { storeUrl } from "@/lib/affiliate";
 import { PromoCard } from "@/components/Promos";
 import { ShortlistButton } from "@/components/Shortlist";
 import { themeColor } from "@/lib/themes";
+import { FigTiles } from "@/components/FigTiles";
 import { BuyBarReveal } from "@/components/BuyBarReveal";
 
 function load(slug: string, region: Region): SetView {
@@ -71,6 +72,10 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
   const c30 = change(set.n, region, 30, v.best);
   const c90 = change(set.n, region, 90, v.best);
   const c365 = change(set.n, region, 365, v.best);
+  // Only the periods our history covers; while it is younger than a month, one line that says since when (2026-12-22).
+  type Move = [string, NonNullable<typeof c30>];
+  const full = ([["30 days", c30], ["90 days", c90], ["12 months", c365]] as const).flatMap(([label, c]): Move[] => (c?.full ? [[label, c]] : []));
+  const moves: Move[] = full.length ? full : c30 ? [[`Since ${c30.from}`, c30]] : [];
   const figs = (set.figs ?? []).map((id) => figIndex().get(id)).filter(Boolean);
   const path = `/set/${v.slug}`;
   const elsewhere = REGIONS.filter((r) => r !== region)
@@ -87,11 +92,11 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
   const faq: [string, string][] = [
     [
       `What is the cheapest price for LEGO ${set.n} ${set.name} in ${inRegion(region)}?`,
-      v.bestRow ? `${money(v.best, region)} at ${v.bestRow.store.name}, checked ${v.bestRow.seen.slice(0, 10)}. We compare ${v.rows.length} store${v.rows.length === 1 ? "" : "s"} in ${R.name}.` : `No store we track has it in stock in ${R.name} right now. Set an alert and we will email you when it is back.`,
+      v.bestRow ? `${money(v.best, region)} at ${v.bestRow.store.name}, checked ${v.bestRow.seen.slice(0, 10)}. We compare ${v.rows.length} store${v.rows.length === 1 ? "" : "s"} in ${inRegion(region)}.` : `No store we track has it in stock in ${inRegion(region)} right now. Set an alert and we will email you when it is back.`,
     ],
-    [`What is the RRP of LEGO ${set.n}?`, v.rrp ? `LEGO's own list price in ${R.name} is ${money(v.rrp, region)}${v.vsRrp != null && v.vsRrp > 0 ? `, so today's best price is ${v.vsRrp}% under RRP` : ""}.` : `LEGO.com does not list it in ${R.name} right now, so we do not show an RRP rather than guess one.`],
+    [`What is the RRP of LEGO ${set.n}?`, v.rrp ? `LEGO's own list price in ${inRegion(region)} is ${money(v.rrp, region)}${v.vsRrp != null && v.vsRrp > 0 ? `, so today's best price is ${v.vsRrp}% under RRP` : ""}.` : `LEGO.com does not list it in ${inRegion(region)} right now, so we do not show an RRP rather than guess one.`],
     [`How many pieces are in LEGO ${set.n} ${set.name}?`, `${set.pieces.toLocaleString("en-US")} pieces${figs.length ? ` and ${figs.length} minifigure${figs.length === 1 ? "" : "s"}` : ""}. It was released in ${set.year}${set.sub ? ` in the ${set.theme} ${set.sub} line` : ` in the ${set.theme} theme`}.`],
-    [`Is LEGO ${set.n} retiring?`, v.retiringSoon ? `Yes. LEGO.com marks it "Retiring soon" in ${R.name}, which usually means it leaves LEGO's shelves within months. Retired sets often rise in price, but that is not guaranteed.` : `LEGO.com does not mark it "Retiring soon" in ${R.name} today. We check LEGO.com twice a day.`],
+    [`Is LEGO ${set.n} retiring?`, v.retiringSoon ? `Yes. LEGO.com marks it "Retiring soon" in ${inRegion(region)}, which usually means it leaves LEGO's shelves within months. Retired sets often rise in price, but that is not guaranteed.` : `LEGO.com does not mark it "Retiring soon" in ${inRegion(region)} today. We check LEGO.com twice a day.`],
   ];
   if (ppp) faq.push([`Is LEGO ${set.n} good value?`, `At ${money(v.best, region)} it works out at ${money(Math.round(ppp * 100), region)} per 100 pieces. Our deals page ranks every set in ${inRegion(region)} by price per piece and by how far under RRP it is.`]);
 
@@ -149,10 +154,10 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
             LEGO {set.theme} {set.n} {set.name}
           </h1>
           <div className="best">
-            {v.best ? <span className="price">{money(v.best, region)}</span> : <span className="muted">Not in stock at any store we track in {R.name}</span>}
+            {v.best ? <span className="price">{money(v.best, region)}</span> : <span className="muted">Not in stock at any store we track in {inRegion(region)}</span>}
             {v.bestRow ? <span className="muted">at {v.bestRow.store.name}</span> : null}
             {v.vsRrp != null && v.vsRrp >= 1 ? <span className="badge save">{v.vsRrp}% under RRP</span> : null}
-            {v.retiringSoon ? <span className="badge retiring">Retiring soon</span> : null}
+            {v.retiringSoon ? <span className="badge retiring">Retiring soon{v.lego?.rsSince ? ` · flagged since ${v.lego.rsSince.slice(0, 10)}` : ""}</span> : null}
           </div>
           <CheckElsewhere region={region} n={set.n} name={set.name} placement="hero" />
           {v.rows.length ? (
@@ -164,10 +169,6 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
             <li>
               <span>Set number</span>
               {set.n}
-            </li>
-            <li>
-              <span>Theme</span>
-              {set.theme}
             </li>
             <li>
               <span>Released</span>
@@ -185,14 +186,12 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
               <span>RRP ({R.short})</span>
               {v.rrp ? money(v.rrp, region) : "—"}
             </li>
-            <li>
-              <span>Per 100 pieces</span>
-              {ppp ? money(Math.round(ppp * 100), region) : "—"}
-            </li>
-            <li>
-              <span>Retirement</span>
-              {v.retiringSoon ? "Retiring soon" : "Not announced"}
-            </li>
+            {v.retiringSoon ? null : (
+              <li>
+                <span>Retirement</span>
+                Not announced
+              </li>
+            )}
           </ul>
           <div className="set-actions">
             <AddToCollection n={set.n} market={region} name={`${set.n} ${set.name}`} href={regionPath(region, path)} img={v.image} best={v.best} />
@@ -204,18 +203,13 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
       </div>
 
       <div id="promo-ctx" data-n={set.n} data-name={set.name} hidden />
-      <h2 id="prices">Prices in {R.name}</h2>
+      <h2 id="prices">Prices in {inRegion(region)}</h2>
       <PriceTable v={v} />
 
       <AlertForm n={set.n} region={region} symbol={R.symbol} best={v.best} inStock={v.inStockStores > 0} />
 
       <h2>Set stats</h2>
       <ul className="stat-tiles set-stats">
-        <li>
-          <span>Today&rsquo;s best price</span>
-          <b>{v.best ? money(v.best, region) : "—"}</b>
-          {v.vsRrp != null ? <em className={v.vsRrp >= 0 ? "up" : "down"}>{v.vsRrp >= 0 ? `${v.vsRrp}% under RRP` : `${-v.vsRrp}% over RRP`}</em> : null}
-        </li>
         <li>
           <span>Price per piece</span>
           <b>{perPiece(st.perPiece, region)}</b>
@@ -246,44 +240,23 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
           <b>{set.pieces.toLocaleString("en-US")} pcs</b>
           {st.piecesRank ? <em>#{st.piecesRank.rank} biggest of {st.piecesRank.of}</em> : null}
         </li>
-        <li>
-          <span>Stores tracking it</span>
-          <b>{st.listed}</b>
-          <em>{v.inStockStores} in stock today</em>
-        </li>
-        <li>
-          <span>On shelves since</span>
-          <b>{set.year}</b>
-          <em>{st.age ? `${st.age} year${st.age === 1 ? "" : "s"} ago` : "this year"}</em>
-        </li>
-        <li>
-          <span>Retirement</span>
-          <b>{v.retiringSoon ? "Retiring soon" : "Not announced"}</b>
-          {v.retiringSoon && v.lego?.rsSince ? <em>flagged by LEGO.com since {v.lego.rsSince.slice(0, 10)}</em> : <em>LEGO publishes no dates</em>}
-        </li>
       </ul>
-      <p className="muted small">Our own figures from {st.days ? `${st.days} day${st.days === 1 ? "" : "s"} of` : "today's"} store prices in {R.name}. Ranks compare the {set.theme} sets we price here.</p>
+      <p className="muted small">Our own figures from {st.days ? `${st.days} day${st.days === 1 ? "" : "s"} of` : "today's"} store prices in {inRegion(region)}. Ranks compare the {set.theme} sets we price here.</p>
 
       <h2>Price history and value</h2>
       <p className="muted small">
-        Estimated value today: {v.best ? <b>{money(v.best, region)}</b> : "no store price today"}, the lowest in-stock new price in {R.name}. An estimate of what it costs to buy now, not a guarantee of
+        Estimated value today: {v.best ? <b>{money(v.best, region)}</b> : "no store price today"}, the lowest in-stock new price in {inRegion(region)}. An estimate of what it costs to buy now, not a guarantee of
         what it will sell for.
       </p>
-      <ul className="changes">
-        {[
-          ["30 days", c30],
-          ["90 days", c90],
-          ["12 months", c365],
-        ].map(([label, c]) => {
-          const ch = c as ReturnType<typeof change>;
-          return (
-            <li key={label as string}>
-              {label as string}: {ch ? <b className={ch.pct <= 0 ? "up" : "down"}>{`${ch.pct > 0 ? "+" : ""}${ch.pct}%`}</b> : <span className="muted">not enough history</span>}
-              {ch && !ch.full ? <span className="muted"> (since {ch.from})</span> : null}
+      {moves.length ? (
+        <ul className="changes">
+          {moves.map(([label, ch]) => (
+            <li key={label}>
+              {label}: <b className={ch.pct <= 0 ? "up" : "down"}>{ch.pct === 0 ? "no change" : `${ch.pct > 0 ? "+" : ""}${ch.pct}%`}</b>
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+      ) : null}
       <PriceChart points={pts} region={region} rrp={v.rrp} />
       <PromoCard region={region} placement="set-mid" n={set.n} name={set.name} wide />
 
@@ -306,13 +279,7 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
       {figs.length ? (
         <>
           <h2>Minifigures in this set</h2>
-          <div className="chips">
-            {figs.map((f) => (
-              <a key={f!.id} href={regionPath(region, `/minifig/${f!.id}`)}>
-                {f!.name}
-              </a>
-            ))}
-          </div>
+          <FigTiles figs={figs.map((f) => ({ id: f!.id, name: f!.name, img: f!.img }))} region={region} />
         </>
       ) : null}
 

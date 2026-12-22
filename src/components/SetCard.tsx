@@ -84,6 +84,9 @@ export function SetCard({ v, rank }: { v: SetView; rank?: number }) {
 /** Every PROMO_EVERY cards an eBay / Amazon promo tile (owner, 2026-11-28); GridControls keeps them in place after a sort. */
 export const PROMO_EVERY = 8;
 
+/** A long list with controls opens on its first cards; the rest stay in the HTML behind "Show all" (globals.css `data-fold`). */
+export const GRID_FOLD = 24;
+
 export function SetGrid({
   items,
   ranked,
@@ -100,8 +103,10 @@ export function SetGrid({
   if (!items.length)
     return <p className="muted">Nothing here in this market yet.</p>;
   const region = items[0].region;
+  const fold = !!controls && items.length > GRID_FOLD;
   return (
-    <div className="set-grid" data-controls={controls ? "1" : undefined}>
+    <>
+    <div className="set-grid" data-controls={controls ? "1" : undefined} data-fold={fold ? "1" : undefined}>
       {items.map((v, i) => (
         <Fragment key={v.set.n}>
           <SetCard v={v} rank={ranked ? i + 1 : undefined} />
@@ -111,5 +116,13 @@ export function SetGrid({
         </Fragment>
       ))}
     </div>
+    {fold ? (
+      <p className="grid-more">
+        <button type="button" className="btn-more">
+          Show all {items.length} sets
+        </button>
+      </p>
+    ) : null}
+    </>
   );
 }

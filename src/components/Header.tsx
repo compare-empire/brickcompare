@@ -34,7 +34,7 @@ export function Header({ retiring, deals }: { retiring: Record<Region, number>; 
               Brick<span className="logo-accent">Compare</span>
             </span>
           </a>
-          <form className="head-search" action={`${p}/search`} method="get" role="search">
+          <form className={`head-search${path === (p || "/") ? " on-home" : /\/search$/.test(path) ? " on-search" : ""}`} action={`${p}/search`} method="get" role="search">
             <label className="sr-only" htmlFor="head-q">
               Search LEGO sets
             </label>

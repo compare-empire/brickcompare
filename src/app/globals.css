@@ -233,7 +233,7 @@ main.wrap { padding-bottom: 3rem; min-height: 60vh; }
 .theme-pill { display: inline-block; margin-top: 0.2rem; background: var(--tc, var(--brand)); color: #fff; font-weight: 800; font-size: 0.8rem; padding: 0.2rem 0.65rem; border-radius: 999px; text-decoration: none; }
 /* The home guides row (2026-12-20): photo cards, a sideways row on a phone. */
 .guide-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-@media (max-width: 640px) { .guide-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -1rem; padding: 0 1rem 4px; } .guide-row > * { flex: 0 0 78%; scroll-snap-align: start; } }
+@media (max-width: 640px) { .guide-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; margin-inline: -1rem; padding: 0 1rem 4px; } .guide-row > * { flex: 0 0 78%; scroll-snap-align: start; } }
 .guide-tile { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
 .guide-tile:hover { border-color: var(--brand); }
 .guide-tile-img { aspect-ratio: 1200 / 630; overflow: hidden; background: #fff; display: flex; gap: 8px; align-items: center; justify-content: center; padding: 10px; border-bottom: 1px solid var(--line); }
@@ -635,3 +635,55 @@ h1, h2, .h3, .store-row-title, .feature-title, .hero-h1, .logo { letter-spacing:
 
 /* Phones (design pass 2026-12-16): shorter photo box and facts three a row bring the price table up ~175px. */
 @media (max-width: 519.98px) { .set-photo { aspect-ratio: 16 / 10; padding: 0.75rem; } .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .facts li { padding: 0.4rem 0.55rem; font-size: 0.9rem; } .facts span { font-size: 0.7rem; } }
+
+/* 2026-12-22, phone pass (owner: "clean and easy to understand"). */
+.badge.save { white-space: nowrap; }
+.price-table .store:has(+ .badge) { margin-right: 0.4rem; }
+@media (min-width: 821px) { .set-top .facts { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.changes + .chart, .muted + .chart { margin-top: 0.75rem; }
+.sale-short { display: none; }
+.set-grid[data-fold="1"] > :nth-child(n + 27) { display: none; }
+.set-grid > .folded { display: none !important; }
+.grid-more { margin: 1.25rem 0 0; text-align: center; }
+.btn-more { font: inherit; font-weight: 700; min-height: 48px; padding: 0.6rem 1.5rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); cursor: pointer; }
+.btn-more:hover { border-color: var(--ink); }
+.fig-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.fig-tile { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 15px; overflow: hidden; padding-bottom: 0.7rem; }
+.fig-tile:hover { border-color: var(--brand); }
+.fig-tile-img { aspect-ratio: 1; background: #fff; display: flex; align-items: center; justify-content: center; padding: 0.6rem; }
+.fig-tile-img img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.fig-tile-name { font-weight: 700; font-size: 0.9rem; line-height: 1.3; padding: 0.5rem 0.75rem 0; overflow-wrap: anywhere; }
+.fig-tile-sub { font-size: 0.8rem; color: var(--soft); padding: 0.15rem 0.75rem 0; }
+.chart-plot { height: 230px; padding: 14px 16px 34px 86px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.chart-area { position: relative; height: 100%; }
+.chart .chart-area svg { position: absolute; inset: 0; width: 100%; height: 100%; background: none; border: 0; border-radius: 0; overflow: visible; }
+.chart-area path, .chart-area line { vector-effect: non-scaling-stroke; }
+.chart-y { position: absolute; right: 100%; margin-right: 10px; transform: translateY(-50%); font-size: 0.78rem; color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chart-x { position: absolute; top: 100%; margin-top: 8px; font-size: 0.78rem; color: var(--soft); white-space: nowrap; }
+.chart-rrp { position: absolute; right: 0; transform: translateY(8%); font-size: 0.78rem; font-weight: 600; color: var(--soft); }
+.chart-dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--save); box-shadow: 0 0 0 2px var(--card); }
+@media (max-width: 760px) {
+  .head-search.on-home, .head-search.on-search { display: none; }
+  .sale-long, .sale-bar .sale-chip { display: none; }
+  .sale-short { display: inline; }
+  .sale-bar-in { min-height: 36px; }
+  .fig-tiles { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+  .chart-plot { height: 200px; }
+  /* Every row on one screen: store and stock on the left, price and button on the right. */
+  .price-table, .price-table tbody { display: block; }
+  .price-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .price-table tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 104px; align-items: center; column-gap: 0.35rem; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+  .price-table tr:last-child { border-bottom: 0; }
+  .price-table td { padding: 0; border: 0; }
+  .price-table td:nth-child(1) { grid-area: 1 / 1 / 2 / 3; white-space: normal; line-height: 1.35; }
+  .price-table td:nth-child(2) { grid-area: 1 / 3 / 2 / 4; text-align: right; margin-right: 0.35rem; }
+  .price-table td:nth-child(2).est { display: grid; justify-items: end; gap: 2px; }
+  .price-table td:nth-child(3) { grid-area: 2 / 1 / 3 / 2; font-size: 0.8rem; color: var(--soft); }
+  .price-table td:nth-child(4) { grid-area: 2 / 2 / 3 / 4; font-size: 0.8rem; }
+  .price-table td:nth-child(4)::before { content: "· "; }
+  .price-table .ad-row td:nth-child(2) { grid-row: 1 / 3; }
+  .price-table .ad-row td:nth-child(4) { display: none; }
+  .price-table .ad-row td:nth-child(3) { grid-column: 1 / 3; }
+  .price-table td:nth-child(5) { grid-area: 1 / 4 / 3 / 5; }
+  .price-table .pbtn { width: 100%; padding-inline: 0.2rem; font-size: 0.8rem; letter-spacing: -0.01em; }
+}

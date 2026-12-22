@@ -44,7 +44,7 @@ export function Stats({ region }: { region: Region }) {
       </p>
       <h1>LEGO market stats for {inRegion(region)}</h1>
       <p className="muted prose">
-        Today&rsquo;s numbers from every store we track in {R.name}, in {R.currency}. A &ldquo;typical&rdquo; figure is the median: half the sets are above it, half below.
+        Today&rsquo;s numbers from every store we track in {inRegion(region)}, in {R.currency}. A &ldquo;typical&rdquo; figure is the median: half the sets are above it, half below.
       </p>
       <ul className="stat-tiles">
         <li>
@@ -104,7 +104,7 @@ export function Stats({ region }: { region: Region }) {
           <MoverList title="Prices rose" items={mv.up} region={region} />
         </div>
       ) : (
-        <p className="muted">We started recording daily lows in {R.name} recently. Price moves show here once we have a week of history.</p>
+        <p className="muted">We started recording daily lows in {inRegion(region)} recently. Price moves show here once we have a week of history.</p>
       )}
 
       <Row id="big" kicker="2,000+ pieces" title="Biggest sets in stock" items={bigBuilds(region).slice(0, 12)} />

@@ -46,7 +46,7 @@ export function PriceTable({ v }: { v: SetView }) {
                   ≈ {money(est.cents, v.region)} <span className="tag est-tag">Estimate</span>
                 </td>
               ) : (
-                <td className="muted">See listings</td>
+                <td className="muted num">See listings</td>
               )}
               <td className="muted">New, Buy It Now</td>
               <td className="muted">Live</td>
@@ -74,7 +74,7 @@ export function PriceTable({ v }: { v: SetView }) {
                 </>
               ) : (
                 <>
-                  <td className="muted">Check price</td>
+                  <td className="muted num">Check price</td>
                   <td className="muted">On Amazon</td>
                   <td className="muted">Live</td>
                 </>

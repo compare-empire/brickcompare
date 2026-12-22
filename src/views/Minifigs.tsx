@@ -5,6 +5,7 @@ import { allMinifigs, isIndexable, minifigView, pricedSets } from "@/lib/data";
 import { ebaySearchUrl } from "@/lib/affiliate";
 import { money, regionPath, type Region } from "@/lib/regions";
 import { jsonLd, regionAlternates } from "@/lib/seo";
+import { FigTiles } from "@/components/FigTiles";
 import { SetGrid } from "@/components/SetCard";
 import { inRegion } from "./SetPage";
 
@@ -35,13 +36,13 @@ export function Minifigures({ region }: { region: Region }) {
         A figure&rsquo;s value is shown as the cheapest set that contains it, a real store price, until we have enough real sold prices for loose figures.
       </p>
       <h2>Only in one set</h2>
-      <div className="chips">
-        {exclusive.map((f) => (
-          <a key={f.id} href={regionPath(region, `/minifig/${f.id}`)}>
-            {f.name}
-          </a>
-        ))}
-      </div>
+      <FigTiles
+        region={region}
+        figs={exclusive.map((f) => {
+          const c = minifigView(f.id, region)?.cheapest;
+          return { id: f.id, name: f.name, img: f.img, sub: c ? `Set ${c.set.n} · ${money(c.best, region)}` : undefined };
+        })}
+      />
       <PromoCard region={region} placement="minifigs" wide />
     </main>
   );
