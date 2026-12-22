@@ -313,6 +313,7 @@ main.wrap { padding-bottom: 3rem; min-height: 60vh; }
   .sticky-buy { display: flex; position: fixed; left: 0; right: 0; bottom: 60px; z-index: 20; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.55rem 16px; background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -8px 20px -14px rgba(0,0,0,0.4); }
   .sticky-buy b { font-family: var(--round); font-size: 1.15rem; }
   .sticky-buy > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; }
+  .sticky-buy[data-buybar='hidden'] { visibility: hidden; }
 }
 .chart svg { width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
 .chart .grid { stroke: var(--line); }
