@@ -49,7 +49,8 @@ export interface AnswerSet {
 /** "Biggest discount in Australia on 22 December 2026: 76444 Diagon Alley Wizarding Shops, A$224.00 at Hobby Warehouse, 25% under RRP." */
 export function topSetLine(kind: "discount" | "cheapest", region: Region, s: AnswerSet): string {
   const lead = kind === "discount" ? "Biggest discount" : "Cheapest in stock";
-  return `${lead} in ${inRegion(region)}${onDay(s.seen, region)}: ${s.n} ${s.name}, ${s.price} at ${s.store}${kind === "discount" && s.off ? `, ${s.off}% under RRP` : ""}.`;
+  // A shop whose own name ends in a full stop ("Geek & Co.") ends the sentence with it.
+  return `${lead} in ${inRegion(region)}${onDay(s.seen, region)}: ${s.n} ${s.name}, ${s.price} at ${s.store}${kind === "discount" && s.off ? `, ${s.off}% under RRP` : ""}.`.replace(/\.\.$/, ".");
 }
 
 /** The retiring page's count: LEGO.com's own flag, and how many of those sets sell under RRP. */
