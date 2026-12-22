@@ -448,7 +448,7 @@ export function ThemePage({ slug, region }: { slug: string; region: Region }) {
           </ul>
         );
       })()}
-      {d.length ? (
+      {d.length > 1 ? (
         <>
           <h2>Best {t.theme} deals</h2>
           <SetGrid items={d} />

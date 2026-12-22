@@ -347,3 +347,14 @@ open about 290 of this site's pages a day, most of them sets, themes and the hom
   market's home. The addresses already out there redirect (`next.config.js`), a year with no sets in a market goes to its /years, and
   /llms-full.txt to /llms.txt. A new page under `src/app/[region]`, or one that exists once, must join these lists:
   `tests/answer-lines.test.ts` fails otherwise.
+
+## 2026-12-22: phone pass: the whole price row on screen, a readable chart, faces for minifigures (owner: "our new sites we need opus to show some love to as well"; "clean and easy to understand")
+
+- **The price table no longer scrolls sideways on phones.** The price and the button were off the right edge. Below 760px each row is a small
+  grid: store and stock on the left, price and button on the right. Same markup, order and labels.
+- **Price chart**: the axis words are HTML over the SVG, so they are one size on every screen (they were clipped at 1280px and 6px on a phone).
+- **Set page says each fact once**: the stats no longer repeat the best price, year, store count or retirement flag. Price moves show only the
+  periods our history covers; while it is under a month old, one line says since when.
+- **Long lists fold after 24 sets** with "Show all" (`GRID_FOLD`); every card stays in the HTML. Retiring soon was 29,000px on a phone.
+- **Minifigures are photo tiles** (`FigTiles`), with the cheapest set and its price on the index.
+- Phones: the header search is hidden where the page has its own search box (home, search); the sale bar is one line.

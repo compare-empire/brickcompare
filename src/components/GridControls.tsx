@@ -3,6 +3,9 @@
 // attributes, so nothing is fetched and the server HTML stays the full, crawlable list.
 import { useEffect, useRef, useState } from "react";
 
+/** GRID_FOLD in SetCard.tsx, which is server code. */
+const FOLD = 24;
+
 const SORTS: [string, string][] = [
   ["", "Featured"],
   ["price-asc", "Price: low to high"],
@@ -21,6 +24,16 @@ export function GridControls({ themes = [] }: { themes?: string[] }) {
   const [theme, setTheme] = useState("");
   const [q, setQ] = useState("");
   const [shown, setShown] = useState<number | null>(null);
+  const [all, setAll] = useState(false);
+
+  useEffect(() => {
+    const more = ref.current?.nextElementSibling?.nextElementSibling;
+    const btn = more?.classList.contains("grid-more") ? more.querySelector("button") : null;
+    if (!btn) return;
+    const open = () => setAll(true);
+    btn.addEventListener("click", open);
+    return () => btn.removeEventListener("click", open);
+  }, []);
 
   useEffect(() => {
     const grid = ref.current?.nextElementSibling as HTMLElement | null;
@@ -54,8 +67,20 @@ export function GridControls({ themes = [] }: { themes?: string[] }) {
       p.hidden = !after || after === visible[visible.length - 1];
       if (after) after.after(p);
     });
+    // The fold counts the cards that pass the filter, so a filtered list never looks empty.
+    if (grid.dataset.fold != null) {
+      grid.dataset.fold = "js";
+      visible.forEach((c, i) => c.classList.toggle("folded", !all && i >= FOLD));
+      promos.forEach((p, k) => p.classList.toggle("folded", !all && (k + 1) * 8 >= FOLD));
+      const more = grid.nextElementSibling as HTMLElement | null;
+      if (more?.classList.contains("grid-more")) {
+        more.hidden = all || n <= FOLD;
+        const b = more.querySelector("button");
+        if (b) b.textContent = `Show all ${n} sets`;
+      }
+    }
     setShown(n);
-  }, [sort, inStock, retiring, theme, q]);
+  }, [sort, inStock, retiring, theme, q, all]);
 
   return (
     <div className="grid-controls" ref={ref}>

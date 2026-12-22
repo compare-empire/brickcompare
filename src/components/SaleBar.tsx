@@ -25,7 +25,8 @@ export function SaleBar({ region, deals, retiring }: { region: Region; deals: nu
       <div className="sale-bar-in">
         <a href={`${p}/deals`} className="sale-main">
           <span className="sale-chip">{SALE_LABEL[phase]}</span>
-          <b>{saleWords(phase, deals, IN[region])}</b>
+          <b className="sale-long">{saleWords(phase, deals, IN[region])}</b>
+          <b className="sale-short">{deals > 0 ? `${deals} LEGO sets under RRP today` : "See today\u2019s LEGO prices"}</b>
           <span className="sale-cta">See the deals →</span>
         </a>
         {retiring > 0 ? (
