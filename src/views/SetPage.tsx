@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { SITE } from "@/site.config";
 import { change, figIndex, getSet, history, isIndexable, pricedSets, setStats, setView, type SetView } from "@/lib/data";
+import { photoAt } from "@/lib/images";
 import { inRegion, money, perPiece, REGION, regionPath, REGIONS, type Region } from "@/lib/regions";
 import { priceLabel, readDay } from "@/lib/answer-lines";
 import { jsonLd, linkCard, regionAlternates } from "@/lib/seo";
@@ -142,7 +143,7 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
         <a href={regionPath(region, "/")}>Home</a> / <a href={regionPath(region, `/themes/${themeSlug(set.theme)}`)}>{set.theme}</a> / {set.n}
       </p>
       <div className="set-top">
-        <div className="set-photo">{v.image ? <img src={v.image} alt={`LEGO ${set.n} ${set.name} box`} width={480} height={360} fetchPriority="high" /> : <span className="noimg">{set.n}</span>}</div>
+        <div className="set-photo">{v.image ? <img src={photoAt(v.image, "page")} alt={`LEGO ${set.n} ${set.name} box`} width={480} height={360} fetchPriority="high" /> : <span className="noimg">{set.n}</span>}</div>
         <div>
           <a className="theme-pill" href={regionPath(region, `/themes/${themeSlug(set.theme)}`)} style={{ ["--tc" as string]: themeColor(set.theme) }}>
             {set.theme}

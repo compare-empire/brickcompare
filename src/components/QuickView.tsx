@@ -4,6 +4,7 @@
 // Agreement, family rule 2026-11-02, so Amazon stays on the set page), then every store, cheapest in stock first. Data
 // comes from /api/quick/<market>/<set>, CDN-cached; nothing is stored. One listener for the whole page.
 import { useEffect, useRef, useState } from "react";
+import { photoAt } from "@/lib/images";
 import { money, type Region } from "@/lib/regions";
 import { ShortlistButton } from "./Shortlist";
 
@@ -67,7 +68,7 @@ export function QuickView() {
         {d ? (
           <>
             <div className="qv-top">
-              <div className="qv-img">{d.image ? <img src={d.image} alt="" width={200} height={150} /> : <span className="noimg">{d.n}</span>}</div>
+              <div className="qv-img">{d.image ? <img src={photoAt(d.image, "tile")} alt="" width={200} height={150} /> : <span className="noimg">{d.n}</span>}</div>
               <div>
                 <p className="set-meta">
                   {d.theme} · {d.n} · {d.year}

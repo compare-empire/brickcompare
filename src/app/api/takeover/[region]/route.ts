@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { REGIONS, type Region } from "@/lib/regions";
 import { deals, retiringSoon } from "@/lib/data";
 import { ebaySearchUrl } from "@/lib/affiliate";
+import { photoAt } from "@/lib/images";
 
 // The takeover pop-up's tiles (components/SiteTakeover.tsx, owner 2026-12-16): the market's biggest deals under RRP, then sets
 // LEGO flags as retiring soon, with a photo, each a tagged eBay Buy It Now search for that set (placement `takeover`; no eBay price
@@ -18,7 +19,7 @@ export function GET(_req: Request, { params }: { params: { region: string } }) {
     const href = ebaySearchUrl(r, v.set.n, v.set.name, "takeover");
     if (!href) continue;
     seen.add(v.set.n);
-    tiles.push({ key: v.set.n, href, image: v.image, name: `${v.set.n} ${v.set.name}` });
+    tiles.push({ key: v.set.n, href, image: photoAt(v.image, "tile"), name: `${v.set.n} ${v.set.name}` });
   }
   return NextResponse.json(
     { tiles },

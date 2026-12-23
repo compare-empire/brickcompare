@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allSets, BANDS, bestValue, bigBuilds, comingSoon, deals, inBand, isIndexable, meta, mostFigs, mostStocked, pricedSets, prices, retiringSoon, themeBySlug, themes, themeStats, type Band, type SetView } from "@/lib/data";
 import { inRegion, money, perPiece, REGION, regionPath, type Region } from "@/lib/regions";
+import { photoAt } from "@/lib/images";
 import { jsonLd, linkCard, regionAlternates } from "@/lib/seo";
 import { DEAL_THEMES, themeColor, themeSlug } from "@/lib/themes";
 import { SetGrid } from "@/components/SetCard";
@@ -169,7 +170,7 @@ export function Home({ region }: { region: Region }) {
             {tiles.map((t) => (
               <a key={t.slug} href={regionPath(region, `/themes/${t.slug}`)} className="theme-tile" style={{ ["--tc" as string]: themeColor(t.theme) }}>
                 <span className="theme-tile-img">
-                  <img src={t.image!} alt="" width={160} height={120} loading="lazy" decoding="async" />
+                  <img src={photoAt(t.image!, "tile")} alt="" width={160} height={120} loading="lazy" decoding="async" />
                 </span>
                 <span className="theme-tile-name">{t.theme}</span>
                 <span className="theme-tile-sub">
@@ -361,7 +362,7 @@ export function Themes({ region }: { region: Region }) {
           .map((t) => (
             <a key={t.slug} href={regionPath(region, `/themes/${t.slug}`)} className="theme-tile" style={{ ["--tc" as string]: themeColor(t.theme) }}>
               <span className="theme-tile-img">
-                <img src={t.image!} alt="" width={160} height={120} loading="lazy" decoding="async" />
+                <img src={photoAt(t.image!, "tile")} alt="" width={160} height={120} loading="lazy" decoding="async" />
               </span>
               <span className="theme-tile-name">{t.theme}</span>
               <span className="theme-tile-sub">

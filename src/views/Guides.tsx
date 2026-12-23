@@ -3,6 +3,7 @@
 // estimated or forecast. US only (the root market); each guide is one page, in the sitemap, with its own 1200x630 cover.
 import type { Metadata } from "next";
 import { BANDS, inBand, pricedSets, type SetView } from "@/lib/data";
+import { linkPhoto, photoAt } from "@/lib/images";
 import { money } from "@/lib/regions";
 import { jsonLd } from "@/lib/seo";
 import { SetGrid } from "@/components/SetCard";
@@ -56,9 +57,9 @@ export function guideMetadata(g: GuideMeta): Metadata {
     title: { absolute: `${g.title} | ${SITE.name}` },
     description: g.description,
     alternates: { canonical: `/guides/${g.slug}` },
-    openGraph: { siteName: SITE.name, type: "article", title: g.title, description: g.description, url: `/guides/${g.slug}`, images: [{ url: SET_PHOTOS[g.photoSets[0]], alt: g.alt }] },
+    openGraph: { siteName: SITE.name, type: "article", title: g.title, description: g.description, url: `/guides/${g.slug}`, images: [{ url: linkPhoto(SET_PHOTOS[g.photoSets[0]]), alt: g.alt }] },
     // A real set photo (owner, 2026-12-18), not the drawn cover.
-    twitter: { card: "summary_large_image", images: [SET_PHOTOS[g.photoSets[0]]] },
+    twitter: { card: "summary_large_image", images: [linkPhoto(SET_PHOTOS[g.photoSets[0]])] },
   };
 }
 
@@ -102,7 +103,7 @@ function Shell({ g, children, faq }: { g: GuideMeta; children: React.ReactNode; 
       {/* The sets the guide is about, photographed (owner, 2026-12-18: a real product photo, never a drawn cover). */}
       <div style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "center", aspectRatio: "1200 / 630", padding: 12, margin: "8px 0 16px", borderRadius: 12, background: "#fff", border: "1px solid rgba(0,0,0,.08)" }}>
         {g.photoSets.map((n, i) => (
-          <img key={n} src={SET_PHOTOS[n]} alt={i === 0 ? g.alt : ""} style={{ flex: "1 1 0", minWidth: 0, height: "100%", objectFit: "contain" }} />
+          <img key={n} src={photoAt(SET_PHOTOS[n], "trioLarge")} alt={i === 0 ? g.alt : ""} style={{ flex: "1 1 0", minWidth: 0, height: "100%", objectFit: "contain" }} />
         ))}
       </div>
       <div className="prose">{children}</div>
@@ -261,7 +262,7 @@ export function GuidesIndex() {
           <a key={g.slug} href={`/guides/${g.slug}`} className="card" style={{ display: "block", textDecoration: "none" }}>
             <div aria-hidden style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "center", aspectRatio: "1200 / 630", padding: 10, borderRadius: 10, background: "#fff", border: "1px solid rgba(0,0,0,.08)" }}>
               {g.photoSets.map((n) => (
-                <img key={n} src={SET_PHOTOS[n]} alt="" loading="lazy" style={{ flex: "1 1 0", minWidth: 0, height: "100%", objectFit: "contain" }} />
+                <img key={n} src={photoAt(SET_PHOTOS[n], "trio")} alt="" loading="lazy" style={{ flex: "1 1 0", minWidth: 0, height: "100%", objectFit: "contain" }} />
               ))}
             </div>
             <h2 style={{ fontSize: "1.15rem", margin: "10px 0 4px" }}>{g.title}</h2>
@@ -307,7 +308,7 @@ export function GuidesRow({ us }: { us: boolean }) {
           <a key={g.slug} href={`/guides/${g.slug}`} className="guide-tile">
             <span className="guide-tile-img">
               {g.photoSets.map((n, i) => (
-                <img key={n} src={SET_PHOTOS[n]} alt={i === 0 ? g.alt : ""} loading="lazy" decoding="async" />
+                <img key={n} src={photoAt(SET_PHOTOS[n], "trio")} alt={i === 0 ? g.alt : ""} loading="lazy" decoding="async" />
               ))}
             </span>
             <span className="guide-tile-name">{g.title}</span>

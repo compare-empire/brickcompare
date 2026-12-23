@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { SetView } from "@/lib/data";
 import { SetCard } from "@/components/SetCard";
+import { photoAt } from "@/lib/images";
 import { money, regionPath } from "@/lib/regions";
 import { themeColor } from "@/lib/themes";
 
@@ -26,7 +27,7 @@ export function Showcase({ items }: { items: SetView[] }) {
         <li key={v.set.n} className={`showcase-item showcase-${i}`}>
           <a className="showcase-link" href={v.region === "US" ? `/set/${v.slug}` : `/${v.region.toLowerCase()}/set/${v.slug}`}>
             <span className="showcase-plate">
-              <img src={v.image!} alt="" width={200} height={200} loading="eager" decoding="async" />
+              <img src={photoAt(v.image!, "tile")} alt="" width={200} height={200} loading="eager" decoding="async" />
             </span>
             <span className="showcase-cap">
               <span className="showcase-name">{v.set.name}</span>
@@ -62,7 +63,7 @@ export function FeatureBanner({ href, kicker, title, line, cta, images, tone }: 
         <span className="feature-art" aria-hidden="true">
           {images.slice(0, 3).map((src, i) => (
             <span key={src} className={`feature-plate feature-plate-${i}`}>
-              <img src={src} alt="" width={200} height={200} loading="lazy" decoding="async" />
+              <img src={photoAt(src, "thumb")} alt="" width={200} height={200} loading="lazy" decoding="async" />
             </span>
           ))}
         </span>
@@ -105,7 +106,7 @@ export function HeroDeal({ v }: { v: SetView }) {
   return (
     <a className="set-link hero-deal" href={regionPath(v.region, `/set/${v.slug}`)} data-qv={v.set.n} data-m={v.region} aria-label={`${v.set.name}: quick view`}>
       <span className="hero-deal-plate">
-        {v.image ? <img src={v.image} alt="" width={480} height={330} loading="eager" decoding="async" /> : <span className="noimg">{v.set.n}</span>}
+        {v.image ? <img src={photoAt(v.image, "page")} alt="" width={480} height={330} loading="eager" decoding="async" /> : <span className="noimg">{v.set.n}</span>}
         <span className="hero-deal-flags">
           {v.retiringSoon ? <span className="flag flag-retiring">Retiring soon</span> : null}
           <span className="flag flag-rank">Today&apos;s biggest drop</span>

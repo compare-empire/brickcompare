@@ -428,3 +428,33 @@ never a text cover). The photos are Rebrickable's, as on the set pages.
 - A link to a minifigure or a theme shows a photo of it too. Both showed the home page's picture everywhere.
 - Reddit keeps the picture a link had when it was posted, so old posts do not change.
 - `tests/home-picture.test.ts`: the declared size, under the 600 KB WhatsApp shows, the old address, and each page's own photo.
+
+## 2026-12-23: Photos at the size they are drawn, in boxes that keep their shape
+
+Every photo opened the file that the shop, LEGO.com or Rebrickable had uploaded, up to 33 MB for one box. A phone that read the home page
+to its end loaded 142 MB of photos, a computer 195 MB, and many photos had not come by the time a visitor had passed them.
+
+- `photoAt(url, size)` (`src/lib/images.ts`) asks each photo's own server for a copy of the size drawn: LEGO.com, Shopify, Boscov's and
+  Rebrickable all cut one. We copy nothing, and Vercel's image optimisation stays off. An address that no rule knows stays as it is.
+- Weighed on GitHub's runner, the live site beside this change, MB of photos on a phone before any scrolling and at the end of the page:
+
+| Page | Before | Now |
+| --- | --- | --- |
+| Home | 48.0, 141.7 | 1.7, 3.4 |
+| Ideas | 87.2, 108.2 | 0.5, 0.8 |
+| Deals | 27.3, 37.8 | 0.5, 1.5 |
+| Star Wars | 10.9, 24.1 | 0.6, 1.2 |
+| Set 76452 | 2.3, 39.4 | 0.3, 0.6 |
+| Home, Australia | 29.6, 110.1 | 2.8, 4.9 |
+
+- All 12,149 photos the site can show were asked for at the new size. 17 exist only as the shop's own file, so a photo whose smaller copy
+  fails asks for the file itself, once (`PHOTO_RETRY`, at the start of the page). 4 are gone either way.
+- **A photo's box keeps its shape and the photo fills it.** The box grew with its photo, so names stood at different heights in 11 of the
+  home page's 15 rows on a phone (by up to 201 pixels) and cards had blank gaps above the price. No row does now, and nothing moves when
+  a photo lands (layout shift on the home page on a computer: 0.064 before, 0 now). The deal at the top has a 4:3 box, so its price
+  comes sooner on a phone.
+- The photo that Reddit, Discord, X and WhatsApp show with a link (`linkPhoto`) is cut too: WhatsApp shows none over 600 KB. The
+  structured data keeps the shops' own addresses.
+- LEGO.com's list has addresses that open nothing: an empty folder for a set with no photo yet, or a file with no folder. Those are left
+  out, and a file name that lost its first letter gets it back (`photoAddress`). Both show from the next import.
+- `tests/photo-sizes.test.ts` fails when a page draws a photo any other way.
