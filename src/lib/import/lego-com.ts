@@ -58,11 +58,20 @@ export function parseListingPage(html: string, locale: string): ParsedListing[] 
       retiringSoon: flags.includes("retiringSoon"),
       isNew: flags.includes("new") || attrs.isNew === true,
       path: pdp.startsWith(`/${locale}/`) ? pdp : `/${locale}/product/${String(v.slug ?? code)}`,
-      img: typeof v.primaryImage === "string" && v.primaryImage.startsWith("https://") ? v.primaryImage : undefined,
+      img: photoAddress(v.primaryImage),
       pieces: typeof attrs.pieceCount === "number" ? attrs.pieceCount : undefined,
     });
   }
   return out;
+}
+
+/**
+ * The photo's address as LEGO.com's own servers know it: a folder, then a file. A set announced without a photo carries the address of
+ * an empty folder. Some addresses have lost a piece: the file's first letter ("lt8c0c…-75478_Prod_en-gb.png" for "blt8c0c…", put back)
+ * or the whole folder ("assets/bltf428…-71888_Prod_en-gb.png", which opens nothing).
+ */
+function photoAddress(url: unknown): string | undefined {
+  return typeof url === "string" && /^https:\/\/.+\/assets\/[^/]+\/[^/]+$/.test(url) ? url.replace(/\/lt(?=[0-9a-f]{16}-)/, "/blt") : undefined;
 }
 
 /** In stock to buy now (or on a dated backorder that ships), as LEGO.com says. */

@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { PromoCard } from "./Promos";
 import { isUpcoming, type SetView } from "@/lib/data";
+import { photoAt } from "@/lib/images";
 import { money, regionPath } from "@/lib/regions";
 import { themeColor } from "@/lib/themes";
 
@@ -28,7 +29,7 @@ export function SetCard({ v, rank }: { v: SetView; rank?: number }) {
         <div className="set-img">
           {v.image ? (
             <img
-              src={v.image}
+              src={photoAt(v.image, "tile")}
               alt=""
               loading="lazy"
               decoding="async"

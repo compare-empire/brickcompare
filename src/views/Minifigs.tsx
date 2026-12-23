@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allMinifigs, isIndexable, minifigView, pricedSets } from "@/lib/data";
 import { ebaySearchUrl } from "@/lib/affiliate";
+import { photoAt } from "@/lib/images";
 import { inRegion, money, regionPath, type Region } from "@/lib/regions";
 import { jsonLd, linkCard, regionAlternates } from "@/lib/seo";
 import { FigTiles } from "@/components/FigTiles";
@@ -72,7 +73,7 @@ export function MinifigPage({ id, region }: { id: string; region: Region }) {
         <a href={regionPath(region, "/")}>Home</a> / <a href={regionPath(region, "/minifigures")}>Minifigures</a> / {m.fig.name}
       </p>
       <div className="set-top">
-        <div className="set-photo">{m.fig.img ? <img src={m.fig.img} alt={m.fig.name} width={320} height={320} /> : null}</div>
+        <div className="set-photo">{m.fig.img ? <img src={photoAt(m.fig.img, "page")} alt={m.fig.name} width={320} height={320} /> : null}</div>
         <div>
           <h1>{m.fig.name}</h1>
           <ul className="facts">

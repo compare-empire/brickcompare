@@ -3,6 +3,7 @@
 // the home page shows the last eight. Renders nothing until there is something to show (no layout shift above the fold: it sits
 // below the first rows).
 import { useEffect, useState } from "react";
+import { photoAt } from "@/lib/images";
 
 type Item = { n: string; name: string; href: string; img?: string | null; price?: string };
 const KEY = "bc:recent";
@@ -51,7 +52,7 @@ export function RecentStrip({ prefix }: { prefix: string }) {
       <div className="recent-list">
         {items.map((x) => (
           <a key={x.n} href={x.href} className="recent-item">
-            <span className="recent-img">{x.img ? <img src={x.img} alt="" width={64} height={48} loading="lazy" /> : x.n}</span>
+            <span className="recent-img">{x.img ? <img src={photoAt(x.img, "thumb")} alt="" width={64} height={48} loading="lazy" /> : x.n}</span>
             <span>
               <b>{x.n}</b> {x.name}
               {x.price ? <span className="muted"> · {x.price}</span> : null}

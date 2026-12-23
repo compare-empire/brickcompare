@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import { allMinifigs, pricedSets } from "../src/lib/data";
+import { linkPhoto } from "../src/lib/images";
 import { SHARE_IMAGE } from "../src/lib/seo";
 import { themeMetadata } from "../src/views/Lists";
 import { minifigMetadata } from "../src/views/Minifigs";
@@ -34,9 +35,9 @@ test("the old picture's address goes to the new one", async () => {
 test("a link to a set, a minifigure or a theme shows a photo of it, on X too", () => {
   const picture = (m: { openGraph?: unknown }) => (m.openGraph as { images: { url: string }[] }).images[0].url;
   const set = pricedSets("US").find((v) => v.best && v.image && v.set.theme === "Star Wars")!;
-  assert.equal(picture(setMetadata(set.slug, "US")), set.image);
+  assert.equal(picture(setMetadata(set.slug, "US")), linkPhoto(set.image!));
   const fig = allMinifigs().find((f) => f.img && f.sets.includes(set.set.n)) ?? allMinifigs().find((f) => f.img)!;
-  assert.equal(picture(minifigMetadata(fig.id, "US")), fig.img);
+  assert.equal(picture(minifigMetadata(fig.id, "US")), linkPhoto(fig.img!));
   assert.match(picture(themeMetadata("star-wars", "US")), /^https:/);
   // X takes a page's openGraph picture only while the layout names none of its own.
   assert.match(fs.readFileSync("src/app/layout.tsx", "utf8"), /twitter: \{ card: "summary_large_image" \}/);

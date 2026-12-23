@@ -9,6 +9,7 @@ import { SiteTakeover } from "@/components/SiteTakeover";
 import { QuickView } from "@/components/QuickView";
 import { dealCounts, retiringCounts } from "@/lib/data";
 import { GA4_ID, ga4BootScript, ga4ScriptSrc } from "@/lib/ga4";
+import { PHOTO_RETRY } from "@/lib/images";
 import { SHARE_IMAGE } from "@/lib/seo";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -45,6 +46,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </head>
       ) : null}
       <body>
+        {/* Before the first photo: a photo can fail before the rest of the page's code runs. */}
+        <script dangerouslySetInnerHTML={{ __html: PHOTO_RETRY }} />
         <a className="skip" href="#main">
           Skip to content
         </a>
