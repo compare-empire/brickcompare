@@ -458,3 +458,10 @@ to its end loaded 142 MB of photos, a computer 195 MB, and many photos had not c
 - LEGO.com's list has addresses that open nothing: an empty folder for a set with no photo yet, or a file with no folder. Those are left
   out, and a file name that lost its first letter gets it back (`photoAddress`). Both show from the next import.
 - `tests/photo-sizes.test.ts` fails when a page draws a photo any other way.
+
+## 2026-12-24: The monitor looks at the photos themselves
+
+Weighed on the live site a day after the change above: the home page on a phone loads 2.2 MB of photos to its end (it was 142 MB), 0.5 MB before any scrolling. It
+rests on five other companies' photo servers cutting a copy to size, and a page looks right to a test when they stop. So every three hours the ops monitor asks
+for the first 12 photos of the home page, a theme page and the minifigures page, as a visitor's browser does: red when a quarter do not come, or when one weighs
+over 1 MB. `lib/photo-check.ts`, `tests/photo-sizes.test.ts`.
