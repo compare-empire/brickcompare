@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { linkPhoto, photoAt, PHOTO_RETRY } from "../src/lib/images";
 import { parseListingPage } from "../src/lib/import/lego-com";
+import { drawnPhotos, photoCheck } from "../src/lib/photo-check";
 
 // Photos at the size they are drawn (DECISIONS.md, 2026-12-23). Every form below was asked of the live server that day.
 
@@ -100,4 +101,14 @@ test("LEGO.com's photo address: none without its folder or its file, and a lost 
   assert.equal(photo(`${folder}bltf428a3fd30088124-71888_Prod_en-gb.png`), undefined);
   assert.equal(photo(`${folder}blt8f1bd63e9fbf53e1/lt8c0c79883d631ab6-75478_Prod_en-gb.png`), `${folder}blt8f1bd63e9fbf53e1/blt8c0c79883d631ab6-75478_Prod_en-gb.png`);
   assert.equal(photo(LEGO), LEGO);
+});
+
+test("the monitor sees a photo server that stopped cutting", () => {
+  const html = `<img src="${SHOP.replace("&", "&amp;")}&amp;width=500" alt="" loading="lazy"/><img alt="" src="${LEGO}?width=500&amp;height=500"/><img src="/og.jpg" alt=""/>`;
+  assert.deepEqual(drawnPhotos(html), [`${SHOP}&width=500`, `${LEGO}?width=500&height=500`]);
+  const small = { url: photoAt(SHOP, "tile"), kb: 32 };
+  assert.equal(photoCheck([small, small, small, small, { ...small, kb: 0 }])[0], true);
+  assert.equal(photoCheck([small, small, { ...small, kb: 0 }])[0], false);
+  assert.deepEqual(photoCheck([small, { url: LEGO, kb: 14000 }]), [false, "2 asked, 0 missing, 1 over 1 MB (www.lego.com)"]);
+  assert.equal(photoCheck([])[0], false);
 });

@@ -2,6 +2,7 @@
 // when SITE_URL is set. Prints every check; exits 1 when any is RED so GitHub emails the owner.
 import { readFileSync, existsSync } from "fs";
 import { pricedSets } from "../src/lib/data";
+import { drawnPhotos, photoCheck } from "../src/lib/photo-check";
 import type { Region } from "../src/lib/regions";
 
 type Check = { name: string; ok: boolean; detail: string };
@@ -46,6 +47,19 @@ async function main() {
         add(`Live ${path}`, false, (e as Error).message);
       }
     }
+    // The photos are the shops', LEGO.com's and Rebrickable's own, asked for at the size they are drawn (lib/images.ts, 2026-12-23).
+    // A server that stops cutting them gives broken photos, or files of several MB again.
+    const photos = new Set<string>();
+    for (const path of ["/", "/themes/star-wars", "/minifigures"]) {
+      const html = await fetch(`${site}${path}`, { signal: AbortSignal.timeout(20000) }).then((r) => r.text(), () => "");
+      for (const src of drawnPhotos(html).slice(0, 12)) photos.add(src);
+    }
+    const asked = await Promise.all([...photos].map(async (url) => {
+      const file = await fetch(url, { headers: { accept: "image/avif,image/webp,image/*" }, signal: AbortSignal.timeout(20000) }).then(async (r) => (r.ok && r.headers.get("content-type")?.startsWith("image/") ? (await r.arrayBuffer()).byteLength : 0), () => 0);
+      return { url, kb: Math.round(file / 1024) };
+    }));
+    const [ok, detail] = photoCheck(asked);
+    add("Photos load, and are small", ok, detail);
   }
   for (const c of checks) console.log(`${c.ok ? "OK " : "RED"} ${c.name}: ${c.detail}`);
   const red = checks.filter((c) => !c.ok);
