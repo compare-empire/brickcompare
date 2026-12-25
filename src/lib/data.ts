@@ -134,6 +134,14 @@ const historyAll = (region: Region) =>
 
 export const history = (n: string, region: Region) => historyAll(region).get(n) ?? [];
 
+/** The day a set's lowest price in this market last moved (or was first read): its page's date in the sitemap. Undefined with no history. */
+export function lastMoved(n: string, region: Region): string | undefined {
+  const h = history(n, region);
+  let i = h.length - 1;
+  while (i > 0 && h[i - 1][1] === h[i][1]) i--;
+  return h[i]?.[0];
+}
+
 /** Change of the lowest price over `days`, from the oldest recorded day at least that old (else the oldest we have, flagged). */
 export function change(n: string, region: Region, days: number, now: number | null): { pct: number; from: string; full: boolean } | null {
   const h = history(n, region);
