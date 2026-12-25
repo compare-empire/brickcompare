@@ -465,3 +465,13 @@ Weighed on the live site a day after the change above: the home page on a phone 
 rests on five other companies' photo servers cutting a copy to size, and a page looks right to a test when they stop. So every three hours the ops monitor asks
 for the first 12 photos of the home page, a theme page and the minifigures page, as a visitor's browser does: red when a quarter do not come, or when one weighs
 over 1 MB. `lib/photo-check.ts`, `tests/photo-sizes.test.ts`.
+
+## 2026-12-25: One full-screen hero, scroll motion and a baseplate
+
+Owner, 25 Dec: the hero should be "just one massive screen, and it filled up the entire screen", with "more scroll animations", graphics
+instead of one flat colour, and never a red block. The home page's hero (`components/store/Store.tsx`) now fills the first screen: the
+same headline, answer line and search, then the five sets furthest under RRP on a lit baseplate, fanned in 3D and opening as you scroll,
+and six ways in. The day's counts are one line under the search. Shelves, themes, guides, ads and every heading are unchanged.
+
+All of the look is one block at the end of `globals.css` (`show:start` to `show:end`): delete it and the hero's use to undo. Motion is
+CSS scroll timelines only: transforms, nothing fades in or hides, no script, and all of it is off for reduced motion.

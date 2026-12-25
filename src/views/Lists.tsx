@@ -7,7 +7,7 @@ import { photoAt } from "@/lib/images";
 import { jsonLd, linkCard, regionAlternates } from "@/lib/seo";
 import { DEAL_THEMES, themeColor, themeSlug } from "@/lib/themes";
 import { SetGrid } from "@/components/SetCard";
-import { FeatureBanner, HeroDeal, ICONS, Row, Showcase, ShopTiles, StoreHero } from "@/components/store/Store";
+import { FeatureBanner, HeroHand, ICONS, Row, ShopTiles, StoreHero } from "@/components/store/Store";
 import { RecentStrip } from "@/components/Recent";
 import { GridControls } from "@/components/GridControls";
 import { SITE } from "@/site.config";
@@ -85,10 +85,24 @@ export function Home({ region }: { region: Region }) {
   return (
     <main className="wrap home">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ld)} />
-      <StoreHero aside={top[0]?.image ? <HeroDeal v={top[0]} /> : <Showcase items={most} />}>
-        <p className="hero-kicker">Sealed LEGO price comparison · {R.name}</p>
-        <h1 className="hero-h1">
-          Find the <span className="hl">cheapest</span> LEGO sets in {inRegion(region)}
+      <StoreHero
+        hand={<HeroHand items={top.length >= 5 ? top : most} />}
+        ways={
+          <ShopTiles
+            tiles={[
+              { href: regionPath(region, "/deals"), title: "Deals", line: top.length ? `${top.length} sets under RRP` : "Sets under RRP", icon: ICONS.tag },
+              { href: regionPath(region, "/retiring-soon"), title: "Retiring soon", line: retiringAll.length ? `${retiringAll.length} leaving LEGO.com` : "Leaving LEGO.com", icon: ICONS.hourglass },
+              { href: regionPath(region, `/price/${BANDS[0].slug}`), title: `Under ${R.symbol}25`, line: "Gifts and first sets", icon: ICONS.coin },
+              { href: regionPath(region, `/years/${yearNow}`), title: `New in ${yearNow}`, line: "Just released", icon: ICONS.star },
+              { href: regionPath(region, "/stats#big"), title: "Big builds", line: "2,000+ pieces", icon: ICONS.layers },
+              { href: regionPath(region, "/minifigures"), title: "Minifigures", line: "Cheapest set with each", icon: ICONS.person },
+            ]}
+          />
+        }
+      >
+        <p className="hero-pill">Sealed LEGO price comparison · {R.name}</p>
+        <h1 className="hero-h1 hero-h1-long">
+          Find the <span className="show-ink">cheapest</span> LEGO sets in {inRegion(region)}
         </h1>
         <p className="hero-sub">
           {homeAnswer(region)}
@@ -103,39 +117,24 @@ export function Home({ region }: { region: Region }) {
             Search
           </button>
         </form>
-        <ul className="hero-stats">
-          <li>
-            <b>{live.length.toLocaleString("en-US")}</b>
-            <span>sets priced today</span>
-          </li>
+        <p className="hero-meta">
+          <span>
+            <b>{live.length.toLocaleString("en-US")}</b> sets priced today
+          </span>
           {top.length ? (
-            <li>
-              <b>{top.length}</b>
-              <span>under RRP</span>
-            </li>
+            <span>
+              <b>{top.length}</b> under RRP
+            </span>
           ) : null}
           {retiringAll.length ? (
-            <li>
-              <b>{retiringAll.length}</b>
-              <span>retiring soon</span>
-            </li>
+            <span>
+              <b>{retiringAll.length}</b> retiring soon
+            </span>
           ) : null}
-        </ul>
-        <p className="hero-meta">
-          {allSets().length.toLocaleString("en-US")} sets in the catalogue{updated ? <> · updated {updated.slice(0, 16).replace("T", " ")} UTC</> : null}
+          <span>{allSets().length.toLocaleString("en-US")} sets in the catalogue</span>
+          {updated ? <span>Updated {updated.slice(0, 16).replace("T", " ")} UTC</span> : null}
         </p>
       </StoreHero>
-
-      <ShopTiles
-        tiles={[
-          { href: regionPath(region, "/deals"), title: "Deals", line: top.length ? `${top.length} sets under RRP` : "Sets under RRP", tone: "green", icon: ICONS.tag },
-          { href: regionPath(region, "/retiring-soon"), title: "Retiring soon", line: retiringAll.length ? `${retiringAll.length} leaving LEGO.com` : "Leaving LEGO.com", tone: "yellow", icon: ICONS.hourglass },
-          { href: regionPath(region, `/price/${BANDS[0].slug}`), title: `Under ${R.symbol}25`, line: "Gifts and first sets", tone: "orange", icon: ICONS.coin },
-          { href: regionPath(region, `/years/${yearNow}`), title: `New in ${yearNow}`, line: "Just released", tone: "blue", icon: ICONS.star },
-          { href: regionPath(region, "/stats#big"), title: "Big builds", line: "2,000+ pieces", tone: "purple", icon: ICONS.layers },
-          { href: regionPath(region, "/minifigures"), title: "Minifigures", line: "Cheapest set with each", tone: "grey", icon: ICONS.person },
-        ]}
-      />
 
       <RecentStrip prefix={p} />
       <Row id="r-retiring" kicker="Leaving LEGO.com" title="Retiring soon" href={regionPath(region, "/retiring-soon")} items={retiringAll.slice(0, 12)} />
