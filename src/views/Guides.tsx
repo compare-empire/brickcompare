@@ -101,9 +101,9 @@ function Shell({ g, children, faq }: { g: GuideMeta; children: React.ReactNode; 
       </p>
       <h1>{g.title}</h1>
       {/* The sets the guide is about, photographed (owner, 2026-12-18: a real product photo, never a drawn cover). */}
-      <div style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "center", aspectRatio: "1200 / 630", padding: 12, margin: "8px 0 16px", borderRadius: 12, background: "#fff", border: "1px solid rgba(0,0,0,.08)" }}>
+      <div className="guide-photo">
         {g.photoSets.map((n, i) => (
-          <img key={n} src={photoAt(SET_PHOTOS[n], "trioLarge")} alt={i === 0 ? g.alt : ""} style={{ flex: "1 1 0", minWidth: 0, height: "100%", objectFit: "contain" }} />
+          <img key={n} src={photoAt(SET_PHOTOS[n], "trioLarge")} alt={i === 0 ? g.alt : ""} />
         ))}
       </div>
       <div className="prose">{children}</div>
