@@ -7,6 +7,7 @@ import { photoAt } from "@/lib/images";
 import { inRegion, money, regionPath, type Region } from "@/lib/regions";
 import { jsonLd, linkCard, regionAlternates } from "@/lib/seo";
 import { FigTiles } from "@/components/FigTiles";
+import { ListHead } from "@/components/list/ListHead";
 import { SetGrid } from "@/components/SetCard";
 
 /** Minifigures that come in a set we price in this market, the rarest (fewest sets) first. */
@@ -30,11 +31,13 @@ export function Minifigures({ region }: { region: Region }) {
   const exclusive = list.filter((f) => f.sets.length === 1).slice(0, 60);
   return (
     <main className="wrap">
-      <h1>LEGO minifigures in {inRegion(region)}</h1>
-      <p className="prose muted">
-        {list.length.toLocaleString("en-US")} minifigures come in sets stores sell in {inRegion(region)} today. Rarity here is how many sets a figure comes in: one set means the only way to get it new is that box.
-        A figure&rsquo;s value is shown as the cheapest set that contains it, a real store price, until we have enough real sold prices for loose figures.
-      </p>
+      <ListHead photos={exclusive.filter((f) => f.img).slice(0, 3).map((f) => f.img!)}>
+        <h1>LEGO minifigures in {inRegion(region)}</h1>
+        <p className="prose muted">
+          {list.length.toLocaleString("en-US")} minifigures come in sets stores sell in {inRegion(region)} today. Rarity here is how many sets a figure comes in: one set means the only way to get it new is that box.
+          A figure&rsquo;s value is shown as the cheapest set that contains it, a real store price, until we have enough real sold prices for loose figures.
+        </p>
+      </ListHead>
       <h2>Only in one set</h2>
       <FigTiles
         region={region}

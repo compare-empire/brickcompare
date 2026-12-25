@@ -13,6 +13,7 @@ export function SetCard({ v, rank }: { v: SetView; rank?: number }) {
   return (
     <div
       className="set-card"
+      style={{ ["--tc" as string]: themeColor(v.set.theme) }}
       data-price={v.best ?? ""}
       data-off={v.vsRrp ?? ""}
       data-pieces={v.set.pieces}
@@ -51,7 +52,6 @@ export function SetCard({ v, rank }: { v: SetView; rank?: number }) {
           <p className="set-meta">
             <span
               className="theme-dot"
-              style={{ background: themeColor(v.set.theme) }}
               aria-hidden="true"
             />
             {v.set.theme} · {v.set.n}

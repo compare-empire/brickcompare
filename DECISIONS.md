@@ -499,3 +499,15 @@ CSS scroll timelines only: transforms, nothing fades in or hides, no script, and
   `tests/sitemap-rules.test.ts`.
 - **A set page carries the day its lowest price in that country last moved** (`lastMoved`); it had no date, so Google could not tell a
   changed page from an old one. Every other page still carries none.
+
+## 2026-12-25: The lists: the photo is the tile, one filter bar, a price list (owner: "the other pages can be designed so it's much nicer")
+
+- A set is its photo on a lit plate with no box round it; the plate's floor carries the theme's colour (`--tc`, `themeColor`). The words, price,
+  RRP and store count are the same as before. Themes and minifigures are drawn the same way.
+- Every list opens with its title beside three of its own sets (`list/ListHead.tsx`; wide windows only) and pills to the lists next to it, each
+  with a drawn brick in the theme's colour (`list/Pills.tsx`): deals by theme, other themes, years and prices.
+- One bar (`GridControls`): search, theme, In stock, Retiring soon, and under 25, 50 or 100 in the market's own currency (not on a price
+  page). Below it the count, Clear filters, the sort, and pictures or a price list (`list/WallView.tsx`, remembered in the browser). It
+  is still the element right before its grid: the script finds the grid as its next sibling, so it draws no box (`display: contents`).
+- The full list stays in the HTML, and URLs, titles, headings, structured data and the eBay and Amazon tiles are unchanged.
+- The look is one block at the end of `globals.css`, `wall:start` to `wall:end`.

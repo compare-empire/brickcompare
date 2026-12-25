@@ -5,10 +5,13 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { bandBySlug, BANDS, bigBuilds, deals, inBand, movers, mostFigs, pricedSets, retiringSoon, setsOfYear, themeStats, years, type SetView } from "@/lib/data";
 import { inRegion, money, perPiece, REGION, regionPath, type Region } from "@/lib/regions";
+import { photoAt } from "@/lib/images";
 import { regionAlternates } from "@/lib/seo";
 import { themeColor } from "@/lib/themes";
 import { SetGrid } from "@/components/SetCard";
 import { GridControls } from "@/components/GridControls";
+import { ListHead } from "@/components/list/ListHead";
+import { Pills } from "@/components/list/Pills";
 import { Row } from "@/components/store/Store";
 import { AnswerLine, bandLabel } from "./Lists";
 
@@ -153,17 +156,28 @@ export function yearsMetadata(region: Region): Metadata {
 }
 
 export function Years({ region }: { region: Region }) {
+  // Each year by the photo of its set the most stores have.
+  const list = years(region).map((y) => {
+    const cover = setsOfYear(region, y.year).filter((v) => v.image).sort((a, b) => b.inStockStores - a.inStockStores)[0];
+    return { ...y, photo: cover?.image, theme: cover?.set.theme ?? "" };
+  });
+  const covers = list.filter((y) => y.photo);
   return (
     <main className="wrap">
       <p className="breadcrumbs">
         <a href={regionPath(region, "/")}>Home</a> / Years
       </p>
-      <h1>LEGO sets by year in {inRegion(region)}</h1>
-      <div className="price-bands">
-        {years(region).map((y) => (
-          <a key={y.year} href={regionPath(region, `/years/${y.year}`)}>
-            <b>{y.year}</b>
-            <span>{y.count} sets</span>
+      <ListHead photos={covers.slice(0, 3).map((y) => y.photo!)}>
+        <h1>LEGO sets by year in {inRegion(region)}</h1>
+      </ListHead>
+      <div className="line-up">
+        {list.map((y) => (
+          <a key={y.year} href={regionPath(region, `/years/${y.year}`)} className="line-card" style={{ ["--tc" as string]: themeColor(y.theme) }}>
+            <span className="line-img">{y.photo ? <img src={photoAt(y.photo, "tile")} alt="" width={88} height={88} loading="lazy" decoding="async" /> : null}</span>
+            <span className="line-words">
+              <b>{y.year}</b>
+              <span>{y.count} sets</span>
+            </span>
           </a>
         ))}
       </div>
@@ -198,15 +212,20 @@ export function YearPage({ y, region }: { y: string; region: Region }) {
       <p className="breadcrumbs">
         <a href={regionPath(region, "/")}>Home</a> / <a href={regionPath(region, "/years")}>Years</a> / {year}
       </p>
-      <h1>
-        LEGO sets from {year} in {inRegion(region)}
-      </h1>
-      <AnswerLine region={region} list={list} />
-      <p className="muted">
-        {list.length} sets priced · {list.filter((v) => v.best).length} in stock · {list.filter((v) => v.retiringSoon).length} retiring soon
-      </p>
-      <GridControls themes={[...new Set(list.map((v) => v.set.theme))].sort()} />
-      <SetGrid items={list.slice(0, 300)} controls />
+      <ListHead sets={list}>
+        <h1>
+          LEGO sets from {year} in {inRegion(region)}
+        </h1>
+        <AnswerLine region={region} list={list} />
+        <p className="muted">
+          {list.length} sets priced · {list.filter((v) => v.best).length} in stock · {list.filter((v) => v.retiringSoon).length} retiring soon
+        </p>
+      </ListHead>
+      <Pills label="Other years" links={years(region).map((x) => ({ href: regionPath(region, `/years/${x.year}`), label: String(x.year), n: x.count, here: x.year === year }))} />
+      <div className="deck-list">
+        <GridControls themes={[...new Set(list.map((v) => v.set.theme))].sort()} symbol={REGION[region].symbol} />
+        <SetGrid items={list.slice(0, 300)} controls />
+      </div>
       <PromoCard region={region} placement="more" wide />
     </main>
   );
@@ -234,20 +253,18 @@ export function BandPage({ slug, region }: { slug: string; region: Region }) {
       <p className="breadcrumbs">
         <a href={regionPath(region, "/")}>Home</a> / Shop by price / {bandLabel(b, region)}
       </p>
-      <h1>
-        LEGO sets {bandLabel(b, region).replace(/^Under/, "under")} in {inRegion(region)}
-      </h1>
-      <AnswerLine region={region} list={list} />
-      <div className="chips band-chips">
-        {BANDS.map((x) => (
-          <a key={x.slug} href={regionPath(region, `/price/${x.slug}`)} aria-current={x.slug === slug ? "page" : undefined}>
-            {bandLabel(x, region)}
-          </a>
-        ))}
+      <ListHead sets={list}>
+        <h1>
+          LEGO sets {bandLabel(b, region).replace(/^Under/, "under")} in {inRegion(region)}
+        </h1>
+        <AnswerLine region={region} list={list} />
+        <p className="muted">{list.length} sets in stock at this price today, biggest discount first.</p>
+      </ListHead>
+      <Pills label="Other prices" links={BANDS.map((x) => ({ href: regionPath(region, `/price/${x.slug}`), label: bandLabel(x, region), n: inBand(region, x).length, here: x.slug === slug }))} />
+      <div className="deck-list">
+        <GridControls themes={[...new Set(list.map((v) => v.set.theme))].sort()} />
+        <SetGrid items={list.slice(0, 300)} controls />
       </div>
-      <p className="muted">{list.length} sets in stock at this price today, biggest discount first.</p>
-      <GridControls themes={[...new Set(list.map((v) => v.set.theme))].sort()} />
-      <SetGrid items={list.slice(0, 300)} controls />
       <PromoCard region={region} placement="more" wide />
     </main>
   );

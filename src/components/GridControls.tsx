@@ -2,6 +2,7 @@
 // Sort and filter a list of set cards in the browser (DexCompare's GridControls): the cards carry their facts as data-*
 // attributes, so nothing is fetched and the server HTML stays the full, crawlable list.
 import { useEffect, useRef, useState } from "react";
+import { WallView } from "./list/WallView";
 
 /** GRID_FOLD in SetCard.tsx, which is server code. */
 const FOLD = 24;
@@ -16,15 +17,29 @@ const SORTS: [string, string][] = [
   ["year-desc", "Newest"],
 ];
 
-export function GridControls({ themes = [] }: { themes?: string[] }) {
+/** Price steps, in the market's own currency. */
+const CAPS = [25, 50, 100];
+
+/** The filter bar over a list. It draws no box of its own (`display: contents`), so the list stays its next sibling. */
+export function GridControls({ themes = [], symbol, allRetiring }: { themes?: string[]; symbol?: string; allRetiring?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [sort, setSort] = useState("");
   const [inStock, setInStock] = useState(false);
   const [retiring, setRetiring] = useState(false);
+  const [under, setUnder] = useState(0);
   const [theme, setTheme] = useState("");
   const [q, setQ] = useState("");
   const [shown, setShown] = useState<number | null>(null);
   const [all, setAll] = useState(false);
+  const filtered = inStock || retiring || !!under || !!theme || !!q;
+
+  function clear() {
+    setInStock(false);
+    setRetiring(false);
+    setUnder(0);
+    setTheme("");
+    setQ("");
+  }
 
   useEffect(() => {
     const more = ref.current?.nextElementSibling?.nextElementSibling;
@@ -54,7 +69,7 @@ export function GridControls({ themes = [] }: { themes?: string[] }) {
     const t = q.trim().toLowerCase();
     let n = 0;
     for (const c of sorted) {
-      const ok = (!inStock || c.dataset.price !== "") && (!retiring || c.dataset.retiring === "1") && (!theme || c.dataset.theme === theme) && (!t || (c.dataset.name ?? "").includes(t));
+      const ok = (!inStock || c.dataset.price !== "") && (!under || (!!c.dataset.price && Number(c.dataset.price) < under * 100)) && (!retiring || c.dataset.retiring === "1") && (!theme || c.dataset.theme === theme) && (!t || (c.dataset.name ?? "").includes(t));
       c.hidden = !ok;
       if (ok) n++;
       grid.appendChild(c);
@@ -80,33 +95,53 @@ export function GridControls({ themes = [] }: { themes?: string[] }) {
       }
     }
     setShown(n);
-  }, [sort, inStock, retiring, theme, q, all]);
+  }, [sort, inStock, retiring, under, theme, q, all]);
 
   return (
     <div className="grid-controls" ref={ref}>
-      <input type="search" placeholder="Filter by name or number" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Filter by name or number" />
-      <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort">
-        {SORTS.map(([v, l]) => (
-          <option key={v} value={v}>
-            {l}
-          </option>
-        ))}
-      </select>
-      {themes.length > 1 ? (
-        <select value={theme} onChange={(e) => setTheme(e.target.value)} aria-label="Theme">
-          <option value="">All themes</option>
-          {themes.map((t) => (
-            <option key={t}>{t}</option>
-          ))}
-        </select>
-      ) : null}
-      <label className="toggle">
-        <input type="checkbox" checked={inStock} onChange={(e) => setInStock(e.target.checked)} /> In stock
-      </label>
-      <label className="toggle">
-        <input type="checkbox" checked={retiring} onChange={(e) => setRetiring(e.target.checked)} /> Retiring soon
-      </label>
-      {shown != null ? <span className="muted small">{shown} shown</span> : null}
+      <div className="deck-bar">
+        <label className="deck-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+          <input type="search" placeholder="Name or set number" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Filter by name or number" />
+        </label>
+        <div className="deck-steps">
+          {themes.length > 1 ? (
+            <select className="deck-price" data-on={theme ? "1" : undefined} value={theme} onChange={(e) => setTheme(e.target.value)} aria-label="Theme">
+              <option value="">All themes</option>
+              {themes.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
+          ) : null}
+          <button type="button" className="deck-price" aria-pressed={inStock} onClick={() => setInStock(!inStock)}>In stock</button>
+          {allRetiring ? null : (
+            <button type="button" className="deck-price" aria-pressed={retiring} onClick={() => setRetiring(!retiring)}>Retiring soon</button>
+          )}
+          {symbol
+            ? CAPS.map((c) => (
+                <button key={c} type="button" className="deck-price" aria-pressed={under === c} onClick={() => setUnder(under === c ? 0 : c)}>
+                  Under {symbol}{c}
+                </button>
+              ))
+            : null}
+        </div>
+      </div>
+      <div className="deck-status">
+        <p aria-live="polite">
+          {shown != null ? <><b>{shown}</b> set{shown === 1 ? "" : "s"} shown</> : null}
+          {filtered ? <button type="button" onClick={clear}>Clear filters</button> : null}
+        </p>
+        <div>
+          <select className="deck-sort" value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort">
+            {SORTS.map(([v, l]) => (
+              <option key={v} value={v}>
+                {l}
+              </option>
+            ))}
+          </select>
+          <WallView />
+        </div>
+      </div>
     </div>
   );
 }

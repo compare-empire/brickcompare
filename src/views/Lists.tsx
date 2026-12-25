@@ -10,6 +10,8 @@ import { SetGrid } from "@/components/SetCard";
 import { FeatureBanner, HeroHand, ICONS, Row, ShopTiles, StoreHero } from "@/components/store/Store";
 import { RecentStrip } from "@/components/Recent";
 import { GridControls } from "@/components/GridControls";
+import { ListHead } from "@/components/list/ListHead";
+import { BrickArt, Pills } from "@/components/list/Pills";
 import { SITE } from "@/site.config";
 import { GuidesRow } from "./Guides";
 import { retiringLine } from "@/lib/answer-lines";
@@ -281,13 +283,17 @@ export function RetiringSoon({ region }: { region: Region }) {
   };
   return (
     <main className="wrap">
-      <h1>LEGO sets retiring soon in {inRegion(region)}</h1>
-      {list.length ? <p className="prose">{retiringLine(region, { seen: prices(region).updatedAt, sets: list.length, underRrp })}</p> : null}
-      <p className="prose muted">
-        The ones flagged longest come first; LEGO does not publish exact dates.
-      </p>
-      <GridControls themes={[...new Set(list.map((v) => v.set.theme))].sort()} />
-      <SetGrid items={list} ranked controls />
+      <ListHead sets={list}>
+        <h1>LEGO sets retiring soon in {inRegion(region)}</h1>
+        {list.length ? <p className="prose">{retiringLine(region, { seen: prices(region).updatedAt, sets: list.length, underRrp })}</p> : null}
+        <p className="prose muted">
+          The ones flagged longest come first; LEGO does not publish exact dates.
+        </p>
+      </ListHead>
+      <div className="deck-list">
+        <GridControls themes={[...new Set(list.map((v) => v.set.theme))].sort()} symbol={REGION[region].symbol} allRetiring />
+        <SetGrid items={list} ranked controls />
+      </div>
       <section className="prose">
         <h2>Retiring LEGO sets: questions</h2>
         {faq.map((f) => (
@@ -313,14 +319,23 @@ export function dealsMetadata(region: Region): Metadata {
 }
 
 export function Deals({ region }: { region: Region }) {
+  const top = deals(region).slice(0, 96);
   return (
     <main className="wrap">
-      <h1>Best LEGO deals in {inRegion(region)}</h1>
-      <AnswerLine region={region} list={deals(region)} />
-      <p className="prose muted">Real store prices against LEGO&rsquo;s own RRP in {REGION[region].currency}. A set shows here when it is in stock at 5% or more under RRP.</p>
+      <ListHead sets={top}>
+        <h1>Best LEGO deals in {inRegion(region)}</h1>
+        <AnswerLine region={region} list={deals(region)} />
+        <p className="prose muted">Real store prices against LEGO&rsquo;s own RRP in {REGION[region].currency}. A set shows here when it is in stock at 5% or more under RRP.</p>
+      </ListHead>
+      <Pills
+        label="Deals by theme"
+        links={DEAL_THEMES.filter((th) => deals(region, th).length).map((th) => ({ href: regionPath(region, `/themes/${themeSlug(th)}`), label: th, n: deals(region, th).length, theme: th }))}
+      />
       <h2>Biggest discounts</h2>
-      <GridControls themes={[...new Set(deals(region).slice(0, 96).map((v) => v.set.theme))].sort()} />
-      <SetGrid items={deals(region).slice(0, 96)} ranked controls />
+      <div className="deck-list">
+        <GridControls themes={[...new Set(top.map((v) => v.set.theme))].sort()} symbol={REGION[region].symbol} />
+        <SetGrid items={top} ranked controls />
+      </div>
       <h2 id="value">Best value per piece (300+ pieces)</h2>
       <SetGrid items={bestValue(region).slice(0, 12)} ranked />
       {DEAL_THEMES.map((th) => {
@@ -353,8 +368,10 @@ export function Themes({ region }: { region: Region }) {
   const ts = themeStats(region);
   return (
     <main className="wrap">
-      <h1>LEGO themes in {inRegion(region)}</h1>
-      <p className="muted">Every theme we price, with how many sets are in stock and how far under RRP they usually sell.</p>
+      <ListHead photos={ts.filter((t) => t.image).slice(0, 3).map((t) => t.image!)}>
+        <h1>LEGO themes in {inRegion(region)}</h1>
+        <p className="muted">Every theme we price, with how many sets are in stock and how far under RRP they usually sell.</p>
+      </ListHead>
       <div className="theme-tiles">
         {ts
           .filter((t) => t.image)
@@ -371,10 +388,11 @@ export function Themes({ region }: { region: Region }) {
           ))}
       </div>
       <h2>Every theme</h2>
-      <div className="chips">
+      <div className="link-wrap">
         {ts.map((x) => (
           <a key={x.slug} href={regionPath(region, `/themes/${x.slug}`)}>
-            {x.theme} <span className="muted">{x.sets}</span>
+            <BrickArt color={themeColor(x.theme)} />
+            {x.theme} <small>{x.sets}</small>
           </a>
         ))}
       </div>
@@ -414,8 +432,14 @@ export function ThemePage({ slug, region }: { slug: string; region: Region }) {
       <p className="breadcrumbs">
         <a href={regionPath(region, "/")}>Home</a> / <a href={regionPath(region, "/themes")}>Themes</a> / {t.theme}
       </p>
-      <h1>LEGO {t.theme} sets in {inRegion(region)}</h1>
-      <AnswerLine region={region} list={t.list} />
+      <ListHead sets={t.list}>
+        <h1>LEGO {t.theme} sets in {inRegion(region)}</h1>
+        <AnswerLine region={region} list={t.list} />
+      </ListHead>
+      <Pills
+        label="Other themes"
+        links={themeStats(region).filter((x) => x.theme !== t.theme).slice(0, 14).map((x) => ({ href: regionPath(region, `/themes/${x.slug}`), label: x.theme, n: x.sets, theme: x.theme }))}
+      />
       {(() => {
         const st = themeStats(region).find((x) => x.theme === t.theme);
         if (!st) return null;
@@ -461,8 +485,10 @@ export function ThemePage({ slug, region }: { slug: string; region: Region }) {
         </>
       ) : null}
       <h2>{t.list.length > 240 ? `The newest 240 of ${t.list.length} ${t.theme} sets we price` : `Every ${t.theme} set we price`}</h2>
-      <GridControls />
-      <SetGrid items={t.list.slice(0, 240)} controls theme={t.theme} promo="theme" />
+      <div className="deck-list">
+        <GridControls symbol={REGION[region].symbol} />
+        <SetGrid items={t.list.slice(0, 240)} controls theme={t.theme} promo="theme" />
+      </div>
       {t.list.length > 240 ? <p className="muted"><a href={regionPath(region, "/search")}>Search</a> for any other {t.theme} set by number or name.</p> : null}
     </main>
   );
