@@ -48,7 +48,7 @@ test("a photo whose smaller copy fails comes from the file itself, asked for onc
 
 test("a photo never sets the height of its box: names and prices line up along a row", () => {
   const css = readFileSync("src/app/globals.css", "utf8");
-  for (const box of ["set-img", "theme-tile-img", "fig-tile-img", "qv-img", "hero-deal-plate"]) {
+  for (const box of ["set-img", "theme-tile-img", "fig-tile-img", "qv-img"]) {
     assert.match(css, new RegExp(`\\.${box}[ ,][^{}]*\\{ position: relative; aspect-ratio: 1;`), box);
     assert.match(css, new RegExp(`\\.${box} img[ ,][^{}]*\\{ position: absolute; inset: 0; width: 100%; height: 100%;`), box);
   }

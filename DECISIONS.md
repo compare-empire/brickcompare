@@ -481,3 +481,13 @@ with every feature on computers and phones, on every site. The same plans, price
 - **A failed run never holds the prices back.** The ops check "Premium tool files" is RED when they are over three days old.
 - One browser record for both `lib/member.ts` and `lib/premium-member.ts` (`brick_member_v1`): nobody has to sign in again.
   `tests/gold.test.ts`.
+
+## 2026-12-25: One full-screen hero, scroll motion and a baseplate
+
+Owner, 25 Dec: the hero should be "just one massive screen, and it filled up the entire screen", with "more scroll animations", graphics
+instead of one flat colour, and never a red block. The home page's hero (`components/store/Store.tsx`) now fills the first screen: the
+same headline, answer line and search, then the five sets furthest under RRP on a lit baseplate, fanned in 3D and opening as you scroll,
+and six ways in. The day's counts are one line under the search. Shelves, themes, guides, ads and every heading are unchanged.
+
+All of the look is one block at the end of `globals.css` (`show:start` to `show:end`): delete it and the hero's use to undo. Motion is
+CSS scroll timelines only: transforms, nothing fades in or hides, no script, and all of it is off for reduced motion.

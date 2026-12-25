@@ -133,15 +133,7 @@ main.wrap { padding-bottom: 3rem; min-height: 60vh; }
 .theme-dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; vertical-align: 1px; }
 
 /* ---------- the banner hero ---------- */
-.store-hero { margin: 1rem 0 0; border-radius: 20px; color: #fff; position: relative; overflow: hidden;
-  background: linear-gradient(90deg, var(--red) 0 25%, var(--yellow) 25% 50%, var(--blue) 50% 75%, var(--green) 75% 100%) top / 100% 6px no-repeat, #16213e; }
-.store-hero-in { display: grid; gap: 2rem; padding: 2rem 1.25rem 1.75rem; }
-@media (min-width: 640px) { .store-hero-in { padding: 2.75rem 2.25rem 2.25rem; } }
-@media (min-width: 1024px) { .store-hero-in { grid-template-columns: minmax(0, 1fr) 450px; align-items: center; gap: 2.5rem; padding: 3rem 2.75rem; } }
-.store-hero-copy { min-width: 0; }
-.hero-kicker { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--yellow); }
 .hero-h1 { color: #fff; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; margin: 0; font-weight: 900; }
-.hero-h1 .hl { color: var(--yellow); }
 .hero-sub { color: #c9d1e4; max-width: 36rem; margin: 0.9rem 0 0; font-size: 1.05rem; }
 .hero-search { display: flex; gap: 0.5rem; margin-top: 1.25rem; max-width: 38rem; background: #fff; border-radius: 14px; padding: 6px; box-shadow: 0 12px 30px -14px rgba(0,0,0,0.7); }
 .hero-search input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 1.05rem; padding: 0.55rem 0.7rem; color: #15171c; outline: none; }
@@ -151,18 +143,6 @@ main.wrap { padding-bottom: 3rem; min-height: 60vh; }
 .hero-chips a { color: #fff; text-decoration: none; font-weight: 750; font-size: 0.9rem; padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); }
 .hero-chips a:hover { background: rgba(255,255,255,0.2); }
 .hero-meta { margin: 1.1rem 0 0; color: #9fa9c2; font-size: 0.85rem; }
-.hero-meta b { color: #fff; }
-.showcase { display: none; list-style: none; margin: 0; padding: 0; }
-@media (min-width: 1024px) { .showcase { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; } }
-.showcase-1 { transform: translateY(-18px); }
-.showcase-link { display: flex; flex-direction: column; border-radius: 14px; background: #fff; color: #15171c; overflow: hidden; text-decoration: none; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.8); transition: transform 160ms ease; }
-.showcase-link:hover { transform: translateY(-3px); }
-.showcase-plate { display: block; aspect-ratio: 1; background: #fff; padding: 10px; }
-.showcase-plate img { width: 100%; height: 100%; object-fit: contain; }
-.showcase-cap { display: flex; flex-direction: column; gap: 4px; padding: 10px 11px 12px; border-top: 1px solid #eef0f4; }
-.showcase-name { font-size: 12.5px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
-.showcase-price { font-family: var(--round); font-size: 16px; font-weight: 900; }
-.showcase-from { font-size: 11px; font-weight: 600; color: #6b6f7b; }
 
 /* ---------- feature banners ---------- */
 .feature-grid { display: grid; gap: 12px; margin-top: 1.25rem; }
@@ -208,8 +188,8 @@ main.wrap { padding-bottom: 3rem; min-height: 60vh; }
 .set-card:hover { border-color: var(--brand); box-shadow: 0 8px 22px -14px rgba(0,0,0,0.35); }
 /* A product photo fills its box and never sets the box's height: the names and prices of a row line up whatever shape each shop's
    photo has, and nothing moves when the photo lands (2026-12-23). Most shops send squares, so the boxes are square. */
-.set-img, .theme-tile-img, .fig-tile-img, .qv-img, .hero-deal-plate { position: relative; aspect-ratio: 1; background: #fff; display: flex; align-items: center; justify-content: center; }
-.set-img img, .theme-tile-img img, .fig-tile-img img, .qv-img img, .hero-deal-plate img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0.6rem; object-fit: contain; }
+.set-img, .theme-tile-img, .fig-tile-img, .qv-img { position: relative; aspect-ratio: 1; background: #fff; display: flex; align-items: center; justify-content: center; }
+.set-img img, .theme-tile-img img, .fig-tile-img img, .qv-img img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0.6rem; object-fit: contain; }
 .set-img img { padding: 0.75rem; }
 .noimg { color: #9aa0aa; font-weight: 900; font-size: 1.4rem; font-family: var(--round); }
 .set-flags { position: absolute; left: 8px; top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
@@ -447,7 +427,7 @@ time.stale { color: #b45309; font-weight: 700; }
    headings and Inter for words and figures. The header is white with a text menu; the hero is light, with today's biggest
    drop beside the search. Overrides the shop-window rules above; nothing here moves in on scroll. ---------- */
 h1, h2, .h3, .store-row-title, .feature-title, .hero-h1, .logo { letter-spacing: -0.02em; }
-.price, .showcase-price, .stat-tiles b, .hero-deal-price .price { font-family: var(--sans); letter-spacing: -0.01em; }
+.price, .stat-tiles b { font-family: var(--sans); letter-spacing: -0.01em; }
 .wrap, .head-in, .theme-bar-in, .deal-strip-in, .sale-bar-in { max-width: 1280px; }
 @media (min-width: 900px) { .wrap, .head-in, .theme-bar-in, .deal-strip-in { padding-left: 32px; padding-right: 32px; } }
 
@@ -474,56 +454,17 @@ h1, h2, .h3, .store-row-title, .feature-title, .hero-h1, .logo { letter-spacing:
 .chips a { border: 1px solid var(--line-strong); font-weight: 600; }
 .badge.save { border-radius: 6px; font-weight: 700; }
 
-/* the hero */
-.store-hero { background: none; color: var(--ink); border-radius: 0; margin: 0; overflow: visible; }
-.store-hero-in { padding: 1.5rem 0 2rem; gap: 1.75rem; }
-@media (min-width: 640px) { .store-hero-in { padding: 2rem 0 2.5rem; } }
-@media (min-width: 1024px) { .store-hero-in { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; padding: 2.25rem 0 3.25rem; } }
-.hero-kicker { color: var(--brand); font-size: 0.75rem; font-weight: 700; }
+/* the hero (its layout is `show:start` below) */
 .hero-h1 { color: var(--ink); font-size: clamp(2.2rem, 5.2vw, 3.9rem); line-height: 1.02; font-weight: 800; }
-.hero-h1 .hl { color: var(--accent); }
 .hero-sub { color: var(--soft); font-size: 1.1rem; max-width: 34rem; }
 .hero-search { background: var(--card); border: 1px solid var(--line-strong); border-radius: 16px; padding: 7px 7px 7px 10px; box-shadow: 0 1px 2px rgba(23, 23, 27, 0.06); max-width: 38rem; margin-top: 1.4rem; }
 .hero-search input { color: var(--ink); font-size: 1.05rem; }
 .hero-search input::placeholder { color: var(--soft); }
 .hero-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
-.hero-stats { list-style: none; margin: 1.4rem 0 0; padding: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; border-top: 1px solid var(--line); max-width: 38rem; }
-.hero-stats li { display: flex; flex-direction: column; }
-.hero-stats b { font-family: var(--round); font-size: 1.6rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
-.hero-stats span { font-size: 0.82rem; color: var(--soft); }
 .hero-meta { color: var(--soft); margin-top: 0.6rem; font-size: 0.8rem; }
-.store-hero-aside { min-width: 0; }
-.showcase-link { border: 1px solid var(--line); box-shadow: none; }
 
-.hero-deal { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: 0 14px 34px -18px rgba(23, 23, 27, 0.22); color: var(--ink); }
-.hero-deal:hover { border-color: var(--line-strong); }
-.hero-deal-plate { aspect-ratio: 4 / 3; border-bottom: 1px solid var(--line); }
-.hero-deal-plate img { padding: 1.25rem; }
-.hero-deal-flags { position: absolute; left: 14px; top: 14px; right: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
-.hero-deal-flags .flag-rank { margin-left: auto; }
-.hero-deal-body { display: flex; flex-direction: column; gap: 0.3rem; padding: 1.1rem 1.4rem 1.35rem; }
-.hero-deal-name { font-family: var(--round); font-size: 1.55rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
-.hero-deal-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; margin-top: 0.4rem; }
-.hero-deal-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; }
-.hero-deal-price .price { font-size: 2rem; font-weight: 800; }
-.hero-deal-cta { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0 1.1rem; border-radius: 12px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 0.95rem; }
-@media (max-width: 480px) { .hero-deal-name { font-size: 1.3rem; } .hero-deal-price .price { font-size: 1.6rem; } .hero-deal-cta { width: 100%; justify-content: center; } }
 
 /* six ways in */
-.shop-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (min-width: 640px) { .shop-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
-@media (min-width: 1024px) { .shop-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; } }
-.shop-tile { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; text-decoration: none; min-width: 0; }
-.shop-tile:hover { border-color: var(--line-strong); }
-.shop-tile b { font-size: 0.98rem; font-weight: 700; }
-.shop-tile > span:last-child { font-size: 0.83rem; color: var(--soft); line-height: 1.35; }
-.shop-ic { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
-.shop-green .shop-ic { background: #def3e8; color: #0b6b4b; }
-.shop-yellow .shop-ic { background: #fff3c4; color: #7a5a00; }
-.shop-orange .shop-ic { background: #fff1e6; color: #c2410c; }
-.shop-blue .shop-ic { background: #e8eefc; color: #1d4ed8; }
-.shop-purple .shop-ic { background: #efe9fb; color: #6d28d9; }
-.shop-grey .shop-ic { background: #f1efe9; color: #3f3c36; }
 
 /* banners: two calm ones */
 .feature-grid { margin-top: 2.5rem; }
@@ -581,15 +522,8 @@ h1, h2, .h3, .store-row-title, .feature-title, .hero-h1, .logo { letter-spacing:
   .logo { font-size: 1.15rem; }
   .head-in { gap: 0.6rem 0.75rem; padding-top: 0.6rem; padding-bottom: 0.7rem; }
   .theme-bar-in { height: 44px; }
-  .store-hero-in { padding: 1.1rem 0 1.5rem; gap: 1.4rem; }
   .hero-sub { font-size: 1rem; }
   .hero-meta { display: none; }
-  .hero-stats b { font-size: 1.35rem; }
-  .shop-tile { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem; padding: 0.7rem 0.75rem; border-radius: 14px; }
-  .shop-ic { width: 32px; height: 32px; border-radius: 10px; }
-  .shop-ic svg { width: 18px; height: 18px; }
-  .shop-tile b { font-size: 0.9rem; flex: 1; min-width: 0; }
-  .shop-tile > span:last-child { flex-basis: 100%; font-size: 0.78rem; }
   .feature-banner { padding: 1.2rem 1.25rem; }
   .store-row { margin-top: 2.25rem; }
 }
@@ -597,10 +531,6 @@ h1, h2, .h3, .store-row-title, .feature-title, .hero-h1, .logo { letter-spacing:
 
 /* Shopping refresh: no extra requests or entrance delay. */
 :root { --ce-highlight: var(--brand); }
-:is(.store-hero) {
-  background-image: radial-gradient(ellipse at 92% 8%,color-mix(in srgb,var(--ce-highlight) 12%,transparent),transparent 58%),
-    repeating-radial-gradient(ellipse 400px 320px at 105% 8%,transparent 0 22px,color-mix(in srgb,var(--ce-highlight) 7%,transparent) 23px,transparent 24px 31px);
-}
 :is(.set-card) {
   border-radius: 15px !important;
   box-shadow: 0 2px 3px rgb(0 0 0 / .03),0 7px 20px -15px rgb(0 0 0 / .23) !important;
@@ -687,3 +617,172 @@ h1, h2, .h3, .store-row-title, .feature-title, .hero-h1, .logo { letter-spacing:
   .price-table td:nth-child(5) { grid-area: 1 / 4 / 3 / 5; }
   .price-table .pbtn { width: 100%; padding-inline: 0.2rem; font-size: 0.8rem; letter-spacing: -0.01em; }
 }
+
+/* show:start (owner, 2026-12-25: "one massive screen, and it filled up the entire screen … much better scroll animations … more dynamic"; "more
+   graphics … not one solid colour"). DECISIONS.md, "The full-screen hero". CSS only, no script: the hero's lit stage and its hand of products,
+   the scroll-driven motion, and the light and depth every page shares. Motion moves things and never hides them (no opacity 0), so a crawler,
+   an old browser and a reduced-motion visitor all see the finished page. Delete the block to undo it. */
+:root {
+  --show-1: 255 176 32;
+  --show-2: 96 168 255;
+  --show-3: 255 140 80;
+  --show-edge: 255 255 255;
+  --show-lift: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 16px 30px -24px rgb(24 30 60 / 0.4);
+  --show-b1: 255 170 60;
+  --show-b2: 235 104 24;
+  --show-bi: 26 13 5;
+  --show-stud: 255 190 48;
+  --show-shade: 176 100 8;
+  --show-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-color-scheme: dark) {
+:root {
+  --show-stud: 214 142 40;
+  --show-shade: 10 6 2;
+  --show-1: 196 118 14;
+  --show-2: 30 88 210;
+  --show-3: 190 82 30;
+  --show-edge: 255 255 255;
+  --show-lift: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 18px 34px -26px rgb(0 0 0 / 0.9);
+}
+}
+
+/* 1. The stage. */
+.hero-full { view-timeline: --hero block; display: flex; flex-direction: column; min-height: calc(100svh - 7.5rem); background: none !important; border: 0; }
+.show-stage { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 7rem calc(100% - 9rem), transparent); mask-image: linear-gradient(transparent, #000 7rem calc(100% - 9rem), transparent); }
+.show-beam { position: absolute; inset: 0;
+  background:
+    radial-gradient(46% 58% at 50% 62%, rgb(var(--show-1) / 0.34), transparent 72%),
+    radial-gradient(42% 60% at 10% 24%, rgb(var(--show-2) / 0.42), transparent 72%),
+    radial-gradient(40% 56% at 92% 30%, rgb(var(--show-3) / 0.32), transparent 72%),
+    radial-gradient(70% 40% at 50% 20%, color-mix(in srgb, var(--bg) 62%, transparent), transparent 78%); }
+/* The baseplate: a studded building plate lying under the sets, every stud lit from above. */
+.show-table { position: absolute; left: 50%; bottom: -14%; width: 180vw; height: 105%; margin-left: -90vw; transform-origin: 50% 100%; transform: perspective(1100px) rotateX(56deg);
+  background:
+    radial-gradient(circle at 45% 40%, rgb(255 255 255 / 0.7), transparent 24%) 0 0 / 84px 84px,
+    radial-gradient(circle at 50% 50%, rgb(var(--show-stud)) 0 29%, rgb(var(--show-shade) / 0.42) 31%, transparent 43%) 0 0 / 84px 84px,
+    linear-gradient(rgb(var(--show-1) / 0.7), rgb(var(--show-3) / 0.5));
+  -webkit-mask-image: radial-gradient(40% 44% at 50% 56%, #000 34%, transparent); mask-image: radial-gradient(40% 44% at 50% 56%, #000 34%, transparent); }
+
+/* The words: centred on the stage. */
+.hero-full { position: relative; width: 100%; }
+.hero-full .hero-in { position: relative; display: flex; flex-direction: column; width: 100%; }
+.hero-full .hero-h1 { font-family: var(--round); letter-spacing: -0.03em; }
+.hero-full .way { display: flex; align-items: center; font-weight: 600; color: var(--ink); transition: background-color 0.16s ease; }
+.hero-full .way-icon { display: grid; place-items: center; flex: none; }
+.hero-full .hero-in { padding-inline: 1rem; align-items: center; text-align: center; padding-top: clamp(1.5rem, 4svh, 3.5rem) !important; padding-bottom: clamp(1.25rem, 3svh, 2.5rem) !important; z-index: 5; }
+.hero-full .hero-in:has([aria-expanded="true"]) { z-index: 30; }
+.hero-full .hero-h1 { font-weight: 750 !important; font-size: clamp(2.35rem, 6.2vw, 5rem) !important; line-height: 1 !important; max-width: 17ch; text-wrap: balance; }
+.hero-full .hero-h1.hero-h1-long { font-size: clamp(2rem, 4.4vw, 3.6rem) !important; max-width: 24ch; }
+.hero-full .hero-sub { margin-top: 1rem; }
+.hero-full .hero-search { width: 100%; max-width: 42rem; margin-inline: auto; margin-top: 1.5rem; }
+.hero-full .hero-meta { justify-content: center; border-top: 0; padding-top: 0; margin-top: 1rem; }
+.hero-full :is(.hero-markets, .hero-regions) { margin-top: 1rem; justify-content: center; }
+.hero-full .hero-pill { margin-bottom: 0.875rem; }
+
+.hero-full .hero-pill { font-size: 0.875rem !important; font-weight: 500; letter-spacing: 0 !important; text-transform: none !important; }
+.hero-pill-dot, .hero-full .hero-meta > span[aria-hidden] { display: none; }
+/* The page's column is narrower than the window: the light runs to the window's edges, cut there by <body>. */
+.hero-full { overflow: visible !important; }
+.hero-full .show-stage { left: calc(50% - 50vw); right: calc(50% - 50vw); }
+html, body { overflow-x: clip; }
+
+/* 2. The hand: five real products, each on its own lit card. --i runs -2..2 from the left, --a is its distance from the middle. */
+.show-hand { --w: clamp(150px, min(17vw, 28svh), 250px); position: relative; z-index: 10; flex: none; width: 100%; height: calc(var(--w) * 1.5); margin: auto 0; padding: 0; list-style: none; perspective: 1500px; perspective-origin: 50% 20%; }
+.show-hand > li { position: absolute; left: 50%; top: 0; width: var(--w); margin-left: calc(var(--w) / -2); z-index: calc(5 - var(--a)); transform-origin: 50% 130%;
+  transform: translate3d(calc(var(--i) * var(--w) * 0.7), calc(var(--a) * var(--a) * var(--w) * 0.05), calc(var(--a) * -70px)) rotateY(calc(var(--i) * -13deg)) rotateZ(calc(var(--i) * 5deg)); }
+.show-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 1.125rem; color: #14161c; background: radial-gradient(90% 60% at 50% 24%, #fff 30%, #eef1f7 72%, #d9deea);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5) inset, 0 2px 3px rgb(0 0 0 / 0.4), 0 22px 30px -12px rgb(0 0 0 / 0.55), 0 60px 70px -30px rgb(0 0 0 / 0.7);
+  transition: translate 0.45s var(--show-ease), scale 0.45s var(--show-ease); }
+.show-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 0 9% 4%; mix-blend-mode: multiply; }
+.show-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(112deg, transparent 32%, rgb(255 255 255 / 0.75) 47%, rgb(255 255 255 / 0.12) 55%, transparent 66%) 30% 0 / 260% 100% no-repeat; }
+/* The price heads the card, so it is on the first screen even where the hand runs past the fold. */
+.show-name { position: relative; z-index: 1; display: block; margin-bottom: 0.75rem; padding: 0 0.75rem; font-size: 0.8125rem; font-weight: 600; line-height: 1.25; height: 2.5em; overflow: hidden; text-align: center; }
+.show-price { position: relative; z-index: 1; order: -1; display: block; padding: 0.75rem 0.75rem 0.25rem; text-align: center; font-family: var(--round); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.show-card:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
+
+.show-save { position: absolute; z-index: 1; left: 0.625rem; bottom: 4.1rem; padding: 0.15rem 0.5rem; border-radius: 999px; background: #0f7a3a; color: #fff; font-size: 0.6875rem; font-weight: 700; }
+/* The words in the headline that carry the colour. */
+.show-ink { background: linear-gradient(100deg, #c2410c, #b45309 55%, #1d4ed8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-color-scheme: dark) {
+:root .show-ink { background-image: linear-gradient(100deg, #ffb46b, #ffd76a 60%, #8fbaff); }
+}
+.hero-full .hero-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.875rem; border-radius: 999px; color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent) inset; }
+.hero-full .hero-sub { max-width: 46rem; color: var(--soft); font-size: 1.0625rem; line-height: 1.65; }
+.hero-full .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.875rem; font-size: 0.875rem; color: var(--soft); }
+
+/* 3. The ways in: a glass bar over the foot of the hand. */
+.hero-full .ways { position: relative; z-index: 20; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem; width: min(100% - 2rem, 58rem); max-width: none; margin: -1.5rem auto 1.5rem; padding: 0.375rem; border-radius: 1.25rem; overflow: visible; contain: none; list-style: none;
+  background: color-mix(in srgb, var(--card) 70%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent), 0 1px 0 rgb(var(--show-edge) / 0.14) inset, 0 24px 44px -22px rgb(0 0 0 / 0.6); }
+.hero-full .ways .way { min-width: 0; min-height: 3.5rem !important; justify-content: center !important; gap: 0.5rem !important; padding: 0.5rem !important; border: 0 !important; border-radius: 0.95rem !important; background: transparent !important; box-shadow: none !important; font-size: 0.8125rem; line-height: 1.15; white-space: normal; }
+.hero-full .way { text-decoration: none; }
+.hero-full .way b { display: block; font-weight: 700; }
+.hero-full .way-line { display: block; font-size: 0.72rem; font-weight: 500; color: var(--soft); }
+@media (max-width: 1023.98px) { .hero-full .way-line { display: none; } }
+.hero-full .ways .way:hover, .hero-full .ways .way:focus-visible { background: color-mix(in srgb, var(--ink) 8%, transparent) !important; }
+.hero-full .ways .way-icon { width: 1.75rem; height: 1.75rem; background: none; box-shadow: none; color: var(--brand); }
+.hero-full > :is(p, a):last-child { position: relative; z-index: 20; margin: -0.5rem auto 1rem; }
+@media (max-width: 1023.98px) {
+  .hero-full .ways { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 639.98px) {
+  .hero-full .hero-meta { display: none; }
+  .hero-full .hero-pill { font-size: 0.75rem !important; white-space: nowrap; }
+  .hero-full { min-height: calc(100svh - 7.5rem - 4.5rem); }
+  .hero-full .hero-in { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+  .hero-full .hero-search { margin-top: 1.125rem; }
+  .show-hand { --w: 44vw; height: calc(var(--w) * 1.62); }
+  .show-hand > li { transform: translate3d(calc(var(--i) * var(--w) * 0.56), calc(var(--a) * var(--a) * var(--w) * 0.05), calc(var(--a) * -60px)) rotateY(calc(var(--i) * -14deg)) rotateZ(calc(var(--i) * 6deg)); }
+  .hero-full .ways { margin-top: 0.25rem; }
+  .hero-full .ways .way { flex-direction: column !important; gap: 0.125rem !important; font-size: 0.75rem; text-align: center !important; }
+  .hero-full .ways .way-icon { width: 1.375rem; height: 1.375rem; }
+}
+/* A short laptop keeps the headline, the search and the products on one screen. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .hero-full .hero-in { padding-top: 1.5rem !important; padding-bottom: 1.25rem !important; }
+  .hero-full .hero-h1, .hero-full .hero-h1.hero-h1-long { font-size: 3.1rem !important; }
+  .hero-full .hero-search { margin-top: 1rem; }
+  .hero-full .hero-meta { margin-top: 0.75rem; }
+}
+
+/* 4. Every page: a soft light at the top, panels with an edge that catches it. */
+body { background-image: radial-gradient(56% 100% at 50% 0%, rgb(var(--show-1) / 0.13), transparent 72%), radial-gradient(46% 90% at 94% 0%, rgb(var(--show-3) / 0.24), transparent 70%), radial-gradient(42% 80% at 3% 6%, rgb(var(--show-2) / 0.28), transparent 72%); background-repeat: no-repeat; background-size: 100% 52rem; }
+.table-wrap, .set-photo { background-image: linear-gradient(180deg, rgb(var(--show-edge) / 0.04), transparent 42%); box-shadow: var(--show-lift) !important; border-radius: 16px; }
+.set-card { background-image: linear-gradient(180deg, rgb(var(--show-edge) / 0.05), transparent 40%); border-radius: 18px; box-shadow: var(--show-lift); }
+
+/* 5. Motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* The deal: each product slides up from the table into the hand, the middle one first. */
+  .show-card { animation: show-deal 0.9s calc(var(--a) * 90ms + 60ms) var(--show-ease) backwards; }
+  @media (hover: hover) and (pointer: fine) {
+    .show-card:hover { translate: 0 -6%; scale: 1.05; }
+    .show-hand > li:hover { z-index: 9; }
+    .set-card { transition: translate 0.35s var(--show-ease), border-color 0.16s ease, background-color 0.16s ease; }
+    .set-card:hover { translate: 0 -6px; }
+  }
+  @supports (animation-timeline: view()) {
+    /* The first screen, tied to the hero's own way out of the window: the hand opens and rises, the words sink behind it, the light swells. */
+    .show-hand > li { animation: show-open linear both; animation-timeline: --hero; animation-range: exit-crossing 0% exit-crossing 90%; }
+    .show-table { animation: show-plate linear both; animation-timeline: --hero; animation-range: exit-crossing 0% exit-crossing 100%; }
+    .show-card::after { animation: show-sheen linear both; animation-timeline: --hero; animation-range: exit-crossing 0% exit-crossing 90%; }
+    .hero-full .hero-in { animation: show-words linear both !important; animation-timeline: --hero !important; animation-range: exit-crossing 0% exit-crossing 90% !important; }
+
+    /* Below it: a heading slides in, products are dealt up from the page one after another. A grid's items follow their own way in;
+       a sideways row's follow the section's, because inside a scroller "in view" means the scroller. */
+    .home-flow section:not(.hero) { view-timeline: --sec block; }
+    .store-row-title { animation: show-slide linear both; animation-timeline: --sec; animation-range: cover 0 cover 18rem; }
+    .set-card { transform-origin: 50% 100%; animation: show-tile linear both; animation-timeline: view(); animation-range: entry 0 entry 15rem; }
+    .set-card:nth-child(2n), li:nth-child(2n) > .set-card { animation-range: entry 2rem entry 18rem; }
+    .set-strip .set-card { animation: none; }
+  }
+}
+@keyframes show-deal { from { transform: translateY(70%) rotate(calc(var(--i, 0) * -9deg)); } }
+@keyframes show-open { to { transform: translate3d(calc(var(--i) * var(--w) * 1.08), calc(var(--w) * -0.08 + var(--a) * var(--w) * 0.03), calc(var(--a) * 30px)) rotateY(calc(var(--i) * 9deg)) rotateZ(calc(var(--i) * 2deg)); } }
+@keyframes show-sheen { from { background-position: 100% 0; } to { background-position: -30% 0; } }
+@keyframes show-words { to { transform: translateY(7svh) scale(0.95); } }
+@keyframes show-slide { from { transform: translateX(1.25rem); } }
+@keyframes show-tile { from { transform: perspective(900px) translateY(3.25rem) rotateX(-20deg) scale(0.94); } }
+@keyframes show-rise { from { transform: translateY(4rem) scale(0.95); } }
+@keyframes show-plate { to { background-position: 0 252px, 0 252px, 0 0; } }
+/* show:end */

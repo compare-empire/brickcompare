@@ -1,52 +1,54 @@
 // The shop-window pieces (owner, 2026-11-28: "follow tcgplayer style"; TCG Prices' home/Store.tsx): a banner hero, wide feature
 // banners and rows of products, each with a kicker, a title and "See all". Server components, links only.
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { SetView } from "@/lib/data";
 import { SetCard } from "@/components/SetCard";
 import { photoAt } from "@/lib/images";
 import { money, regionPath } from "@/lib/regions";
-import { themeColor } from "@/lib/themes";
 
-export function StoreHero({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
+/**
+ * The home page's hero: ONE FULL SCREEN (owner, 2026-12-25: "just one massive screen, and it filled up the entire screen";
+ * DECISIONS.md). The words and the search on a lit stage, `hand` (real sets, HeroHand) on a studded baseplate under them, `ways` as a
+ * glass bar over its foot. The light and the motion are globals.css `show:start`.
+ */
+export function StoreHero({ children, hand, ways }: { children: ReactNode; hand?: ReactNode; ways?: ReactNode }) {
   return (
-    <section className="store-hero">
-      <div className="store-hero-in">
-        <div className="store-hero-copy">{children}</div>
-        {aside ? <div className="store-hero-aside">{aside}</div> : null}
+    <section className="hero-full">
+      <div className="show-stage" aria-hidden="true">
+        <div className="show-beam" />
+        <div className="show-table" />
       </div>
+      <div className="hero-in">{children}</div>
+      {hand}
+      {ways}
     </section>
   );
 }
 
-export function Showcase({ items }: { items: SetView[] }) {
-  const three = items.filter((v) => v.image).slice(0, 3);
-  if (three.length < 3) return null;
+/** Today's biggest drops under RRP (else the most stocked sets), fanned in 3D on lit cards. A click opens the quick view, like every set card. */
+export function HeroHand({ items }: { items: SetView[] }) {
+  const ready = items.filter((v) => v.image && v.best);
+  const shown = ready.slice(0, ready.length >= 5 ? 5 : ready.length >= 3 ? 3 : 0);
+  if (!shown.length) return null;
+  const mid = (shown.length - 1) / 2;
+  // The first set, the biggest drop, stands in the middle; the rest go out to its sides.
+  const seats = shown.map((_, i) => (i % 2 ? -1 : 1) * Math.ceil(i / 2) + mid);
+  const seated = shown.map((_, n) => shown[seats.indexOf(n)]);
   return (
-    <ul className="showcase" aria-label="Popular sets today">
-      {three.map((v, i) => (
-        <li key={v.set.n} className={`showcase-item showcase-${i}`}>
-          <a className="showcase-link" href={v.region === "US" ? `/set/${v.slug}` : `/${v.region.toLowerCase()}/set/${v.slug}`}>
-            <span className="showcase-plate">
-              <img src={photoAt(v.image!, "tile")} alt="" width={200} height={200} loading="eager" decoding="async" />
-            </span>
-            <span className="showcase-cap">
-              <span className="showcase-name">{v.set.name}</span>
-              <span className="showcase-price">
-                <span className="showcase-from">from </span>
-                {fmt(v)}
-              </span>
-            </span>
+    <ul role="list" className="show-hand" aria-label="Popular sets today">
+      {seated.map((v, n) => (
+        <li key={v.set.n} style={{ "--i": n - mid, "--a": Math.abs(n - mid) } as CSSProperties}>
+          <a className="set-link show-card" href={regionPath(v.region, `/set/${v.slug}`)} data-qv={v.set.n} data-m={v.region}>
+            <img src={photoAt(v.image!, "tile")} alt={v.set.name} width={240} height={240} loading="eager" decoding="async" />
+            {v.vsRrp != null && v.vsRrp >= 5 ? <span className="show-save">{v.vsRrp}% under RRP</span> : null}
+            <span className="show-name">{v.set.name}</span>
+            <span className="show-price">{money(v.best, v.region)}</span>
           </a>
         </li>
       ))}
     </ul>
   );
 }
-
-const fmt = (v: SetView) => {
-  const sym = { US: "US$", AU: "A$", UK: "£", CA: "C$", EU: "€", SG: "S$" }[v.region];
-  return v.best ? `${sym}${(v.best / 100).toFixed(2)}` : "—";
-};
 
 export function FeatureBanner({ href, kicker, title, line, cta, images, tone }: { href: string; kicker: string; title: string; line: string; cta: string; images: string[]; tone: "red" | "blue" | "yellow" | "green" | "ink" | "peach" }) {
   return (
@@ -98,58 +100,21 @@ export function Row({ id, kicker, title, href, linkLabel = "See all", items }: {
   );
 }
 
-/**
- * The hero's one product (owner, 2026-11-30: "make it significantly better"; the shop-shelf redesign): today's biggest drop
- * under RRP, photo first, with its price, RRP and store count. A click opens the quick view, like every set card.
- */
-export function HeroDeal({ v }: { v: SetView }) {
+/** Six ways in, the glass bar at the hero's foot: an icon, a name and one plain line. */
+export function ShopTiles({ tiles }: { tiles: { href: string; title: string; line: string; icon: string }[] }) {
   return (
-    <a className="set-link hero-deal" href={regionPath(v.region, `/set/${v.slug}`)} data-qv={v.set.n} data-m={v.region} aria-label={`${v.set.name}: quick view`}>
-      <span className="hero-deal-plate">
-        {v.image ? <img src={photoAt(v.image, "page")} alt="" width={480} height={330} loading="eager" decoding="async" /> : <span className="noimg">{v.set.n}</span>}
-        <span className="hero-deal-flags">
-          {v.retiringSoon ? <span className="flag flag-retiring">Retiring soon</span> : null}
-          <span className="flag flag-rank">Today&apos;s biggest drop</span>
-        </span>
-      </span>
-      <span className="hero-deal-body">
-        <span className="set-meta">
-          <span className="theme-dot" style={{ background: themeColor(v.set.theme) }} aria-hidden="true" />
-          {v.set.theme} · {v.set.n} · {v.set.pieces.toLocaleString("en-US")} pcs
-        </span>
-        <span className="hero-deal-name">{v.set.name}</span>
-        <span className="hero-deal-row">
-          <span className="hero-deal-price">
-            <span className="price">{money(v.best, v.region)}</span>
-            {v.vsRrp != null && v.vsRrp >= 5 ? <span className="badge save">-{v.vsRrp}%</span> : null}
-            {v.rrp ? (
-              <span className="set-sub">
-                RRP <s>{money(v.rrp, v.region)}</s>
-              </span>
-            ) : null}
-          </span>
-          <span className="hero-deal-cta">
-            Compare {v.inStockStores} store{v.inStockStores === 1 ? "" : "s"} <span aria-hidden="true">→</span>
-          </span>
-        </span>
-      </span>
-    </a>
-  );
-}
-
-/** Six ways in, each one tile: an icon, a name and one plain line. */
-export function ShopTiles({ tiles }: { tiles: { href: string; title: string; line: string; tone: string; icon: string }[] }) {
-  return (
-    <nav className="shop-tiles" aria-label="Shop by">
+    <nav className="ways" aria-label="Shop by">
       {tiles.map((t) => (
-        <a key={t.href} href={t.href} className={`shop-tile shop-${t.tone}`}>
-          <span className="shop-ic" aria-hidden="true">
+        <a key={t.href} href={t.href} className="way">
+          <span className="way-icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d={t.icon} />
             </svg>
           </span>
-          <b>{t.title}</b>
-          <span>{t.line}</span>
+          <span>
+            <b>{t.title}</b>
+            <span className="way-line">{t.line}</span>
+          </span>
         </a>
       ))}
     </nav>
