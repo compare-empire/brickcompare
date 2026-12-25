@@ -9,6 +9,8 @@ test("sale phases follow the weekend, then the calendar", () => {
   assert.equal(salePhase(SALE.end), "christmas");
   assert.equal(salePhase(Date.parse("2026-12-20T12:00:00Z")), "lastOrders");
   assert.equal(salePhase(Date.parse("2026-12-28T12:00:00Z")), "afterChristmas");
+  assert.equal(salePhase(Date.parse("2026-12-24T12:00:00Z")), "afterChristmas");
+  assert.equal(salePhase(Date.parse("2026-12-23T12:00:00Z")), "lastOrders");
   assert.equal(salePhase(Date.parse("2027-01-03T12:00:00Z")), "newYear");
   assert.equal(salePhase(Date.parse("2027-03-03T12:00:00Z")), "everyday");
 });

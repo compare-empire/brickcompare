@@ -19,7 +19,7 @@ export const SALE_LABEL: Record<SalePhase, string> = {
   cyberMonday: "Cyber Monday",
   christmas: "Christmas",
   lastOrders: "Last orders",
-  afterChristmas: "After Christmas",
+  afterChristmas: "Boxing Day sales",
   newYear: "New Year",
   everyday: "Deals",
 };
@@ -30,7 +30,8 @@ export function salePhase(now: number): SalePhase {
   const d = new Date(now - 5 * 3600 * 1000);
   const m = d.getUTCMonth() + 1;
   const day = d.getUTCDate();
-  if (m === 12 && day >= 26) return "afterChristmas";
+  // Boxing Day sales take over from Christmas Eve (owner, 2026-12-23 and 25 Dec: "leverage as much boxing day promotions as possible").
+  if (m === 12 && day >= 24) return "afterChristmas";
   if (m === 12 && day >= 14) return "lastOrders";
   if (m === 12 || (m === 11 && day === 30)) return "christmas";
   if (m === 1 && day <= 7) return "newYear";
@@ -50,7 +51,7 @@ export function saleWords(phase: SalePhase, deals: number, where: string): strin
     case "lastOrders":
       return `Order soon for Christmas: ${n}`;
     case "afterChristmas":
-      return `Gift cards to spend? ${n}`;
+      return `Boxing Day sales: ${n}`;
     case "newYear":
       return `New year, new sets: ${n}`;
     default:
