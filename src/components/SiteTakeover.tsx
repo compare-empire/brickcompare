@@ -3,7 +3,7 @@ import { POPUPS_ON } from "@/lib/traffic-gate";
 // BrickCompare's takeover pop-up (owner, 2026-12-16: "apply the optimal recommendation to all our other sites too", "All sites
 // should have popups", by the programmes each site has: here eBay; never Amazon in a pop-up, Amazon's Operating Agreement). The
 // rules are lib/takeover-kit.ts, shared with the other sites. It replaces the corner card (PromoPop) while it runs, so a visitor
-// never gets both. No members' Premium here, so no Premium gate.
+// never gets both. Premium members never see it (NoPopupsForPremium, layout.tsx).
 //   • Tiles: /api/takeover/<market> (the market's biggest deals under RRP, then retiring-soon sets, with photos), each a tagged eBay
 //     Buy It Now search for that set (EPN customid brick-<market>-takeover-<set>); no eBay price claimed. Singapore has no eBay.
 import { usePathname } from "next/navigation";

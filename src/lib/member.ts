@@ -56,7 +56,7 @@ export function codeFromHash(hash: string): string | null {
 export async function signInWithCode(code: string): Promise<{ ok: true; m: Member } | { ok: false; message: string }> {
   const { j } = await call("/api/sister-premium/sign-in", { method: "link", code });
   if (!j.token) return { ok: false, message: j.error || "That link didn't work. Ask for a new one." };
-  const m = { t: j.token, who: j.who ?? "", checkedAt: Date.now() };
+  const m = { t: j.token, who: j.who ?? "", checkedAt: 0 }; // 0: Premium is asked at once (lib/premium-member.ts keeps the same record)
   writeMember(m);
   return { ok: true, m };
 }

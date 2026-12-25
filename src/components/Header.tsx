@@ -8,6 +8,7 @@ import { REGION, type Region } from "@/lib/regions";
 import { BAR_THEMES, themeSlug } from "@/lib/themes";
 import { Logo } from "./Logo";
 import { DealStrip } from "./Promos";
+import { HeaderPremium } from "./premium/HeaderPremium";
 import { SaleBar } from "./SaleBar";
 import { regionOfPath, RegionSwitch } from "./RegionNav";
 
@@ -48,6 +49,7 @@ export function Header({ retiring, deals }: { retiring: Record<Region, number>; 
           </form>
           <div className="head-tools">
             <RegionSwitch />
+            <HeaderPremium />
             <a href="/collection" className="head-link">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                 <rect x="3" y="9" width="18" height="11" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />

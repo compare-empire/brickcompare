@@ -1,5 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePremium } from "@/components/premium/usePremium";
+import { TIER_NAME } from "@/lib/plans";
+import { untilLine } from "@/lib/premium-member";
 import { codeFromHash, emailSignInLink, readMember, signInWithCode, writeMember, type Member } from "@/lib/member";
 
 export function useMember(): Member | null | undefined {
@@ -17,6 +20,17 @@ export function useMember(): Member | null | undefined {
   return m;
 }
 
+const NEXT_KEY = "bc:next";
+/** Where the person was going when they asked to sign in: read once. */
+function takeNext(): string {
+  try {
+    const n = localStorage.getItem(NEXT_KEY);
+    localStorage.removeItem(NEXT_KEY);
+    if (n && /^\/[a-z]/.test(n)) return n;
+  } catch {}
+  return "/collection";
+}
+
 export function SignInForm({ compact }: { compact?: boolean }) {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
@@ -27,6 +41,12 @@ export function SignInForm({ compact }: { compact?: boolean }) {
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);
+        // A press on a plan while signed out comes here with ?next=, and goes back to that plan after the emailed link.
+        try {
+          const next = new URLSearchParams(location.search).get("next");
+          if (next && /^\/[a-z]/.test(next)) localStorage.setItem(NEXT_KEY, next);
+          else localStorage.removeItem(NEXT_KEY);
+        } catch {}
         const r = await emailSignInLink(email.trim());
         setBusy(false);
         setMsg({ ok: r.ok, text: r.message });
@@ -46,6 +66,8 @@ export function SignInForm({ compact }: { compact?: boolean }) {
 
 export function AccountPanel() {
   const m = useMember();
+  const plan = usePremium();
+  const member = plan.status === "member" ? plan.info : null;
   if (m === undefined) return <div aria-busy="true" style={{ minHeight: "12rem" }} />;
   if (!m)
     return (
@@ -59,6 +81,9 @@ export function AccountPanel() {
     <div className="card pad">
       <h1>My account</h1>
       <p className="muted">{m.who ? `Signed in as ${m.who}` : "Signed in"}</p>
+      <p>
+        {member ? `You have ${TIER_NAME[member.level ?? "silver"]}${member.until ? ` until ${untilLine(member.until)}` : ""}.` : "You're on Bronze, the free plan."} <a href="/premium">{member ? "Your tools and billing" : "See the plans"}</a>
+      </p>
       <ul className="stack">
         <li>
           <a className="btn" href="/collection">
@@ -100,12 +125,12 @@ export function VerifyLink() {
       if (r.ok) {
         set("ok");
         window.dispatchEvent(new Event("brick-member"));
-        setTimeout(() => location.replace("/collection"), 800);
+        setTimeout(() => location.replace(takeNext()), 800);
       } else {
         set("err");
         setMsg(r.message);
       }
     });
   }, []);
-  return <p className={state === "err" ? "err" : undefined}>{state === "working" ? "Signing you in…" : state === "ok" ? "Signed in. Taking you to your collection…" : msg}</p>;
+  return <p className={state === "err" ? "err" : undefined}>{state === "working" ? "Signing you in…" : state === "ok" ? "Signed in. One moment…" : msg}</p>;
 }

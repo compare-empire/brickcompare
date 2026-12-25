@@ -5,14 +5,14 @@
 const CDN = "public, s-maxage=21600, stale-while-revalidate=86400";
 const R = ":region(au|uk|ca|eu|sg)";
 const PAGES = ["/", "/set/:slug", "/retiring-soon", "/deals", "/themes", "/themes/:theme", "/minifigures", "/minifig/:id", "/search", "/stats", "/years", "/years/:year", "/price/:band", "/sitemap.xml"];
-const CDN_PAGES = ["/api/quick/:region/:n", "/guides", "/guides/:slug", ...PAGES, ...PAGES.filter((p) => p !== "/sitemap.xml").map((p) => `/${R}${p === "/" ? "" : p}`)];
+const CDN_PAGES = ["/api/quick/:region/:n", "/guides", "/guides/:slug", "/premium/:tool", ...PAGES, ...PAGES.filter((p) => p !== "/sitemap.xml").map((p) => `/${R}${p === "/" ? "" : p}`)];
 
 module.exports = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: { unoptimized: true },
   experimental: {
-    outputFileTracingIncludes: { "/**": ["./data/catalog/*.json", "./data/prices/*.json", "./data/history/**/*.json", "./data/meta.json", "./data/amazon/*.json", "./data/amazon-live/*.json"] },
+    outputFileTracingIncludes: { "/**": ["./data/catalog/*.json", "./data/prices/*.json", "./data/history/**/*.json", "./data/meta.json", "./public/gold/*.json", "./data/amazon/*.json", "./data/amazon-live/*.json"] },
     outputFileTracingExcludes: { "/**": ["./data/cache/**", "./data/lego/**"] },
   },
   async redirects() {
@@ -25,7 +25,7 @@ module.exports = {
       { source: "/:path((?!api/).+)", has: [{ type: "host", value: "brickcompare.vercel.app" }], destination: "https://brickcompare.app/:path", permanent: true },
       { source: "/us/:path*", destination: "/:path*", permanent: true }, { source: "/us", destination: "/", permanent: true },
       // Pages that exist once, asked for with a market in front (our own country links sent people to /uk/guides until 2026-12-22).
-      { source: `/${R}/:page(guides|shortlist|our-sites|list-your-store|contact|about|methodology|collection|watches|account|disclosure|privacy|terms)/:rest*`, destination: "/:page/:rest*", permanent: true },
+      { source: `/${R}/:page(guides|shortlist|our-sites|list-your-store|contact|about|methodology|collection|watches|account|premium|disclosure|privacy|terms)/:rest*`, destination: "/:page/:rest*", permanent: true },
       // AI readers ask for the long version of llms.txt by name.
       { source: "/llms-full.txt", destination: "/llms.txt", permanent: true },
       // The link picture until 2026-12-23: apps that kept its address get the new one.

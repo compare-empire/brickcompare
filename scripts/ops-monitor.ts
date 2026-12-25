@@ -29,6 +29,9 @@ async function main() {
     const rrp = v.filter((x) => x.rrp).length;
     add(`${r} set coverage`, two >= f.two && rrp >= f.rrp, `${two} sets with 2+ stores in stock (floor ${f.two}), ${rrp} with LEGO's RRP (floor ${f.rrp})`);
   }
+  // The Gold and Diamond tools' files (lib/gold-file.ts, 2026-12-25): people pay for them, so files that stopped being written are RED.
+  const gold = existsSync("public/gold/gold-US.json") ? JSON.parse(readFileSync("public/gold/gold-US.json", "utf8")) : null;
+  add("Premium tool files", hours(gold?.through) <= 72, `US ${gold?.rows?.length ?? 0} rows, ${gold?.through ?? "never written"}`);
   // Amazon.com ASINs (owner, 2026-11-29). "off" (no keys yet) and "refused" (Amazon has not opened the store's API access yet) are
   // shown, not RED: the row keeps its search link. A pass that has not run for 36 hours is RED.
   const amz = existsSync("data/amazon/status-us.json") ? JSON.parse(readFileSync("data/amazon/status-us.json", "utf8")) : null;
