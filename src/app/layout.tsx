@@ -13,6 +13,10 @@ import { PHOTO_RETRY } from "@/lib/images";
 import { SHARE_IMAGE } from "@/lib/seo";
 import localFont from "next/font/local";
 import "./globals.css";
+import "@/components/plans/plans.css";
+import "@/components/plans/member.css";
+import "@/components/premium/header-premium.css";
+import { NoPopupsForPremium } from "@/components/premium/NoPopupsForPremium";
 import { AdSeenTracker } from "@/components/AdSeenTracker";
 
 // Fonts (2026-12-22, the family's way since 18 Nov): the latin files of the same two variable fonts, bundled through next/font (OFL,
@@ -71,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="/list-your-store">List your store</a>
               <a href="/shortlist">My shortlist</a>
               <a href="/our-sites">Our other sites</a>
+              <a href="/premium">Premium</a>
               <a href="/account">Sign in</a>
             </nav>
             <p className="kid-note">Under 18? Ask a parent or guardian before you buy anything online. We never sell anything ourselves: every price is a real store&rsquo;s.</p>
@@ -83,9 +88,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </footer>
         <BottomNav />
         <QuickView />
-        <PromoPop />
-        {/* The takeover pop-up (owner, 2026-12-16): eBay only, browser only (SiteTakeover.tsx, lib/takeover-kit.ts). */}
-        <SiteTakeover />
+        <NoPopupsForPremium>
+          <PromoPop />
+          {/* The takeover pop-up (owner, 2026-12-16): eBay only, browser only (SiteTakeover.tsx, lib/takeover-kit.ts). */}
+          <SiteTakeover />
+        </NoPopupsForPremium>
         <BuyClickTracker />
         <VercelPageViews />
         <AdSeenTracker />
