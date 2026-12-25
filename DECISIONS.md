@@ -491,3 +491,11 @@ and six ways in. The day's counts are one line under the search. Shelves, themes
 
 All of the look is one block at the end of `globals.css` (`show:start` to `show:end`): delete it and the hero's use to undo. Motion is
 CSS scroll timelines only: transforms, nothing fades in or hides, no script, and all of it is off for reduced motion.
+
+## 2026-12-25: The sitemap offers fewer, better pages with true dates (owner: "completely redesign the way we get SEO"; "make sure we redesign the other sites too")
+
+- **Pages for shops, partners and lawyers are not offered** (contact, creators, widgets, embed, advertise, list your store, legal), nor the Black
+  Friday and Cyber Monday pages outside 1 October to 7 December. They stay live, linked and allowed. One list: `lib/sitemap-rules.ts`,
+  `tests/sitemap-rules.test.ts`.
+- **A set page carries the day its lowest price in that country last moved** (`lastMoved`); it had no date, so Google could not tell a
+  changed page from an old one. Every other page still carries none.
