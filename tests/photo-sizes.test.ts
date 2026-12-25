@@ -77,7 +77,8 @@ test("no page draws a photo at the size it was uploaded", () => {
   let drawn = 0;
   for (const file of files("src").filter((f) => f.endsWith(".tsx"))) {
     // The takeover is the same file on every site: its tiles come from /api/takeover, already cut.
-    if (file.endsWith("TakeoverKit.tsx")) continue;
+    // So are the plan page and the Premium tools: their photos come from public/gold, cut by lib/gold-source.ts.
+    if (file.endsWith("TakeoverKit.tsx") || file.includes("components/plans/")) continue;
     for (const [img] of readFileSync(file, "utf8").matchAll(/<img\b[^>]*>/g)) {
       assert.match(img, /\ssrc=\{photoAt\(/, `${file}: ${img}`);
       drawn++;
@@ -85,6 +86,7 @@ test("no page draws a photo at the size it was uploaded", () => {
   }
   assert.ok(drawn >= 12, `only ${drawn} photos found`);
   assert.match(readFileSync("src/app/api/takeover/[region]/route.ts", "utf8"), /image: photoAt\(v\.image, "tile"\)/);
+  assert.match(readFileSync("src/lib/gold-source.ts", "utf8"), /photoAt\(v\.image, "thumb"\)/);
 });
 
 test("LEGO.com's photo address: none without its folder or its file, and a lost first letter put back", () => {

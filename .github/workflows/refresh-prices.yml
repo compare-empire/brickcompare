@@ -84,6 +84,9 @@ jobs:
           AMAZON_CREATORS_AU_CLIENT_SECRET: ${{ secrets.AMAZON_CREATORS_AU_CLIENT_SECRET }}
           AMAZON_CREATORS_AU_VERSION: ${{ secrets.AMAZON_CREATORS_AU_VERSION }}
         run: npx tsx scripts/amazon-asins.ts || echo "::warning::Amazon ASIN pass failed; yesterday's ASINs are kept"
+      # Gold and Diamond's daily files (lib/gold-file.ts). Never holds the prices back: the ops monitor turns RED when they are old.
+      - name: Premium tool files
+        run: npx tsx scripts/gold.ts || echo "::warning::Premium tool files not written; the last ones are kept"
       - name: Tests
         run: npm test
       - name: Commit
@@ -92,7 +95,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
+          git add data public/gold
           git diff --cached --quiet && { echo "no change"; exit 0; }
           marker=""; [ "$RELEASES" = "on" ] && marker=" [deploy]"
           git commit -q -m "data: prices $(date -u +%Y-%m-%dT%H:%MZ)${marker}"

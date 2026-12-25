@@ -465,3 +465,19 @@ Weighed on the live site a day after the change above: the home page on a phone 
 rests on five other companies' photo servers cutting a copy to size, and a page looks right to a test when they stop. So every three hours the ops monitor asks
 for the first 12 photos of the home page, a theme page and the minifigures page, as a visitor's browser does: red when a quarter do not come, or when one weighs
 over 1 MB. `lib/photo-check.ts`, `tests/photo-sizes.test.ts`.
+
+## 2026-12-25: Bronze, Silver, Gold and Diamond, and a Premium drop-down
+
+Owner: "for premium, we want something that people actually want and will actually pay for", plans laid out on one page, a drop-down
+with every feature on computers and phones, on every site. The same plans, prices and tools as the sister sites (`lib/plans.ts`).
+
+- **Plans** on `/premium` (`components/plans/`), through the shared account service, unnamed as before. Silver is 200 price alerts
+  instead of 25 (the service's own limits), no pop-ups (`NoPopupsForPremium`), and counts on every site of ours. The collection, the
+  watch list, deals and every price stay free.
+- **Tools** at `/premium/<tool>`: noindex, one CDN copy that carries every market's first rows; the market rides behind the `#`.
+  `scripts/gold.ts` runs after each import and writes `public/gold/`; the day is folded into `data/gold/store-history.json`, rebuilt
+  back to 28 November from the price files in this repo's git history, and to 1 November (price only) from `data/history`. Stores' own prices only, LEGO.com's shop included. eBay
+  and Amazon have no price rows here, so none can get in.
+- **A failed run never holds the prices back.** The ops check "Premium tool files" is RED when they are over three days old.
+- One browser record for both `lib/member.ts` and `lib/premium-member.ts` (`brick_member_v1`): nobody has to sign in again.
+  `tests/gold.test.ts`.
