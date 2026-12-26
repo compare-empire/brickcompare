@@ -1,0 +1,17 @@
+{
+  "game": "LEGO",
+  "poster": ["75446", "75440", "72046", "72151", "11501"],
+  "lights": ["60 160 235", "255 205 90", "90 90 220"],
+  "items": [
+    {"id":"75440","name":"AT-AT","slug":"75440-at-at","game":"Star Wars","r":{"US":[44.95,"Galactic Toys & Collectibles",64.99],"CA":[84.99,"Kingdom of the Titans",84.99],"UK":[41.99,"True Toys",59.99],"EU":[47.9,"Collector Expert",64.99],"AU":[79.0,"Toys R Us",99.99]}},
+    {"id":"75446","name":"Grogu","slug":"75446-grogu-mandalorian-apprentice","game":"Star Wars","r":{"US":[119.99,"Red Raccoon Games",129.99],"CA":[149.99,"GamesLand Canada",169.99],"UK":[79.99,"Toy Street",119.99],"EU":[99.9,"Collector Expert",129.99],"AU":[182.99,"Hobbyco",229.99]}},
+    {"id":"75438","name":"Yoda Bust","slug":"75438-yoda-bust","game":"Star Wars","r":{"US":[39.99,"O.P. Taylor's",39.99],"CA":[39.99,"Mana Lounge",49.99],"UK":[29.99,"AJ Toys",34.99],"EU":[29.9,"Collector Expert",39.99],"AU":[55.0,"Toys R Us",69.99]}},
+    {"id":"75433","name":"Jango Fett’s Starship","slug":"75433-jango-fett-s-starship","game":"Star Wars","r":{"US":[69.99,"O.P. Taylor's",69.99],"CA":[89.99,"Kingdom of the Titans",89.99],"UK":[42.99,"Toy Barnhaus",59.99],"EU":[52.9,"Collector Expert",69.99],"AU":[87.0,"Toys R Us",109.99]}},
+    {"id":"72046","name":"Game Boy","slug":"72046-game-boy","game":"Super Mario","r":{"US":[57.99,"Dx Games & More",59.99],"CA":[79.99,"A & C Games",79.99],"UK":[37.99,"Brick-a-Brac",54.99],"EU":[44.9,"Collector Expert",59.99],"AU":[89.0,"Toys R Us",99.99]}},
+    {"id":"72151","name":"Eevee","slug":"72151-eevee","game":"Pokémon","r":{"US":[59.99,"Atlantis Games & Comics",59.99],"CA":[69.99,"GamesLand Canada",84.99],"UK":[53.99,"Sam Turner & Sons",54.99],"EU":[47.9,"Collector Expert",59.99],"AU":[74.99,"Hobbyco",99.99]}},
+    {"id":"11373","name":"Sauron’s Helmet","slug":"11373-the-lord-of-the-rings-sauron-s-helmet","game":"The Lord of the Rings","r":{"US":[69.99,"Cosmic Destroyer’s Collectibles",69.99],"CA":[79.99,"GamesLand Canada",89.99],"UK":[45.0,"Brick-a-Brac",64.99],"EU":[54.9,"Collector Expert",74.99],"AU":[104.0,"Toys R Us",129.99]}},
+    {"id":"42240","name":"Aston Martin AMR25 F1 Car","slug":"42240-aston-martin-aramco-amr25-f1-car","game":"Technic","r":{"US":[229.99,"Flipside Gaming",229.99],"CA":[299.99,"Mastermind Toys",299.99],"UK":[144.19,"Toy Street",199.99],"EU":[199.99,"2TTOYS by Labyrinth",229.99],"AU":[269.0,"Toys R Us",349.99]}},
+    {"id":"10328","name":"Bouquet of Roses","slug":"10328-bouquet-of-roses","game":"Botanicals","r":{"US":[47.95,"Flipside Gaming",59.99],"CA":[77.95,"Hobbiesville",79.99],"UK":[42.5,"AJ Toys",54.99],"EU":[47.99,"Brickznmore",59.99],"AU":[79.99,"Brickville",99.99]}},
+    {"id":"11501","name":"Tulip Bouquet","slug":"11501-tulip-bouquet","game":"Botanicals","r":{"US":[59.95,"Galactic Toys & Collectibles",59.99],"CA":[69.99,"GamesLand Canada",79.99],"UK":[38.99,"True Toys",54.99],"EU":[47.9,"Collector Expert",59.99],"AU":[79.0,"Toys R Us",99.99]}}
+  ]
+}
