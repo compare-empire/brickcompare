@@ -558,3 +558,13 @@ Owner: "the premium button on mobile is still a bit glitchy". Tapped on every si
 
 `bandMetadata` lower-cased the whole band label to fix "Under", so the titles of the price pages read "LEGO sets under us$25". Only the
 word is lower-cased now, as the heading always did. `tests/core.test.ts` pins title and description against the heading's label.
+
+## 2026-12-26: One Boxing Day page for every country, `/boxing-day` (owner, 2026-12-26)
+
+Asked for a "very nice, very cool" Boxing Day page to share, whose link picture says Boxing Day, a different picture on every site. The page
+shows ten sets at their cheapest shop with stock in the US, Canada, the UK, Europe and Australia, beside LEGO's own list price there.
+- Prices are `src/content/boxing-day.json`, checked on the shops' own pages on 26 December. From 27 December 06:00 UTC the page shows today's
+  best store price from our own data instead, and leaves out a row that is more than 30% under or 50% over what was checked (`withLivePrices`).
+- Each currency is the shop's own. Nothing is converted, and no eBay or Amazon price is on the page.
+- One page for every region, not a page per region: one CDN copy, every region's prices in the HTML and one shown.
+- The photos in `public/bd26/` are cut to the size they are drawn. The link picture is our own drawing, with no LEGO logo.
