@@ -103,8 +103,9 @@ main.wrap { padding-bottom: 3rem; min-height: 60vh; }
 .theme-bar-link.dim { color: #b9bdc7; font-weight: 600; }
 .theme-bar li:first-child .theme-bar-link { padding-left: 0; }
 @media (max-width: 760px) {
-  .head-in { flex-wrap: wrap; gap: 0.5rem 0.75rem; }
-  .head-search { order: 3; flex-basis: 100%; max-width: none; }
+  /* One row (owner, 2026-12-26: "I don't want two rows for the header"): the search is a button to the search page, and the themes are in the footer. */
+  .head-in { gap: 0.5rem; }
+  .head-search, .theme-bar { display: none; }
   .head-tools { margin-left: auto; }
   .head-link span { display: none; }
   .head-link { padding: 0.45rem; }

@@ -568,3 +568,15 @@ shows ten sets at their cheapest shop with stock in the US, Canada, the UK, Euro
 - Each currency is the shop's own. Nothing is converted, and no eBay or Amazon price is on the page.
 - One page for every region, not a page per region: one CDN copy, every region's prices in the HTML and one shown.
 - The photos in `public/bd26/` are cut to the size they are drawn. The link picture is our own drawing, with no LEGO logo.
+
+## 2026-12-26 · The phone header is one row, and Premium is one steady button
+
+Owner: "Premium is still super glitchy on mobile phones and also I don't want two rows for the header. Fix pls".
+
+- One row on a phone: the search is a button to the search page and the theme bar shows from 761px (the footer and the bottom bar have
+  its links).
+- What glitched: the button was a `<button>` until the account answered, then a wider link in its place, so it moved under the finger
+  and a tap in between was lost; and its panel was fixed inside a blurred header, which is the box such a child is placed in.
+- `PremiumMenu` is now ONE link for everyone, the same width before and after the account answers (this browser remembers the last
+  plan). For a visitor a tap opens the list; a member goes to the dashboard. A tap before the scripts arrive still leads there. The
+  list hangs from `<body>` and on a phone is a sheet under the header with its own scroll. `tests/premium-menu-phone.test.ts`.

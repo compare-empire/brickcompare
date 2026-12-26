@@ -49,6 +49,12 @@ export function Header({ retiring, deals }: { retiring: Record<Region, number>; 
           </form>
           <div className="head-tools">
             <RegionSwitch />
+            <a href={`${p}/search`} className="head-find" aria-label="Search">
+              <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
+                <path d="m21 21-4.3-4.3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            </a>
             <HeaderPremium />
             <a href="/collection" className="head-link">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
