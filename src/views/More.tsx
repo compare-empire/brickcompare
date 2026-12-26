@@ -237,8 +237,8 @@ export function bandMetadata(slug: string, region: Region): Metadata {
   if (!b) return {};
   const list = inBand(region, b);
   return {
-    title: { absolute: `LEGO sets ${bandLabel(b, region).toLowerCase().replace(/^under/, "under")} in ${inRegion(region)}: today's lowest prices` },
-    description: `${list.length} sealed LEGO sets you can buy for ${bandLabel(b, region).toLowerCase()} in ${inRegion(region)} today, biggest discounts first.`,
+    title: { absolute: `LEGO sets ${bandLabel(b, region).replace(/^Under/, "under")} in ${inRegion(region)}: today's lowest prices` },
+    description: `${list.length} sealed LEGO sets you can buy for ${bandLabel(b, region).replace(/^Under/, "under")} in ${inRegion(region)} today, biggest discounts first.`,
     alternates: regionAlternates(`/price/${slug}`, region, (r) => inBand(r, b).length >= 4),
     robots: list.length >= 4 ? undefined : { index: false, follow: true },
   };

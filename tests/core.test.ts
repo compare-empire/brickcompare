@@ -138,3 +138,16 @@ test("fonts are bundled and never swapped in after the text is drawn (layout shi
   assert.equal(fonts.length, 2);
   for (const f of fonts) assert.ok(/display: "optional"/.test(f) && /adjustFontFallback: "Arial"/.test(f), f);
 });
+
+test("a price page's title and description print the currency as its heading does (2026-12-26: 'us$25')", async () => {
+  const { bandMetadata } = await import("../src/views/More");
+  const { bandLabel } = await import("../src/views/Lists");
+  const { BANDS } = await import("../src/lib/data");
+  for (const b of BANDS) for (const region of ["US", "AU", "UK"] as const) {
+    const m = bandMetadata(b.slug, region);
+    const label = bandLabel(b, region).replace(/^Under/, "under");
+    const title = (m.title as { absolute: string }).absolute;
+    assert.ok(title.startsWith(`LEGO sets ${label} in `), title);
+    assert.ok(m.description!.includes(`for ${label} in `), m.description!);
+  }
+});
