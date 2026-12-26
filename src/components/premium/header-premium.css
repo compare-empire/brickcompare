@@ -1,16 +1,12 @@
-/* Premium in the header; the phone list ends above the bottom bar (HeaderPremium.tsx): the panel from 760px, the phone's own list under it. */
+/* Premium in the header (HeaderPremium.tsx). */
 .site-head { position: relative; z-index: 30; }
-.hp-phone { display: none; }
-@media (max-width: 759px) {
-  .pl-menu.hp-wide { display: none; }
-  .hp-phone { display: block; }
-  .hp-phone .pl-menu-btn { min-height: 40px; padding: 6px 13px; }
+.head-find { display: none; }
+@media (max-width: 760px) {
+  .head-find { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 99px; }
   /* The bottom bar has the collection, the Premium list has the account: the logo and the tools stay on one line. */
   .site-head .head-link { display: none; }
 }
-.hp-panel { position: absolute; z-index: 80; top: calc(100% + 1px); left: 0; right: 0; max-height: calc(100vh - var(--hp-top, 80px)); max-height: calc(100dvh - var(--hp-top, 80px)); overflow-y: auto; overscroll-behavior: contain; padding: 6px 18px 84px; border-bottom: 1px solid var(--p-line); background: radial-gradient(80% 40% at 0 0, color-mix(in srgb, #6a6be0 20%, transparent), transparent 70%), radial-gradient(70% 40% at 100% 0, color-mix(in srgb, #2bb7ad 16%, transparent), transparent 70%), var(--p-bg); box-shadow: var(--p-shade); }
-.hp-panel[hidden] { display: none; }
-.hp-panel .hp-account { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--p-line); font-weight: 700; }
+@media (max-width: 359px) { .site-head .logo svg { display: none; } .site-head .logo { font-size: 1.05rem; } }
 .plan-page { padding-bottom: 3rem; padding-top: 12px; }
 .plan-foot { max-width: 62ch; margin: 24px auto 0; text-align: center; font-size: 14px; opacity: 0.8; }
 .plan-markets { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
