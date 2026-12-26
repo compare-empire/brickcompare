@@ -553,3 +553,8 @@ Owner: "the premium button on mobile is still a bit glitchy". Tapped on every si
 - **On a phone the menu is a sheet from the header to the foot of the screen.** Its own list scrolls, never the page under it, and "See Premium plans" stays in reach above any bottom bar.
 - **A star button opens the same menu;** it does not jump to the plan page. The button never sits on another control or disappears on a common phone size.
 - Check it by tapping and scrolling at 360, 393 and 430px, not from a photo. `tests/premium-menu-phone.test.ts` pins the parts a test can read.
+
+## 2026-12-26: Price pages print US$, not us$
+
+`bandMetadata` lower-cased the whole band label to fix "Under", so the titles of the price pages read "LEGO sets under us$25". Only the
+word is lower-cased now, as the heading always did. `tests/core.test.ts` pins title and description against the heading's label.
