@@ -1,3 +1,4 @@
+import { KEEP_PAGE_SCRIPT } from "@/lib/keep-page";
 import type { Metadata, Viewport } from "next";
 import { VercelPageViews } from "@/components/VercelPageViews";
 import { SITE } from "@/site.config";
@@ -43,12 +44,16 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${bricolage.variable}`}>
-      {GA4_ID ? (
-        <head>
-          <script async src={ga4ScriptSrc(GA4_ID)} />
-          <script dangerouslySetInnerHTML={{ __html: ga4BootScript(GA4_ID) }} />
-        </head>
-      ) : null}
+      <head>
+        {/* A script file that fails to load never blanks the page (lib/keep-page.ts): first, so it hears every failure. */}
+        <script dangerouslySetInnerHTML={{ __html: KEEP_PAGE_SCRIPT }} />
+        {GA4_ID ? (
+          <>
+            <script async src={ga4ScriptSrc(GA4_ID)} />
+            <script dangerouslySetInnerHTML={{ __html: ga4BootScript(GA4_ID) }} />
+          </>
+        ) : null}
+      </head>
       <body>
         {/* Before the first photo: a photo can fail before the rest of the page's code runs. */}
         <script dangerouslySetInnerHTML={{ __html: PHOTO_RETRY }} />
