@@ -76,9 +76,9 @@ test("no page draws a photo at the size it was uploaded", () => {
   const files = (dir: string): string[] => readdirSync(dir).flatMap((name) => (statSync(join(dir, name)).isDirectory() ? files(join(dir, name)) : [join(dir, name)]));
   let drawn = 0;
   for (const file of files("src").filter((f) => f.endsWith(".tsx"))) {
-    // The takeover is the same file on every site: its tiles come from /api/takeover, already cut.
+    // The takeover, the top shelf and "Suggested for you" are the same files on every site: their tiles come from /api/takeover, already cut.
     // So are the plan page and the Premium tools: their photos come from public/gold, cut by lib/gold-source.ts.
-    if (file.endsWith("TakeoverKit.tsx") || file.includes("components/plans/")) continue;
+    if (/(?:TakeoverKit|SuggestPanel|TopShelf)\.tsx$/.test(file) || file.includes("components/plans/")) continue;
     for (const [img] of readFileSync(file, "utf8").matchAll(/<img\b[^>]*>/g)) {
       assert.match(img, /\ssrc=\{photoAt\(/, `${file}: ${img}`);
       drawn++;

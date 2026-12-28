@@ -19,6 +19,7 @@ import "@/components/plans/member.css";
 import "@/components/premium/header-premium.css";
 import { NoPopupsForPremium } from "@/components/premium/NoPopupsForPremium";
 import { AdSeenTracker } from "@/components/AdSeenTracker";
+import { SuggestedForYou, TopAds } from "@/components/MoreAds";
 
 // Fonts (2026-12-22, the family's way since 18 Nov): the latin files of the same two variable fonts, bundled through next/font (OFL,
 // src/fonts) instead of @fontsource's CSS. next/font preloads them and draws the first paint in a fallback sized to match, and
@@ -62,6 +63,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <Header retiring={retiringCounts()} deals={dealCounts()} />
         <RegionSuggest />
+        {/* The slim eBay row under the header and the "Suggested for you" panel (owner, 2026-12-28; components/MoreAds.tsx). */}
+        <TopAds />
         <div id="main">{children}</div>
         <footer className="site-foot">
           <div className="wrap">
@@ -98,6 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {/* The takeover pop-up (owner, 2026-12-16): eBay only, browser only (SiteTakeover.tsx, lib/takeover-kit.ts). */}
           <SiteTakeover />
         </NoPopupsForPremium>
+        <SuggestedForYou />
         <BuyClickTracker />
         <VercelPageViews />
         <AdSeenTracker />

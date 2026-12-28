@@ -14,8 +14,8 @@ export function GET(_req: Request, { params }: { params: { region: string } }) {
   if (!REGIONS.includes(r)) return NextResponse.json({ error: "unknown market" }, { status: 404 });
   const seen = new Set<string>();
   const tiles: { key: string; href: string; image: string; name: string }[] = [];
-  for (const v of [...deals(r).slice(0, 12), ...retiringSoon(r).slice(0, 12)]) {
-    if (tiles.length >= 8 || !v.image || seen.has(v.set.n)) continue;
+  for (const v of [...deals(r).slice(0, 16), ...retiringSoon(r).slice(0, 24)]) {
+    if (tiles.length >= 24 || !v.image || seen.has(v.set.n)) continue;
     const href = ebaySearchUrl(r, v.set.n, v.set.name, "takeover");
     if (!href) continue;
     seen.add(v.set.n);

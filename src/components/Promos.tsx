@@ -69,8 +69,8 @@ function DealStripOn({ tag, className = "" }: { tag: string; className?: string 
 }
 
 /** A grid tile or a wide banner between rows: "Check on eBay / Amazon" for a theme, a set or LEGO in general. */
-/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
-export const PROMO_CARD_ON = (false) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
+/** ON again since 2026-12-28 (owner: "For our non-TCG websites ... go much, much harder on all of the ads"); it was off from 3 to 28 Dec. */
+export const PROMO_CARD_ON = true && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 
 export function PromoCard(props: { region: Region; placement: string; theme?: string; n?: string; name?: string; wide?: boolean }) {
   if (!PROMO_CARD_ON) return null;
