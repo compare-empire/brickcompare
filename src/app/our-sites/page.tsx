@@ -24,7 +24,7 @@ export default function Page() {
       <ul>
         {SITES.map(([name, url, what]) => (
           <li key={url}>
-            <a href={url}>{name}</a>: {what}
+            <a href={url} rel="nofollow">{name}</a>: {what}
           </li>
         ))}
       </ul>
