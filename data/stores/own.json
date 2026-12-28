@@ -9,7 +9,7 @@
    "lego"
   ],
   "sets": 164,
-  "probedAt": "2026-12-21T09:39:05.911Z"
+  "probedAt": "2026-12-28T10:22:34.298Z"
  },
  {
   "id": "own-grailborne",
@@ -21,7 +21,7 @@
    "lego"
   ],
   "sets": 16,
-  "probedAt": "2026-12-21T09:35:34.858Z"
+  "probedAt": "2026-12-28T10:19:05.899Z"
  },
  {
   "id": "own-frenlybricks",
@@ -31,11 +31,10 @@
   "currency": "AUD",
   "collections": [
    "city-lego",
-   "clone-wars-lego",
    "creator-lego"
   ],
-  "sets": 14,
-  "probedAt": "2026-12-21T09:35:17.023Z"
+  "sets": 13,
+  "probedAt": "2026-12-28T10:18:47.448Z"
  },
  {
   "id": "own-kingdomtitansca",
@@ -49,7 +48,20 @@
    "lego-star-wars"
   ],
   "sets": 302,
-  "probedAt": "2026-12-21T09:36:08.415Z"
+  "probedAt": "2026-12-28T10:19:38.834Z"
+ },
+ {
+  "id": "own-hobbyexpertca",
+  "name": "Hobby Expert",
+  "host": "hobbyexpert.ca",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "all-lego",
+   "lego"
+  ],
+  "sets": 250,
+  "probedAt": "2026-12-28T10:19:18.191Z"
  },
  {
   "id": "own-acgamesonline",
@@ -61,31 +73,7 @@
    "lego"
   ],
   "sets": 224,
-  "probedAt": "2026-12-21T09:33:35.106Z"
- },
- {
-  "id": "own-hobbyexpertca",
-  "name": "Hobby Expert",
-  "host": "hobbyexpert.ca",
-  "region": "CA",
-  "currency": "CAD",
-  "collections": [
-   "lego"
-  ],
-  "sets": 201,
-  "probedAt": "2026-12-21T09:35:45.474Z"
- },
- {
-  "id": "own-blackknightgamesca",
-  "name": "Black Knight Games",
-  "host": "blackknightgames.ca",
-  "region": "CA",
-  "currency": "CAD",
-  "collections": [
-   "lego"
-  ],
-  "sets": 177,
-  "probedAt": "2026-12-21T09:33:59.061Z"
+  "probedAt": "2026-12-28T10:17:06.897Z"
  },
  {
   "id": "own-amazingstoriesgamesca",
@@ -96,20 +84,8 @@
   "collections": [
    "lego"
   ],
-  "sets": 175,
-  "probedAt": "2026-12-21T09:33:41.407Z"
- },
- {
-  "id": "own-pokejeuxca",
-  "name": "POKÉ JEUX",
-  "host": "pokejeux.ca",
-  "region": "CA",
-  "currency": "CAD",
-  "collections": [
-   "lego"
-  ],
-  "sets": 153,
-  "probedAt": "2026-11-30T12:16:23.445Z"
+  "sets": 203,
+  "probedAt": "2026-12-28T10:17:13.087Z"
  },
  {
   "id": "own-hobbiesville",
@@ -122,8 +98,20 @@
    "lego-star-wars",
    "lego-disney"
   ],
-  "sets": 138,
-  "probedAt": "2026-12-21T09:35:46.298Z"
+  "sets": 188,
+  "probedAt": "2026-12-28T10:19:17.096Z"
+ },
+ {
+  "id": "own-blackknightgamesca",
+  "name": "Black Knight Games",
+  "host": "blackknightgames.ca",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 177,
+  "probedAt": "2026-12-28T10:17:30.730Z"
  },
  {
   "id": "own-bentogaming",
@@ -135,7 +123,19 @@
    "lego-all"
   ],
   "sets": 98,
-  "probedAt": "2026-12-21T09:34:02.690Z"
+  "probedAt": "2026-12-28T10:17:34.354Z"
+ },
+ {
+  "id": "own-pokejeuxca",
+  "name": "POKÉ JEUX",
+  "host": "pokejeux.ca",
+  "region": "CA",
+  "currency": "CAD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 87,
+  "probedAt": "2026-12-28T10:20:40.951Z"
  },
  {
   "id": "own-nabemacollectibles",
@@ -147,7 +147,7 @@
    "lego"
   ],
   "sets": 83,
-  "probedAt": "2026-12-21T09:36:45.655Z"
+  "probedAt": "2026-12-28T10:20:15.104Z"
  },
  {
   "id": "own-shopverse",
@@ -158,8 +158,8 @@
   "collections": [
    "lego"
   ],
-  "sets": 81,
-  "probedAt": "2026-12-21T09:37:38.137Z"
+  "sets": 79,
+  "probedAt": "2026-12-28T10:21:07.668Z"
  },
  {
   "id": "own-tistaminis",
@@ -171,7 +171,7 @@
    "lego"
   ],
   "sets": 75,
-  "probedAt": "2026-12-21T09:38:19.358Z"
+  "probedAt": "2026-12-28T10:21:49.074Z"
  },
  {
   "id": "own-pvpshoppe",
@@ -184,8 +184,8 @@
    "lego-technic",
    "lego-retired"
   ],
-  "sets": 67,
-  "probedAt": "2026-12-21T09:37:20.251Z"
+  "sets": 66,
+  "probedAt": "2026-12-28T10:20:50.152Z"
  },
  {
   "id": "own-manaloungeca",
@@ -197,8 +197,8 @@
    "black-friday-lego",
    "lego-new-releases"
   ],
-  "sets": 65,
-  "probedAt": "2026-12-21T09:36:29.607Z"
+  "sets": 66,
+  "probedAt": "2026-12-28T10:19:59.518Z"
  },
  {
   "id": "own-toysnowman",
@@ -210,7 +210,7 @@
    "lego"
   ],
   "sets": 48,
-  "probedAt": "2026-12-21T09:38:25.451Z"
+  "probedAt": "2026-12-28T10:21:54.572Z"
  },
  {
   "id": "own-cardcastergames",
@@ -221,8 +221,8 @@
   "collections": [
    "lego®-products"
   ],
-  "sets": 47,
-  "probedAt": "2026-12-21T09:34:16.924Z"
+  "sets": 45,
+  "probedAt": "2026-12-28T10:17:47.941Z"
  },
  {
   "id": "own-tcgandgames",
@@ -234,7 +234,7 @@
    "lego"
   ],
   "sets": 38,
-  "probedAt": "2026-12-21T09:37:57.767Z"
+  "probedAt": "2026-12-28T10:21:27.020Z"
  },
  {
   "id": "own-cmdstoreca",
@@ -246,7 +246,7 @@
    "lego-authentic-sets-collectibles"
   ],
   "sets": 37,
-  "probedAt": "2026-12-21T09:34:31.850Z"
+  "probedAt": "2026-12-28T10:18:03.624Z"
  },
  {
   "id": "own-gameslandca",
@@ -258,7 +258,7 @@
    "lego®"
   ],
   "sets": 36,
-  "probedAt": "2026-12-21T09:35:24.522Z"
+  "probedAt": "2026-12-28T10:18:55.576Z"
  },
  {
   "id": "own-topshelfcoca",
@@ -270,7 +270,7 @@
    "lego"
   ],
   "sets": 32,
-  "probedAt": "2026-12-21T09:38:27.324Z"
+  "probedAt": "2026-12-28T10:21:56.965Z"
  },
  {
   "id": "own-exorgames",
@@ -282,7 +282,7 @@
    "all-lego-mega-construx"
   ],
   "sets": 21,
-  "probedAt": "2026-12-21T09:35:06.325Z"
+  "probedAt": "2026-12-28T10:18:36.944Z"
  },
  {
   "id": "own-trinityhobby",
@@ -294,7 +294,7 @@
    "lego"
   ],
   "sets": 17,
-  "probedAt": "2026-12-21T09:38:29.190Z"
+  "probedAt": "2026-12-28T10:21:58.164Z"
  },
  {
   "id": "own-cartessportivesrivesud",
@@ -306,7 +306,7 @@
    "lego"
   ],
   "sets": 14,
-  "probedAt": "2026-12-21T09:34:29.646Z"
+  "probedAt": "2026-12-28T10:18:01.407Z"
  },
  {
   "id": "own-ptccollectibles",
@@ -318,7 +318,7 @@
    "lego"
   ],
   "sets": 14,
-  "probedAt": "2026-12-21T09:37:15.836Z"
+  "probedAt": "2026-12-28T10:20:45.236Z"
  },
  {
   "id": "own-danireon",
@@ -330,7 +330,7 @@
    "lego"
   ],
   "sets": 13,
-  "probedAt": "2026-12-21T09:34:42.286Z"
+  "probedAt": "2026-12-28T10:18:14.050Z"
  },
  {
   "id": "own-multiversca",
@@ -355,8 +355,8 @@
    "leverbare-lego-sets",
    "0-tot-50-lego-steentjes"
   ],
-  "sets": 632,
-  "probedAt": "2026-12-21T09:33:35.130Z"
+  "sets": 539,
+  "probedAt": "2026-12-28T10:17:06.826Z"
  },
  {
   "id": "own-collectorexpertde",
@@ -369,8 +369,8 @@
    "lego-eol-sets",
    "lego-sale"
   ],
-  "sets": 361,
-  "probedAt": "2026-12-21T09:34:38.321Z"
+  "sets": 360,
+  "probedAt": "2026-12-28T10:18:10.129Z"
  },
  {
   "id": "own-peeronlinede",
@@ -379,12 +379,10 @@
   "region": "EU",
   "currency": "EUR",
   "collections": [
-   "lego",
-   "kindertag",
-   "7-8-jahre"
+   "lego"
   ],
-  "sets": 221,
-  "probedAt": "2026-12-21T09:39:50.539Z"
+  "sets": 200,
+  "probedAt": "2026-12-28T10:23:16.108Z"
  },
  {
   "id": "own-tradingtoysde",
@@ -397,8 +395,8 @@
    "lego-sets-figuren-star-wars-harry-potter-ninjago-batman",
    "spielzeug-spielwaren-kaufen-lego-duplo-pokemon"
   ],
-  "sets": 168,
-  "probedAt": "2026-12-21T09:40:10.241Z"
+  "sets": 182,
+  "probedAt": "2026-12-28T10:23:38.184Z"
  },
  {
   "id": "own-daansshop",
@@ -409,8 +407,8 @@
   "collections": [
    "lego"
   ],
-  "sets": 141,
-  "probedAt": "2026-12-21T09:34:43.401Z"
+  "sets": 138,
+  "probedAt": "2026-12-28T10:18:14.894Z"
  },
  {
   "id": "own-dadiemattonciniit",
@@ -435,7 +433,7 @@
    "lego"
   ],
   "sets": 117,
-  "probedAt": "2026-12-21T09:38:24.401Z"
+  "probedAt": "2026-12-28T10:21:53.651Z"
  },
  {
   "id": "own-brickznmoremyshopify",
@@ -449,7 +447,7 @@
    "lego-creator-expert"
   ],
   "sets": 113,
-  "probedAt": "2026-12-21T09:34:10.597Z"
+  "probedAt": "2026-12-28T10:17:41.921Z"
  },
  {
   "id": "own-gamestimeaversa",
@@ -461,7 +459,7 @@
    "lego"
   ],
   "sets": 65,
-  "probedAt": "2026-12-21T09:35:25.785Z"
+  "probedAt": "2026-12-28T10:18:56.290Z"
  },
  {
   "id": "own-mcgillicuddystoyshopie",
@@ -473,8 +471,8 @@
    "lego",
    "lego-advent-calendar"
   ],
-  "sets": 54,
-  "probedAt": "2026-12-21T09:36:32.569Z"
+  "sets": 46,
+  "probedAt": "2026-12-28T10:20:02.457Z"
  },
  {
   "id": "own-bsastoreit",
@@ -486,7 +484,7 @@
    "lego"
   ],
   "sets": 32,
-  "probedAt": "2026-12-21T09:34:08.480Z"
+  "probedAt": "2026-12-28T10:17:39.832Z"
  },
  {
   "id": "own-cardverseit",
@@ -498,7 +496,7 @@
    "lego"
   ],
   "sets": 16,
-  "probedAt": "2026-12-21T09:34:24.286Z"
+  "probedAt": "2026-12-28T10:17:55.395Z"
  },
  {
   "id": "own-playmaniacde",
@@ -510,7 +508,7 @@
    "lego"
   ],
   "sets": 14,
-  "probedAt": "2026-12-21T09:37:07.448Z"
+  "probedAt": "2026-12-28T10:20:35.934Z"
  },
  {
   "id": "own-totalcards",
@@ -521,8 +519,8 @@
   "collections": [
    "lego"
   ],
-  "sets": 208,
-  "probedAt": "2026-12-21T09:38:24.451Z"
+  "sets": 209,
+  "probedAt": "2026-12-28T10:21:53.696Z"
  },
  {
   "id": "own-toystreet",
@@ -533,8 +531,8 @@
   "collections": [
    "lego"
   ],
-  "sets": 202,
-  "probedAt": "2026-12-21T09:40:06.635Z"
+  "sets": 200,
+  "probedAt": "2026-12-28T10:23:34.977Z"
  },
  {
   "id": "own-infinitycollectables",
@@ -546,7 +544,7 @@
    "lego"
   ],
   "sets": 187,
-  "probedAt": "2026-12-21T09:35:52.560Z"
+  "probedAt": "2026-12-28T10:19:22.612Z"
  },
  {
   "id": "own-gatesgardencentre",
@@ -558,7 +556,7 @@
    "lego"
   ],
   "sets": 94,
-  "probedAt": "2026-12-21T09:39:23.703Z"
+  "probedAt": "2026-12-28T10:22:52.614Z"
  },
  {
   "id": "own-hokeypokegames",
@@ -570,19 +568,7 @@
    "lego"
   ],
   "sets": 37,
-  "probedAt": "2026-12-21T09:35:46.434Z"
- },
- {
-  "id": "own-booghe",
-  "name": "Booghe",
-  "host": "booghe.co.uk",
-  "region": "UK",
-  "currency": "GBP",
-  "collections": [
-   "lego"
-  ],
-  "sets": 23,
-  "probedAt": "2026-12-14T17:57:43.867Z"
+  "probedAt": "2026-12-28T10:19:16.371Z"
  },
  {
   "id": "own-boardgame",
@@ -593,8 +579,20 @@
   "collections": [
    "lego"
   ],
-  "sets": 20,
-  "probedAt": "2026-12-21T09:38:58.495Z"
+  "sets": 17,
+  "probedAt": "2026-12-28T10:22:27.246Z"
+ },
+ {
+  "id": "own-booghe",
+  "name": "Booghe",
+  "host": "booghe.co.uk",
+  "region": "UK",
+  "currency": "GBP",
+  "collections": [
+   "lego"
+  ],
+  "sets": 16,
+  "probedAt": "2026-12-28T10:17:36.421Z"
  },
  {
   "id": "own-puzzledgamer",
@@ -620,7 +618,7 @@
    "lego"
   ],
   "sets": 244,
-  "probedAt": "2026-12-14T18:04:04.800Z"
+  "probedAt": "2026-12-28T10:23:36.973Z"
  },
  {
   "id": "own-atlantiscomics",
@@ -632,7 +630,7 @@
    "lego"
   ],
   "sets": 238,
-  "probedAt": "2026-12-21T09:33:48.701Z"
+  "probedAt": "2026-12-28T10:17:20.168Z"
  },
  {
   "id": "own-joshscards",
@@ -644,7 +642,7 @@
    "lego"
   ],
   "sets": 238,
-  "probedAt": "2026-12-21T09:35:59.852Z"
+  "probedAt": "2026-12-28T10:19:29.532Z"
  },
  {
   "id": "own-flipsidegaming",
@@ -656,7 +654,7 @@
    "lego"
   ],
   "sets": 222,
-  "probedAt": "2026-12-21T09:35:12.204Z"
+  "probedAt": "2026-12-28T10:18:42.934Z"
  },
  {
   "id": "own-cosmicdestroyers",
@@ -667,8 +665,8 @@
   "collections": [
    "lego"
   ],
-  "sets": 199,
-  "probedAt": "2026-12-21T09:34:42.946Z"
+  "sets": 196,
+  "probedAt": "2026-12-28T10:18:14.922Z"
  },
  {
   "id": "own-redraccoongames",
@@ -680,7 +678,7 @@
    "lego"
   ],
   "sets": 177,
-  "probedAt": "2026-12-21T09:37:22.081Z"
+  "probedAt": "2026-12-28T10:20:51.367Z"
  },
  {
   "id": "own-toynk",
@@ -691,8 +689,8 @@
   "collections": [
    "lego"
   ],
-  "sets": 132,
-  "probedAt": "2026-12-21T09:40:06.081Z"
+  "sets": 134,
+  "probedAt": "2026-12-28T10:23:34.010Z"
  },
  {
   "id": "own-brickandboardgames",
@@ -704,19 +702,7 @@
    "lego"
   ],
   "sets": 130,
-  "probedAt": "2026-12-21T09:34:06.671Z"
- },
- {
-  "id": "own-galactictoys",
-  "name": "Galactic Toys & Collectibles",
-  "host": "galactictoys.com",
-  "region": "US",
-  "currency": "USD",
-  "collections": [
-   "blokees-lego-sets"
-  ],
-  "sets": 117,
-  "probedAt": "2026-12-21T09:35:15.852Z"
+  "probedAt": "2026-12-28T10:17:37.946Z"
  },
  {
   "id": "own-lthobbies",
@@ -728,7 +714,7 @@
    "lego"
   ],
   "sets": 111,
-  "probedAt": "2026-12-21T09:39:39.339Z"
+  "probedAt": "2026-12-28T10:23:08.989Z"
  },
  {
   "id": "own-collectorstore",
@@ -740,7 +726,7 @@
    "lego"
   ],
   "sets": 108,
-  "probedAt": "2026-12-21T09:34:37.530Z"
+  "probedAt": "2026-12-28T10:18:08.679Z"
  },
  {
   "id": "own-gamersguildaz",
@@ -752,7 +738,19 @@
    "lego"
   ],
   "sets": 106,
-  "probedAt": "2026-12-21T09:35:21.553Z"
+  "probedAt": "2026-12-28T10:18:52.652Z"
+ },
+ {
+  "id": "own-galactictoys",
+  "name": "Galactic Toys & Collectibles",
+  "host": "galactictoys.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "blokees-lego-sets"
+  ],
+  "sets": 97,
+  "probedAt": "2026-12-28T10:18:46.246Z"
  },
  {
   "id": "own-bamgoodbricks",
@@ -764,21 +762,8 @@
    "new-lego-sets",
    "lego-polybag"
   ],
-  "sets": 96,
-  "probedAt": "2026-12-21T09:33:56.325Z"
- },
- {
-  "id": "own-rocketcitytoys",
-  "name": "Rocket City Toys",
-  "host": "rocketcitytoys.com",
-  "region": "US",
-  "currency": "USD",
-  "collections": [
-   "lego-building-toys",
-   "lego-free-shipping"
-  ],
-  "sets": 67,
-  "probedAt": "2026-12-21T09:37:27.592Z"
+  "sets": 85,
+  "probedAt": "2026-12-28T10:17:27.788Z"
  },
  {
   "id": "own-millenniumgames",
@@ -791,7 +776,7 @@
    "lego-classic"
   ],
   "sets": 67,
-  "probedAt": "2026-12-21T09:37:36.979Z"
+  "probedAt": "2026-12-28T10:21:06.518Z"
  },
  {
   "id": "own-dxgamesllc",
@@ -803,7 +788,32 @@
    "lego"
   ],
   "sets": 58,
-  "probedAt": "2026-12-21T09:35:01.133Z"
+  "probedAt": "2026-12-28T10:18:28.044Z"
+ },
+ {
+  "id": "own-envycardstore",
+  "name": "Envy Card Store",
+  "host": "envycardstore.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego"
+  ],
+  "sets": 48,
+  "probedAt": "2026-12-28T10:18:31.637Z"
+ },
+ {
+  "id": "own-rocketcitytoys",
+  "name": "Rocket City Toys",
+  "host": "rocketcitytoys.com",
+  "region": "US",
+  "currency": "USD",
+  "collections": [
+   "lego-building-toys",
+   "lego-free-shipping"
+  ],
+  "sets": 45,
+  "probedAt": "2026-12-28T10:20:57.638Z"
  },
  {
   "id": "own-kollectkorner",
@@ -815,7 +825,7 @@
    "lego"
   ],
   "sets": 45,
-  "probedAt": "2026-12-21T09:39:35.785Z"
+  "probedAt": "2026-12-28T10:23:05.549Z"
  },
  {
   "id": "own-baxtersrealm",
@@ -827,7 +837,7 @@
    "lego"
   ],
   "sets": 40,
-  "probedAt": "2026-12-21T09:33:54.967Z"
+  "probedAt": "2026-12-28T10:17:26.750Z"
  },
  {
   "id": "own-j2games",
@@ -839,7 +849,7 @@
    "lego"
   ],
   "sets": 26,
-  "probedAt": "2026-12-21T09:35:55.045Z"
+  "probedAt": "2026-12-28T10:19:25.470Z"
  },
  {
   "id": "own-robohunters",
@@ -851,7 +861,7 @@
    "lego"
   ],
   "sets": 26,
-  "probedAt": "2026-12-21T09:37:26.906Z"
+  "probedAt": "2026-12-28T10:20:56.522Z"
  },
  {
   "id": "own-minmaxgames",
@@ -862,8 +872,8 @@
   "collections": [
    "lego"
   ],
-  "sets": 21,
-  "probedAt": "2026-12-21T09:36:36.318Z"
+  "sets": 19,
+  "probedAt": "2026-12-28T10:20:05.453Z"
  },
  {
   "id": "own-gamersngeeks",
@@ -875,7 +885,7 @@
    "lego"
   ],
   "sets": 13,
-  "probedAt": "2026-12-21T09:35:23.543Z"
+  "probedAt": "2026-12-28T10:18:54.049Z"
  },
  {
   "id": "own-toynadoalley",
@@ -899,6 +909,6 @@
    "lego"
   ],
   "sets": 12,
-  "probedAt": "2026-12-21T09:37:54.326Z"
+  "probedAt": "2026-12-28T10:21:23.496Z"
  }
 ]
