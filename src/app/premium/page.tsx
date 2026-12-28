@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { SitePlans } from "@/components/premium/SitePlans";
-import { planPhotos } from "@/lib/plan-photos";
 import { PREMIUM_PRICE_LINE } from "@/lib/premium-member";
 import { globalAlternates } from "@/lib/seo";
 import { SITE } from "@/site.config";
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
 export default function PremiumPage() {
   return (
     <main className="wrap plan-page">
-      <SitePlans photos={planPhotos()} />
+      <SitePlans />
       <p className="plan-foot">
         Free for everyone: every price, today&rsquo;s deals and your collection. Premium does not change which stores are shown or in what order. <a href="/contact">Questions?</a>
       </p>

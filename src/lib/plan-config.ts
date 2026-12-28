@@ -11,7 +11,6 @@ export const PLAN_SITE = {
   name: SITE.name,
   headline: "Know when to buy, and when to wait",
   subline: "Daily price tools and more alerts for LEGO sets, built from the real prices of the stores that sell them.",
-  independence: "We don't sell LEGO. Comparing prices stays free for everyone.",
   plansHref: "/premium",
   /** One page per tool; the market rides behind the # so the CDN keeps one copy. */
   toolHref: (id: string, region?: string) => `/premium/${id}${code(region) ? `#${region!.toLowerCase()}` : ""}`,
@@ -26,7 +25,7 @@ export const PLAN_SITE = {
   bullets: {
     bronze: ["Compare prices at every store", "Your collection, valued today", "25 price alerts", "Top rows of every Premium tool"],
     silver: ["200 price alerts", "No pop-up ads", "One membership for all our sites with Premium", "Supports a free, independent site"],
-    gold: ["Everything in Silver", "Movers Board and Momentum Score", "Vanishing Stock and Price Gaps", "Floor Finder, Steady Climbers, Budget Risers", "Theme Heat and Store Match-up", "CSV download of every list"],
+    gold: ["Everything in Silver", "Every price move, by day, week or month", "What is selling out, and what is at its lowest", "Stores priced well below the rest", "CSV download of every list"],
     diamond: ["Everything in Gold", "Your prices ranked against every rival", "Stock Gaps: what you should be selling", "Refreshed after every price import", "Verified mark on your store"],
   },
   compare: [
