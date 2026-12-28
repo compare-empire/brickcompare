@@ -1,3 +1,4 @@
+import { MoreRow } from "@/components/MoreRow";
 import { themeColor } from "@/lib/themes";
 
 /** A two-by-two brick in a theme's colour. */
@@ -25,14 +26,16 @@ export interface Pill {
 /** Lists next to this one, as pills in one row that scrolls sideways. */
 export function Pills({ label, links }: { label: string; links: Pill[] }) {
   return (
-    <nav aria-label={label} className="deck-row">
-      {links.map((l) => (
-        <a key={l.href} href={l.href} className="type-pill" aria-current={l.here ? "page" : undefined}>
-          {l.theme ? <BrickArt color={themeColor(l.theme)} /> : null}
-          {l.label}
-          {l.n != null ? <small>{l.n.toLocaleString("en-US")}</small> : null}
-        </a>
-      ))}
-    </nav>
+    <MoreRow>
+      <nav aria-label={label} className="deck-row">
+        {links.map((l) => (
+          <a key={l.href} href={l.href} className="type-pill" aria-current={l.here ? "page" : undefined}>
+            {l.theme ? <BrickArt color={themeColor(l.theme)} /> : null}
+            {l.label}
+            {l.n != null ? <small>{l.n.toLocaleString("en-US")}</small> : null}
+          </a>
+        ))}
+      </nav>
+    </MoreRow>
   );
 }
