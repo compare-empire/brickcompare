@@ -2,7 +2,8 @@
 // day our import (or Compare Empire's daily store read before it) recorded; nothing is interpolated or invented.
 import { money, type Region } from "@/lib/regions";
 
-export function PriceChart({ points, region, rrp }: { points: [string, number][]; region: Region; rrp: number | null }) {
+/** `compact`: the quick view's low chart (owner, 2026-12-28; `.chart-sm` in globals.css). */
+export function PriceChart({ points, region, rrp, compact = false }: { points: [string, number][]; region: Region; rrp: number | null; compact?: boolean }) {
   if (points.length < 2) return <p className="muted">We started recording this set&rsquo;s price on {points[0]?.[0] ?? "our next import"}. The chart fills in from there.</p>;
   const ys = points.map((p) => p[1]).concat(rrp ? [rrp] : []);
   const min = Math.min(...ys) * 0.95;
@@ -16,7 +17,7 @@ export function PriceChart({ points, region, rrp }: { points: [string, number][]
   const low = points.reduce((a, b) => (b[1] < a[1] ? b : a));
   const ticks = [min, (min + max) / 2, max];
   return (
-    <figure className="chart">
+    <figure className={compact ? "chart chart-sm" : "chart"}>
       <div className="chart-plot">
         <div className="chart-area">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label={`Lowest price from ${points[0][0]} to ${points[points.length - 1][0]}`}>
