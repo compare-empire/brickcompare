@@ -56,6 +56,11 @@ the preview passes the owner's acceptance list. Never put either marker in a sub
   (`src/lib/seo.ts`). A set page is indexable and in the sitemap only when 2+ stores in that region have it in stock.
 - Public URLs are frozen: `/set/<number>-<name>` and `/<region>/set/...`. A wrong slug 308s to the right one. Hosts
   never change. No display-network ads and no interstitials.
+- **Louder ads since 2026-12-28 (owner: "For our non-TCG websites, I think we need to go hard on the ads"):** `TopShelf` (one eBay row under the header, every
+  page, phone and computer) and `SuggestPanel` ("Suggested for you", a tab at the side that opens itself on pages 2, 5, 9 and 14, and on a computer's first
+  page after a screen of scrolling), wired in `src/components/MoreAds.tsx`, rules in `src/lib/suggest-panel.ts` (the same file on the six non-card sites:
+  change all six). The panel never opens itself on a phone's first page (Google marks that down), has no timer, backdrop or lock, gives way to buy buttons
+  and typing, is eBay only and never for Premium members. This wins over any older "no pop-ups" or "no strip at the top" line here. `tests/more-ads.test.ts`.
 - eBay and Amazon promos (owner, 2026-11-28: "as many as possible", `src/components/Promos.tsx`): the strip under the theme
   bar, a promo tile after every 8th card in a grid, wide banners between home rows and on set pages, and ONE corner pop-up a
   visit (after a scroll or 20 s, never while typing, never covering the page, closed for the visit, and not when the market
