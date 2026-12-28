@@ -865,8 +865,7 @@ select.deck-price[data-on] { border-color: rgb(var(--show-b2)); background: rgb(
 @media (max-width: 899.98px) {
   .deck-bar { flex-direction: column; align-items: stretch; }
   .deck-search { flex: none; }
-  .deck-steps { margin-inline: -1rem; padding-inline: 1rem; overflow-x: auto; scrollbar-width: none; }
-  .deck-steps::-webkit-scrollbar { display: none; }
+  .deck-steps { flex-wrap: wrap; } /* all in view on a phone (2026-12-28) */
   .deck-steps select { max-width: 9.5rem; }
 }
 @media (max-width: 639.98px) { .type-pill { min-height: 2.5rem; padding-block: 0; } .deck-status { margin: .75rem 0; } .deck-sort { max-width: 9.5rem; } .line-up { gap: 0; } .line-card { gap: .75rem; } .line-img { width: 4rem; height: 4rem; border-radius: .875rem; } }
@@ -876,7 +875,7 @@ select.deck-price[data-on] { border-color: rgb(var(--show-b2)); background: rgb(
 @media (min-width: 1024px) { .set-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .list-head + .theme-tiles { margin-top: 1.5rem; }
 .list-head + .deck-list { margin-top: 1.5rem; }
-.deck-row + .deck-list { margin-top: 1rem; }
+.deck-row + .deck-list, .more-row + .deck-list { margin-top: 1rem; }
 .fig-tiles, .theme-tiles { gap: 1.75rem 1.125rem; }
 :is(.set-card, .theme-tile, .fig-tile), :is(.set-card, .theme-tile, .fig-tile):hover { border: 0; border-radius: 20px; background: none; box-shadow: none; overflow: visible; }
 .set-link { height: 100%; border-radius: 20px; }
@@ -925,3 +924,16 @@ html[data-wall="list"] .deck-list .promo-card { margin: .75rem 0; }
   .set-top .best, .set-top .facts { clear: both; }
 }
 /* stage:end */
+
+/* A row of pills wider than the screen ends in a "More" button that opens all of it (components/MoreRow.tsx, 2026-12-28). */
+.more-row { display: flex; align-items: flex-end; gap: .5rem; min-width: 0; }
+.more-row > :first-child { flex: 1 1 0; min-width: 0; }
+.more-btn { flex: none; display: inline-flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: 0 .75rem 0 .875rem; border-radius: 999px; border: 0; background: color-mix(in srgb, currentColor 9%, transparent); color: inherit; font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+.more-btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.more-row[data-fit="fit"]:not([data-open]) > .more-btn { display: none; }
+@media (min-width: 1024px) { .more-row:not([data-fit="over"]) { display: contents; } .more-row:not([data-fit="over"]) > .more-btn { display: none; } }
+@media (max-width: 1023.98px) { .more-row:not([data-fit="fit"]) > :first-child { margin-right: 0 !important; padding-right: .75rem !important; } }
+.more-row[data-open] { display: block; }
+.more-row[data-open] > :first-child { flex-wrap: wrap; overflow: visible; margin-inline: 0 !important; padding-inline: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+.more-row[data-open] > .more-btn { margin-top: .625rem; }
+.more-row[data-open] > .more-btn svg { transform: rotate(180deg); }
