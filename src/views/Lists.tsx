@@ -1,3 +1,6 @@
+import { HomeStory } from "@/components/home/HomeStory";
+import { SearchTries } from "@/components/home/SearchTries";
+import { HomeSearch } from "@/components/HomeSearch";
 import { PromoCard } from "@/components/Promos";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -110,15 +113,10 @@ export function Home({ region }: { region: Region }) {
           {homeAnswer(region)}
           {stores > 1 ? ` ${SITE.name} puts ${stores} stores side by side${R.legoLocale ? ", LEGO.com included" : ""}.` : ""}
         </p>
-        <form className="hero-search" action={regionPath(region, "/search")} method="get" role="search">
-          <label className="sr-only" htmlFor="home-q">
-            Search by set number, name or theme
-          </label>
-          <input id="home-q" name="q" placeholder="Try 75192, Titanic or Hogwarts" autoComplete="off" enterKeyHint="search" data-guide-target="" />
-          <button className="btn" type="submit">
-            Search
-          </button>
-        </form>
+        <div className="home-ask">
+          <HomeSearch market={region} prefix={p} symbol={R.symbol} />
+          <SearchTries words={["Millennium Falcon", "Titanic", "Hogwarts", "75192"]} />
+        </div>
         <p className="hero-meta">
           <span>
             <b>{live.length.toLocaleString("en-US")}</b> sets priced today
@@ -138,6 +136,7 @@ export function Home({ region }: { region: Region }) {
         </p>
       </StoreHero>
 
+      <HomeStory region={region} />
       <RecentStrip prefix={p} />
       <Row id="r-retiring" kicker="Leaving LEGO.com" title="Retiring soon" href={regionPath(region, "/retiring-soon")} items={retiringAll.slice(0, 12)} />
       {/* Guides right after the first product row, on phones too (owner, 2026-12-20). */}
