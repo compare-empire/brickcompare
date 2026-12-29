@@ -136,7 +136,6 @@ export function Home({ region }: { region: Region }) {
         </p>
       </StoreHero>
 
-      <HomeStory region={region} />
       <RecentStrip prefix={p} />
       <Row id="r-retiring" kicker="Leaving LEGO.com" title="Retiring soon" href={regionPath(region, "/retiring-soon")} items={retiringAll.slice(0, 12)} />
       {/* Guides right after the first product row, on phones too (owner, 2026-12-20). */}
@@ -205,6 +204,10 @@ export function Home({ region }: { region: Region }) {
           ))}
         </div>
       </section>
+
+      {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
+          main focus (owner, 2026-12-29). */}
+      <HomeStory region={region} />
 
       <section className="how card pad">
         <h2>How BrickCompare works</h2>
