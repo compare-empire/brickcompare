@@ -14,6 +14,7 @@ import { PHOTO_RETRY } from "@/lib/images";
 import { SHARE_IMAGE } from "@/lib/seo";
 import localFont from "next/font/local";
 import "./globals.css";
+import "@/styles/story.css";
 import "@/components/plans/plans.css";
 import "@/components/plans/member.css";
 import "@/components/premium/header-premium.css";
