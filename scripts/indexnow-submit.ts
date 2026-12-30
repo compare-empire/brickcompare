@@ -46,7 +46,7 @@ export function pick(pages: readonly Page[], sent: Record<string, Sent>): string
 /** The price line every set page carries, as its source writes it: when it reads differently, all of them do. */
 export function setWords(): string {
   const src = readFileSync("src/views/SetPage.tsx", "utf8");
-  return fingerprint(src.match(/<div className="best">[\s\S]*?<\/div>/)![0] + priceLabel({ region: "US", seen: null, stores: 2, inStock: true }));
+  return fingerprint(src.match(/<p className="set-line">[\s\S]*?<\/p>/)![0] + priceLabel({ region: "US", seen: null, stores: 2, inStock: true }));
 }
 
 /** What the record keeps when set pages read differently now: every other page. Until 22 December 2026 it held only each page's day and no
