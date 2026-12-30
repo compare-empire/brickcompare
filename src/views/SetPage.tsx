@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { SITE } from "@/site.config";
-import { change, figIndex, getSet, history, isIndexable, pricedSets, setStats, setView, type SetView } from "@/lib/data";
+import { figIndex, getSet, history, isIndexable, pricedSets, setStats, setView, type SetView } from "@/lib/data";
 import { photoAt } from "@/lib/images";
 import { inRegion, money, perPiece, REGION, regionPath, REGIONS, type Region } from "@/lib/regions";
 import { priceLabel, readDay } from "@/lib/answer-lines";
@@ -21,6 +21,7 @@ import { ShortlistButton } from "@/components/Shortlist";
 import { themeColor } from "@/lib/themes";
 import { FigTiles } from "@/components/FigTiles";
 import { BuyBarReveal } from "@/components/BuyBarReveal";
+import { weekOfHistory } from "@/lib/history-week";
 
 function load(slug: string, region: Region): SetView {
   const n = setNumberFromSlug(slug);
@@ -67,13 +68,6 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
   const v = load(slug, region);
   const { set } = v;
   const pts = history(set.n, region);
-  const c30 = change(set.n, region, 30, v.best);
-  const c90 = change(set.n, region, 90, v.best);
-  const c365 = change(set.n, region, 365, v.best);
-  // Only the periods our history covers; while it is younger than a month, one line that says since when (2026-12-22).
-  type Move = [string, NonNullable<typeof c30>];
-  const full = ([["30 days", c30], ["90 days", c90], ["12 months", c365]] as const).flatMap(([label, c]): Move[] => (c?.full ? [[label, c]] : []));
-  const moves: Move[] = full.length ? full : c30 ? [[`Since ${c30.from}`, c30]] : [];
   const figs = (set.figs ?? []).map((id) => figIndex().get(id)).filter(Boolean);
   const path = `/set/${v.slug}`;
   const elsewhere = REGIONS.filter((r) => r !== region)
@@ -255,16 +249,7 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
         Estimated value today: {v.best ? <b>{money(v.best, region)}</b> : "no store price today"}, the lowest in-stock new price in {inRegion(region)}. An estimate of what it costs to buy now, not a guarantee of
         what it will sell for.
       </p>
-      {moves.length ? (
-        <ul className="changes">
-          {moves.map(([label, ch]) => (
-            <li key={label}>
-              {label}: <b className={ch.pct <= 0 ? "up" : "down"}>{ch.pct === 0 ? "no change" : `${ch.pct > 0 ? "+" : ""}${ch.pct}%`}</b>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      <PriceChart points={pts} region={region} rrp={v.rrp} />
+      <PriceChart history={weekOfHistory(pts)} n={set.n} region={region} rrp={v.rrp} />
       <PromoCard region={region} placement="set-mid" n={set.n} name={set.name} wide />
 
       {elsewhere.length ? (
