@@ -28,7 +28,6 @@ export function GET(_req: Request, { params }: { params: { region: string; n: st
       rrp: v.rrp,
       vsRrp: v.vsRrp,
       retiringSoon: v.retiringSoon,
-      bestStore: v.bestRow?.store.name ?? null,
       // The lowest in-stock price each day, the set page's own chart data (owner, 2026-12-28: the history above the rows): the last
       // 7 days, whoever asks. A member's browser reads /api/history for the rest (lib/history-access.ts).
       history: weekOfHistory(history(v.set.n, r)),

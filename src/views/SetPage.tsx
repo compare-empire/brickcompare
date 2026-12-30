@@ -15,7 +15,7 @@ import { AlertForm } from "@/components/member/AlertForm";
 import { AddToCollection } from "@/components/member/Collection";
 import { TrackRecent } from "@/components/Recent";
 import { ShareButton } from "@/components/Share";
-import { ebaySearchUrl, storeUrl } from "@/lib/affiliate";
+import { ebaySearchUrl } from "@/lib/affiliate";
 import { PromoCard } from "@/components/Promos";
 import { ShortlistButton } from "@/components/Shortlist";
 import { themeColor } from "@/lib/themes";
@@ -83,8 +83,8 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
 
   const faq: [string, string][] = [
     [
-      `What is the cheapest price for LEGO ${set.n} ${set.name} in ${inRegion(region)}?`,
-      v.bestRow ? `${money(v.best, region)} at ${v.bestRow.store.name}, checked ${readDay(v.bestRow.seen, region)}. We compare ${v.rows.length} store${v.rows.length === 1 ? "" : "s"} in ${inRegion(region)}.` : `No store we track has it in stock in ${inRegion(region)} right now. Set an alert and we will email you when it is back.`,
+      `What is the lowest price for LEGO ${set.n} ${set.name} in ${inRegion(region)}?`,
+      v.bestRow ? `${money(v.best, region)}, checked ${readDay(v.bestRow.seen, region)}. We compare ${v.rows.length} store${v.rows.length === 1 ? "" : "s"} in ${inRegion(region)}.` : `No store we track has it in stock in ${inRegion(region)} right now. Set an alert and we will email you when it is back.`,
     ],
     [`What is the RRP of LEGO ${set.n}?`, v.rrp ? `LEGO's own list price in ${inRegion(region)} is ${money(v.rrp, region)}${v.vsRrp != null && v.vsRrp > 0 ? `, so today's best price is ${v.vsRrp}% under RRP` : ""}.` : `LEGO.com does not list it in ${inRegion(region)} right now, so we do not show an RRP rather than guess one.`],
     [`How many pieces are in LEGO ${set.n} ${set.name}?`, `${set.pieces.toLocaleString("en-US")} pieces${figs.length ? ` and ${figs.length} minifigure${figs.length === 1 ? "" : "s"}` : ""}. It was released in ${set.year}${set.sub ? ` in the ${set.theme} ${set.sub} line` : ` in the ${set.theme} theme`}.`],
@@ -154,7 +154,6 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
                 {/* Country, day and our name with the price: often all an AI answer sees of the page (lib/answer-lines.ts). */}
                 {v.rows.length ? <span className="muted">{priceLabel({ region, seen: v.bestRow?.seen ?? lastSeen, stores: v.rows.length, inStock: !!v.bestRow })}</span> : null}{" "}
                 {v.best ? <b>{money(v.best, region)}</b> : <span className="muted">Not in stock at any store we track in {inRegion(region)}</span>}{" "}
-                {v.bestRow ? <span className="muted">at {v.bestRow.store.name}</span> : null}{" "}
                 {v.vsRrp != null && v.vsRrp >= 1 ? <span className="badge save">{v.vsRrp}% under RRP</span> : null}{" "}
                 {v.retiringSoon ? <span className="badge retiring">Retiring soon</span> : null}
               </p>
@@ -313,13 +312,13 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
         </>
       ) : null}
       {v.bestRow ? (
-        // Slid in only once the visitor has scrolled past the price table (owner, 2026-12-22: calmer pages).
+        // Slid in only once the visitor has scrolled past the price table. It names no store and leads back to the rows (owner, 2026-12-30).
         <BuyBarReveal anchor="#prices + .table-wrap" className="sticky-buy">
           <span>
-            <b>{money(v.best, region)}</b> <span className="muted">at {v.bestRow.store.name}</span>
+            <span className="muted">From</span> <b>{money(v.best, region)}</b> <span className="muted">· {v.inStockStores} store{v.inStockStores === 1 ? "" : "s"} in stock</span>
           </span>
-          <a className="btn" href={storeUrl(v.bestRow.url)} rel="nofollow noopener" target="_blank" data-buy={v.bestRow.store.id} data-m={region} data-p={set.n} data-r="sticky">
-            Go to store
+          <a className="btn" href="#prices">
+            See all prices
           </a>
         </BuyBarReveal>
       ) : null}

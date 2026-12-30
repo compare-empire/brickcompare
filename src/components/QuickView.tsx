@@ -22,7 +22,6 @@ interface Quick {
   href: string;
   best: number | null;
   /** the store with the cheapest price; absent in an answer the CDN kept from before, like the history */
-  bestStore?: string | null;
   history?: WeekOfHistory;
   rrp: number | null;
   vsRrp: number | null;
@@ -90,8 +89,8 @@ export function QuickView() {
                 <p className="set-price">
                   {d.best ? (
                     <>
-                      <span className="muted">Cheapest price </span>
-                      <span className="price">{money(d.best, m)}</span> {d.bestStore ? <b>{d.bestStore}</b> : null}
+                      <span className="muted">From </span>
+                      <span className="price">{money(d.best, m)}</span>
                     </>
                   ) : (
                     <span className="muted">Out of stock everywhere we read</span>
