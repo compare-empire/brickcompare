@@ -1,3 +1,4 @@
+import { DayBar } from "@/components/plans/DayBar";
 import { PremiumLine } from "@/components/plans/PremiumLine";
 import { HomeStory } from "@/components/home/HomeStory";
 import { SearchTries } from "@/components/home/SearchTries";
@@ -137,6 +138,8 @@ export function Home({ region }: { region: Region }) {
         </p>
       </StoreHero>
 
+      {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
+      <DayBar place="home" className="pl-daily-home pl-daily-gap" />
       <RecentStrip prefix={p} />
       <Row id="r-retiring" kicker="Leaving LEGO.com" title="Retiring soon" href={regionPath(region, "/retiring-soon")} items={retiringAll.slice(0, 12)} />
       {/* Guides right after the first product row, on phones too (owner, 2026-12-20). */}
