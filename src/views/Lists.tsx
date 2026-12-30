@@ -1,3 +1,4 @@
+import { PremiumLine } from "@/components/plans/PremiumLine";
 import { HomeStory } from "@/components/home/HomeStory";
 import { SearchTries } from "@/components/home/SearchTries";
 import { HomeSearch } from "@/components/HomeSearch";
@@ -338,6 +339,7 @@ export function Deals({ region }: { region: Region }) {
         <GridControls themes={[...new Set(top.map((v) => v.set.theme))].sort()} symbol={REGION[region].symbol} />
         <SetGrid items={top} ranked controls />
       </div>
+      <PremiumLine at="deals" />
       <h2 id="value">Best value per piece (300+ pieces)</h2>
       <SetGrid items={bestValue(region).slice(0, 12)} ranked />
       {DEAL_THEMES.map((th) => {
