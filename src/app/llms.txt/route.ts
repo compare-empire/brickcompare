@@ -9,7 +9,7 @@ import { GUIDES } from "@/views/Guides";
 export const dynamic = "force-dynamic";
 
 const line = (r: Region, v: ReturnType<typeof pricedSets>[number]) =>
-  `- [${v.set.n} ${v.set.name}](${SITE.url}${regionPath(r, `/set/${v.slug}`)}): ${money(v.best, r)} at ${v.bestRow?.store.name ?? "a store"}` +
+  `- [${v.set.n} ${v.set.name}](${SITE.url}${regionPath(r, `/set/${v.slug}`)}): from ${money(v.best, r)}` +
   `${v.rrp ? ` (RRP ${money(v.rrp, r)})` : ""}, ${v.inStockStores} stores in stock`;
 
 export function GET() {
