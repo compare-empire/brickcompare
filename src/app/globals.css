@@ -273,9 +273,6 @@ main.wrap { padding-bottom: 3rem; min-height: 60vh; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.5rem; margin: 0.75rem 0; padding: 0; list-style: none; }
 .facts li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0.45rem 0.65rem; font-weight: 700; }
 .facts span { display: block; font-size: 0.75rem; color: var(--soft); font-weight: 600; }
-.best { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.9rem; margin: 0.5rem 0; }
-.best .price { font-size: 2.2rem; color: var(--accent); }
-.best-when { flex-basis: 100%; font-size: 0.8rem; color: var(--soft); }
 .set-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .breadcrumbs { font-size: 0.85rem; color: var(--soft); margin: 1rem 0 0; }
 .breadcrumbs a { color: var(--soft); }
@@ -430,8 +427,6 @@ time.stale { color: #b45309; font-weight: 700; }
 .short-on { border-color: var(--green); color: var(--green); }
 .shortlist { margin-bottom: 1.6rem; }
 .stat-tiles small { font-size: 0.78rem; color: var(--soft); }
-.jump-prices { display: inline-block; margin: 0.4rem 0 0.2rem; font-weight: 800; color: var(--brand); }
-@media (min-width: 900px) { .jump-prices { display: none; } }
 #prices { scroll-margin-top: 12px; }
 @media (max-width: 640px) { .sale-bar-in { font-size: 0.8rem; gap: 0.2rem 0.6rem; padding: 0.35rem 40px 0.35rem 12px; } .sale-cta { display: none; } .sale-main b { text-decoration: underline; text-underline-offset: 2px; } }
 
@@ -529,7 +524,6 @@ h1, h2, .h3, .store-row-title, .feature-title, .hero-h1, .logo { letter-spacing:
 
 /* set page */
 .set-photo { border-radius: 24px; }
-.best .price { color: var(--ink); font-size: 2.4rem; font-weight: 800; }
 .table-wrap { border-radius: 20px; }
 .price-table th { background: var(--card); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.72rem; }
 .price-table td { padding-top: 0.8rem; padding-bottom: 0.8rem; }
@@ -545,7 +539,6 @@ h1, h2, .h3, .store-row-title, .feature-title, .hero-h1, .logo { letter-spacing:
   .feature-banner { padding: 1.2rem 1.25rem; }
   .store-row { margin-top: 2.25rem; }
 }
-.set-top .best { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 0.9rem 1.2rem; margin: 0.75rem 0; }
 
 /* Shopping refresh: no extra requests or entrance delay. */
 :root { --ce-highlight: var(--brand); }
@@ -578,7 +571,6 @@ h1, h2, .h3, .store-row-title, .feature-title, .hero-h1, .logo { letter-spacing:
 /* 2026-12-22, phone pass (owner: "clean and easy to understand"). */
 .badge.save { white-space: nowrap; }
 .price-table .store:has(+ .badge) { margin-right: 0.4rem; }
-@media (min-width: 821px) { .set-top .facts { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .changes + .chart, .muted + .chart { margin-top: 0.75rem; }
 .sale-short { display: none; }
 .set-grid[data-fold="1"] > :nth-child(n + 27) { display: none; }
@@ -941,7 +933,6 @@ html[data-wall="list"] .deck-list .promo-card { margin: .75rem 0; }
   .set-top { display: block; }
   .set-top > .set-photo { float: right; width: 38%; aspect-ratio: 1; margin: 0 0 .625rem .875rem; padding: .5rem; border-radius: 1rem; }
   .set-top h1 { font-size: 1.375rem; line-height: 1.18; }
-  .set-top .best, .set-top .facts { clear: both; }
 }
 /* stage:end */
 
@@ -1128,3 +1119,28 @@ html[data-wall="list"] .deck-list .promo-card { margin: .75rem 0; }
 .home-hits small { font-size: 0.8rem; color: var(--soft); white-space: nowrap; }
 .home-hits strong { flex: none; font-variant-numeric: tabular-nums; }
 .home-ask { width: 100%; min-width: 0; max-width: 42rem; margin-inline: auto; }
+
+/* The set page in the quick view's order (owner, 2026-12-30): two columns from 900px, one on a phone (set, eBay, history, alert, rows, facts). */
+.set-item { display: grid; gap: 1.25rem; margin-top: 1rem; }
+.set-item h2 { margin: 0 0 0.6rem; }
+.set-item .set-top { display: block; margin-top: 0; }
+.set-item .set-top h1 { font-size: 1.6rem; line-height: 1.18; }
+.set-item .set-line { margin: 0.5rem 0 0.75rem; }
+.set-item .facts { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.set-item .alert-form { margin: 0; }
+@media (max-width: 899px) {
+  .set-item { display: flex; flex-direction: column; }
+  .set-col { display: contents; }
+  .set-item [data-item] { min-width: 0; }
+  .set-item [data-item="head"] { order: 1; }
+  .set-item [data-item="ebay"] { order: 2; }
+  .set-item [data-item="history"] { order: 3; }
+  .set-item [data-item="alert"] { order: 4; }
+  .set-item [data-item="rows"] { order: 5; }
+  .set-item [data-item="facts"] { order: 6; }
+}
+@media (min-width: 900px) {
+  .set-item { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); column-gap: 2rem; align-items: start; }
+  .set-col { display: grid; gap: 1.5rem; min-width: 0; }
+  .set-item .set-photo { margin-bottom: 1rem; }
+}

@@ -67,6 +67,8 @@ the preview passes the owner's acceptance list. Never put either marker in a sub
   suggestion already asked: they share `bc:prompted`). Every one is a tagged search, labelled Ad, rel sponsored, no price.
 - The quick view's order (owner, 2026-12-28: the listings "should be at the very, very top"): photo, name and cheapest price on the left; on the
   right a slim tagged eBay search with no price, the price history, then the rows. `tests/quickview-order.test.ts`.
+- **Set pages the same (owner, 2026-12-30):** left photo and name, facts, the alert; right the eBay search, price history, the price rows. No best-price box, no jump link.
+  `tests/item-page-order.test.ts`.
 
 ## Photos: at the size they are drawn (2026-12-23)
 

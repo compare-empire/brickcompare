@@ -8,14 +8,13 @@ import { priceLabel, readDay } from "@/lib/answer-lines";
 import { jsonLd, linkCard, regionAlternates } from "@/lib/seo";
 import { setNumberFromSlug, setSlug, themeSlug } from "@/lib/themes";
 import { PriceTable } from "@/components/PriceTable";
-import { CheckElsewhere } from "@/components/CheckElsewhere";
 import { PriceChart } from "@/components/PriceChart";
 import { SetGrid } from "@/components/SetCard";
 import { AlertForm } from "@/components/member/AlertForm";
 import { AddToCollection } from "@/components/member/Collection";
 import { TrackRecent } from "@/components/Recent";
 import { ShareButton } from "@/components/Share";
-import { storeUrl } from "@/lib/affiliate";
+import { ebaySearchUrl, storeUrl } from "@/lib/affiliate";
 import { PromoCard } from "@/components/Promos";
 import { ShortlistButton } from "@/components/Shortlist";
 import { themeColor } from "@/lib/themes";
@@ -99,6 +98,7 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
   ];
   if (ppp) faq.push([`Is LEGO ${set.n} good value?`, `At ${money(v.best, region)} it works out at ${money(Math.round(ppp * 100), region)} per 100 pieces. Our deals page ranks every set in ${inRegion(region)} by price per piece and by how far under RRP it is.`]);
 
+  const ebay = ebaySearchUrl(region, set.n, set.name, "item");
   const offers = v.rows.filter((r) => r.inStock);
   const ld = [
     {
@@ -142,79 +142,113 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
       <p className="breadcrumbs">
         <a href={regionPath(region, "/")}>Home</a> / <a href={regionPath(region, `/themes/${themeSlug(set.theme)}`)}>{set.theme}</a> / {set.n}
       </p>
-      <div className="set-top">
-        <div className="set-photo">{v.image ? <img src={photoAt(v.image, "page")} alt={`LEGO ${set.n} ${set.name} box`} width={480} height={360} fetchPriority="high" /> : <span className="noimg">{set.n}</span>}</div>
-        <div>
-          <a className="theme-pill" href={regionPath(region, `/themes/${themeSlug(set.theme)}`)} style={{ ["--tc" as string]: themeColor(set.theme) }}>
-            {set.theme}
-            {set.sub ? ` · ${set.sub}` : ""}
-          </a>
-          <h1>
-            LEGO {set.theme} {set.n} {set.name}
-          </h1>
-          <div className="best">
-            {/* Country, day and our name with the price: often all an AI answer sees of the page (lib/answer-lines.ts). */}
-            {v.rows.length ? <span className="best-when">{priceLabel({ region, seen: v.bestRow?.seen ?? lastSeen, stores: v.rows.length, inStock: !!v.bestRow })}</span> : null}{" "}
-            {v.best ? <span className="price">{money(v.best, region)}</span> : <span className="muted">Not in stock at any store we track in {inRegion(region)}</span>}{" "}
-            {v.bestRow ? <span className="muted">at {v.bestRow.store.name}</span> : null}{" "}
-            {v.vsRrp != null && v.vsRrp >= 1 ? <span className="badge save">{v.vsRrp}% under RRP</span> : null}{" "}
-            {v.retiringSoon ? <span className="badge retiring">Retiring soon</span> : null}
+      {/* The quick view's order (owner, 2026-12-30): the set and the alert on the left; eBay, the price history and the store rows on the
+          right. No best-price box. A phone reads one column: set, eBay, history, alert, rows, facts. */}
+      <div className="set-item" data-item-page="">
+        <div className="set-col">
+          <div className="set-top" data-item="head">
+            <div className="set-photo">{v.image ? <img src={photoAt(v.image, "page")} alt={`LEGO ${set.n} ${set.name} box`} width={480} height={360} fetchPriority="high" /> : <span className="noimg">{set.n}</span>}</div>
+            <div>
+              <a className="theme-pill" href={regionPath(region, `/themes/${themeSlug(set.theme)}`)} style={{ ["--tc" as string]: themeColor(set.theme) }}>
+                {set.theme}
+                {set.sub ? ` · ${set.sub}` : ""}
+              </a>
+              <h1>
+                LEGO {set.theme} {set.n} {set.name}
+              </h1>
+              <p className="set-line">
+                {/* Country, day and our name with the price: often all an AI answer sees of the page (lib/answer-lines.ts). */}
+                {v.rows.length ? <span className="muted">{priceLabel({ region, seen: v.bestRow?.seen ?? lastSeen, stores: v.rows.length, inStock: !!v.bestRow })}</span> : null}{" "}
+                {v.best ? <b>{money(v.best, region)}</b> : <span className="muted">Not in stock at any store we track in {inRegion(region)}</span>}{" "}
+                {v.bestRow ? <span className="muted">at {v.bestRow.store.name}</span> : null}{" "}
+                {v.vsRrp != null && v.vsRrp >= 1 ? <span className="badge save">{v.vsRrp}% under RRP</span> : null}{" "}
+                {v.retiringSoon ? <span className="badge retiring">Retiring soon</span> : null}
+              </p>
+              <TrackRecent n={set.n} name={set.name} href={regionPath(region, path)} img={v.image} price={v.best ? money(v.best, region) : undefined} />
+            </div>
           </div>
-          <CheckElsewhere region={region} n={set.n} name={set.name} placement="hero" />
-          {v.rows.length ? (
-            <a className="jump-prices" href="#prices">
-              See all {v.rows.length} store prices ↓
-            </a>
+          <div data-item="facts">
+            <ul className="facts">
+              <li>
+                <span>Set number</span>{" "}
+                {set.n}
+              </li>
+              <li>
+                <span>Theme</span>{" "}
+                {set.theme}
+              </li>
+              <li>
+                <span>Released</span>{" "}
+                {set.year}
+              </li>
+              <li>
+                <span>Pieces</span>{" "}
+                {set.pieces.toLocaleString("en-US")}
+              </li>
+              <li>
+                <span>Minifigures</span>{" "}
+                {figs.length || "—"}
+              </li>
+              <li>
+                <span>RRP ({R.short})</span>{" "}
+                {v.rrp ? money(v.rrp, region) : "—"}
+              </li>
+              <li>
+                <span>Per 100 pieces</span>{" "}
+                {ppp ? money(Math.round(ppp * 100), region) : "—"}
+              </li>
+              <li>
+                <span>Retirement</span>{" "}
+                {v.retiringSoon ? "Retiring soon" : "Not announced"}
+              </li>
+            </ul>
+            <div className="set-actions">
+              <AddToCollection n={set.n} market={region} name={`${set.n} ${set.name}`} href={regionPath(region, path)} img={v.image} best={v.best} />
+              <ShortlistButton n={set.n} m={region} name={set.name} />
+              <ShareButton title={`LEGO ${set.n} ${set.name}`} />
+            </div>
+          </div>
+          <div data-item="alert">
+            <AlertForm n={set.n} region={region} symbol={R.symbol} best={v.best} inStock={v.inStockStores > 0} />
+          </div>
+        </div>
+        <div className="set-col">
+          {ebay ? (
+            <section className="qv-ebay" data-item="ebay" aria-label="Ad: eBay">
+              <h2>
+                Live listings on eBay <span className="tag">Ad</span>
+              </h2>
+              <a href={ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={region} data-p={set.n} data-paid="1" data-s="item">
+                <span className="muted">New, Buy It Now listings</span>
+                <span className="pbtn store">Search eBay</span>
+              </a>
+            </section>
           ) : null}
-          <ul className="facts">
-            <li>
-              <span>Set number</span>{" "}
-              {set.n}
-            </li>
-            <li>
-              <span>Theme</span>{" "}
-              {set.theme}
-            </li>
-            <li>
-              <span>Released</span>{" "}
-              {set.year}
-            </li>
-            <li>
-              <span>Pieces</span>{" "}
-              {set.pieces.toLocaleString("en-US")}
-            </li>
-            <li>
-              <span>Minifigures</span>{" "}
-              {figs.length || "—"}
-            </li>
-            <li>
-              <span>RRP ({R.short})</span>{" "}
-              {v.rrp ? money(v.rrp, region) : "—"}
-            </li>
-            <li>
-              <span>Per 100 pieces</span>{" "}
-              {ppp ? money(Math.round(ppp * 100), region) : "—"}
-            </li>
-            <li>
-              <span>Retirement</span>{" "}
-              {v.retiringSoon ? "Retiring soon" : "Not announced"}
-            </li>
-          </ul>
-          <div className="set-actions">
-            <AddToCollection n={set.n} market={region} name={`${set.n} ${set.name}`} href={regionPath(region, path)} img={v.image} best={v.best} />
-            <ShortlistButton n={set.n} m={region} name={set.name} />
-            <ShareButton title={`LEGO ${set.n} ${set.name}`} />
-          </div>
-          <TrackRecent n={set.n} name={set.name} href={regionPath(region, path)} img={v.image} price={v.best ? money(v.best, region) : undefined} />
+          <section data-item="history">
+            <h2>Price history and value</h2>
+            <p className="muted small">
+              Estimated value today: {v.best ? <b>{money(v.best, region)}</b> : "no store price today"}, the lowest in-stock new price in {inRegion(region)}. An estimate of what it costs to buy now, not a guarantee of
+              what it will sell for.
+            </p>
+            {moves.length ? (
+              <ul className="changes">
+                {moves.map(([label, ch]) => (
+                  <li key={label}>
+                    {label}: <b className={ch.pct <= 0 ? "up" : "down"}>{ch.pct === 0 ? "no change" : `${ch.pct > 0 ? "+" : ""}${ch.pct}%`}</b>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <PriceChart points={pts} region={region} rrp={v.rrp} />
+          </section>
+          <section data-item="rows">
+            <h2 id="prices">Prices in {inRegion(region)}</h2>
+            <PriceTable v={v} />
+          </section>
         </div>
       </div>
 
       <div id="promo-ctx" data-n={set.n} data-name={set.name} hidden />
-      <h2 id="prices">Prices in {inRegion(region)}</h2>
-      <PriceTable v={v} />
-
-      <AlertForm n={set.n} region={region} symbol={R.symbol} best={v.best} inStock={v.inStockStores > 0} />
-
       <h2>Set stats</h2>
       <ul className="stat-tiles set-stats">
         <li>
@@ -250,21 +284,6 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
       </ul>
       <p className="muted small">Our own figures from {st.days ? `${st.days} day${st.days === 1 ? "" : "s"} of` : "today's"} store prices in {inRegion(region)}. Ranks compare the {set.theme} sets we price here.</p>
 
-      <h2>Price history and value</h2>
-      <p className="muted small">
-        Estimated value today: {v.best ? <b>{money(v.best, region)}</b> : "no store price today"}, the lowest in-stock new price in {inRegion(region)}. An estimate of what it costs to buy now, not a guarantee of
-        what it will sell for.
-      </p>
-      {moves.length ? (
-        <ul className="changes">
-          {moves.map(([label, ch]) => (
-            <li key={label}>
-              {label}: <b className={ch.pct <= 0 ? "up" : "down"}>{ch.pct === 0 ? "no change" : `${ch.pct > 0 ? "+" : ""}${ch.pct}%`}</b>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      <PriceChart points={pts} region={region} rrp={v.rrp} />
       <PromoCard region={region} placement="set-mid" n={set.n} name={set.name} wide />
 
       {elsewhere.length ? (
