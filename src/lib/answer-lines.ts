@@ -40,22 +40,21 @@ export interface AnswerSet {
   n: string;
   name: string;
   price: string;
-  store: string;
   /** Whole percent under LEGO's RRP, or null. */
   off: number | null;
   seen: string;
 }
 
-/** "Biggest discount in Australia on 22 December 2026: 76444 Diagon Alley Wizarding Shops, A$224.00 at Hobby Warehouse, 25% under RRP." */
+/** "Biggest discount in Australia on 22 December 2026: 76444 Diagon Alley Wizarding Shops, A$224.00, 25% under RRP." */
 export function topSetLine(kind: "discount" | "cheapest", region: Region, s: AnswerSet): string {
   const lead = kind === "discount" ? "Biggest discount" : "Cheapest in stock";
-  // A shop whose own name ends in a full stop ("Geek & Co.") ends the sentence with it.
-  return `${lead} in ${inRegion(region)}${onDay(s.seen, region)}: ${s.n} ${s.name}, ${s.price} at ${s.store}${kind === "discount" && s.off ? `, ${s.off}% under RRP` : ""}.`.replace(/\.\.$/, ".");
+  // No store is named (owner, 2026-12-30): the rows compare them all.
+  return `${lead} in ${inRegion(region)}${onDay(s.seen, region)}: ${s.n} ${s.name}, ${s.price}${kind === "discount" && s.off ? `, ${s.off}% under RRP` : ""}.`;
 }
 
-/** The home page: "Cheapest LEGO Eevee (72151) in the US on December 21, 2026: US$47.99 at Best Buy, 20% under RRP." */
+/** The home page: "Cheapest LEGO Eevee (72151) in the US on December 21, 2026: US$47.99, 20% under RRP." */
 export function homeSetLine(region: Region, s: AnswerSet): string {
-  return `Cheapest LEGO ${s.name} (${s.n}) in ${inRegion(region)}${onDay(s.seen, region)}: ${s.price} at ${s.store}${s.off ? `, ${s.off}% under RRP` : ""}.`.replace(/\.\.$/, ".");
+  return `Cheapest LEGO ${s.name} (${s.n}) in ${inRegion(region)}${onDay(s.seen, region)}: ${s.price}${s.off ? `, ${s.off}% under RRP` : ""}.`;
 }
 
 /** The retiring page's count: LEGO.com's own flag, and how many of those sets sell under RRP. */

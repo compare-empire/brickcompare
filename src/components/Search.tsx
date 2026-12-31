@@ -5,7 +5,7 @@ import type { Region } from "@/lib/regions";
 // typing never reaches a server.
 import { useEffect, useMemo, useState } from "react";
 
-type Row = [string, string, string, number, number, string, number];
+export type SetRow = [string, string, string, number, number, string, number];
 
 const norm = (s: string) =>
   s
@@ -15,8 +15,22 @@ const norm = (s: string) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
+/** The sets a search finds, best first: its number, then what a store has in stock, then the newest. */
+export function rankSets(rows: SetRow[], q: string): SetRow[] {
+  const t = norm(q);
+  const words = t.split(" ");
+  const scored: [number, SetRow][] = [];
+  for (const r of rows) {
+    const hay = `${r[0]} ${norm(r[1])} ${norm(r[2])}`;
+    if (!words.every((w) => hay.includes(w))) continue;
+    const s = (r[0] === t ? 100 : r[0].startsWith(t) ? 50 : 0) + (r[4] > 0 ? 20 : 0) + r[3] / 1000;
+    scored.push([s, r]);
+  }
+  return scored.sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+}
+
 export function Search({ market, prefix, symbol }: { market: string; prefix: string; symbol: string }) {
-  const [rows, setRows] = useState<Row[] | null>(null);
+  const [rows, setRows] = useState<SetRow[] | null>(null);
   const [q, setQ] = useState("");
   useEffect(() => {
     try {
@@ -31,18 +45,7 @@ export function Search({ market, prefix, symbol }: { market: string; prefix: str
     if (!rows) return [];
     const t = norm(q);
     if (!t) return rows.filter((r) => r[4] > 0 && r[6]).slice(0, 48);
-    const words = t.split(" ");
-    const scored: [number, Row][] = [];
-    for (const r of rows) {
-      const hay = `${r[0]} ${norm(r[1])} ${norm(r[2])}`;
-      if (!words.every((w) => hay.includes(w))) continue;
-      const s = (r[0] === t ? 100 : r[0].startsWith(t) ? 50 : 0) + (r[4] > 0 ? 20 : 0) + r[3] / 1000;
-      scored.push([s, r]);
-    }
-    return scored
-      .sort((a, b) => b[0] - a[0])
-      .slice(0, 60)
-      .map((x) => x[1]);
+    return rankSets(rows, q).slice(0, 60);
   }, [rows, q]);
   return (
     <div>

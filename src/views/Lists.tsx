@@ -1,3 +1,8 @@
+import { DayBar } from "@/components/plans/DayBar";
+import { PremiumLine } from "@/components/plans/PremiumLine";
+import { HomeStory } from "@/components/home/HomeStory";
+import { SearchTries } from "@/components/home/SearchTries";
+import { HomeSearch } from "@/components/HomeSearch";
 import { PromoCard } from "@/components/Promos";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -110,15 +115,10 @@ export function Home({ region }: { region: Region }) {
           {homeAnswer(region)}
           {stores > 1 ? ` ${SITE.name} puts ${stores} stores side by side${R.legoLocale ? ", LEGO.com included" : ""}.` : ""}
         </p>
-        <form className="hero-search" action={regionPath(region, "/search")} method="get" role="search">
-          <label className="sr-only" htmlFor="home-q">
-            Search by set number, name or theme
-          </label>
-          <input id="home-q" name="q" placeholder="Try 75192, Titanic or Hogwarts" autoComplete="off" enterKeyHint="search" data-guide-target="" />
-          <button className="btn" type="submit">
-            Search
-          </button>
-        </form>
+        <div className="home-ask">
+          <HomeSearch market={region} prefix={p} symbol={R.symbol} />
+          <SearchTries words={["Millennium Falcon", "Titanic", "Hogwarts", "75192"]} />
+        </div>
         <p className="hero-meta">
           <span>
             <b>{live.length.toLocaleString("en-US")}</b> sets priced today
@@ -138,6 +138,8 @@ export function Home({ region }: { region: Region }) {
         </p>
       </StoreHero>
 
+      {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
+      <DayBar place="home" className="pl-daily-home pl-daily-gap" />
       <RecentStrip prefix={p} />
       <Row id="r-retiring" kicker="Leaving LEGO.com" title="Retiring soon" href={regionPath(region, "/retiring-soon")} items={retiringAll.slice(0, 12)} />
       {/* Guides right after the first product row, on phones too (owner, 2026-12-20). */}
@@ -206,6 +208,10 @@ export function Home({ region }: { region: Region }) {
           ))}
         </div>
       </section>
+
+      {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
+          main focus (owner, 2026-12-29). */}
+      <HomeStory region={region} />
 
       <section className="how card pad">
         <h2>How BrickCompare works</h2>
@@ -336,6 +342,7 @@ export function Deals({ region }: { region: Region }) {
         <GridControls themes={[...new Set(top.map((v) => v.set.theme))].sort()} symbol={REGION[region].symbol} />
         <SetGrid items={top} ranked controls />
       </div>
+      <PremiumLine at="deals" />
       <h2 id="value">Best value per piece (300+ pieces)</h2>
       <SetGrid items={bestValue(region).slice(0, 12)} ranked />
       {DEAL_THEMES.map((th) => {

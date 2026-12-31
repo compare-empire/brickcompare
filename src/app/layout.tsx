@@ -18,6 +18,7 @@ import "@/styles/story.css";
 import "@/components/plans/plans.css";
 import "@/components/plans/member.css";
 import "@/components/premium/header-premium.css";
+import "@/components/plans/day-bar.css";
 import { NoPopupsForPremium } from "@/components/premium/NoPopupsForPremium";
 import { AdSeenTracker } from "@/components/AdSeenTracker";
 import { SuggestedForYou, TopAds } from "@/components/MoreAds";

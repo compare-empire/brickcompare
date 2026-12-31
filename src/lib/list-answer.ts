@@ -12,7 +12,7 @@ export function listAnswer(region: Region, list: readonly SetView[], { dated = t
   const discount = deals(region).find((v) => here.has(v.set.n));
   const v = discount ?? list.filter((x) => x.best).sort((a, b) => a.best! - b.best!)[0];
   if (!v?.bestRow) return null;
-  return topSetLine(discount ? "discount" : "cheapest", region, { n: v.set.n, name: v.set.name, price: money(v.best, region), store: v.bestRow.store.name, off: v.vsRrp, seen: dated ? v.bestRow.seen : "" });
+  return topSetLine(discount ? "discount" : "cheapest", region, { n: v.set.n, name: v.set.name, price: money(v.best, region), off: v.vsRrp, seen: dated ? v.bestRow.seen : "" });
 }
 
 /**
@@ -23,5 +23,5 @@ export function homeAnswer(region: Region): string | null {
   const stocked = mostStocked(region);
   const v = stocked.find((x) => (x.vsRrp ?? 0) >= 5) ?? stocked[0];
   if (!v?.bestRow) return null;
-  return homeSetLine(region, { n: v.set.n, name: v.set.name, price: money(v.best, region), store: v.bestRow.store.name, off: v.vsRrp != null && v.vsRrp > 0 ? v.vsRrp : null, seen: v.bestRow.seen });
+  return homeSetLine(region, { n: v.set.n, name: v.set.name, price: money(v.best, region), off: v.vsRrp != null && v.vsRrp > 0 ? v.vsRrp : null, seen: v.bestRow.seen });
 }

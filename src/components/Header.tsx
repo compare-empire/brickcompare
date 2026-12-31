@@ -2,6 +2,7 @@
 // The header as a shop's (owner, 2026-11-28: "follow tcgplayer style"): a thin strip with one real fact, the logo, one big search,
 // the market and the account, then a dark bar of the themes people shop most. The market is the URL's prefix (/au, /uk…; the US
 // is the root), read from the path in the browser, so the layout needs no request data and every page stays cacheable.
+import { CheckInDot } from "@/components/plans/DayBar";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { REGION, type Region } from "@/lib/regions";
@@ -70,6 +71,7 @@ export function Header({ retiring, deals }: { retiring: Record<Region, number>; 
                 <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
               <span>Sign in</span>
+              <CheckInDot pin />
             </a>
           </div>
         </div>

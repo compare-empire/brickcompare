@@ -1,10 +1,21 @@
-// The lowest-price history as an inline SVG drawn on the server: no chart library, nothing to load on a phone. Every point is a
-// day our import (or Compare Empire's daily store read before it) recorded; nothing is interpolated or invented.
+"use client";
+// The lowest-price history as an inline SVG: no chart library. Every point is a day our import (or Compare Empire's daily store read
+// before it) recorded; nothing is interpolated or invented. The page carries the last 7 days; the 1D to All buttons are HistoryRanges.tsx.
+import { lastDays, type DayPrice, type WeekOfHistory } from "@/lib/history-week";
 import { money, type Region } from "@/lib/regions";
+import { changeText, HistoryRanges } from "./HistoryRanges";
 
 /** `compact`: the quick view's low chart (owner, 2026-12-28; `.chart-sm` in globals.css). */
-export function PriceChart({ points, region, rrp, compact = false }: { points: [string, number][]; region: Region; rrp: number | null; compact?: boolean }) {
-  if (points.length < 2) return <p className="muted">We started recording this set&rsquo;s price on {points[0]?.[0] ?? "our next import"}. The chart fills in from there.</p>;
+export function PriceChart({ history, n, region, rrp, compact = false }: { history: WeekOfHistory | undefined; n: string; region: Region; rrp: number | null; compact?: boolean }) {
+  if (!history || history.recorded < 2) return <p className="muted">We started recording this set&rsquo;s price on {history?.since ?? "our next import"}. The chart fills in from there.</p>;
+  return (
+    <HistoryRanges<{ history: DayPrice[] }> recorded={history.recorded} since={history.since} src={`/api/history/${region.toLowerCase()}/${n}`}>
+      {(days, full) => <Line points={lastDays(full?.history ?? history.week, days)} region={region} rrp={rrp} compact={compact} days={days} />}
+    </HistoryRanges>
+  );
+}
+
+function Line({ points, region, rrp, compact, days }: { points: DayPrice[]; region: Region; rrp: number | null; compact: boolean; days: number }) {
   const ys = points.map((p) => p[1]).concat(rrp ? [rrp] : []);
   const min = Math.min(...ys) * 0.95;
   const max = Math.max(...ys) * 1.05;
@@ -16,6 +27,7 @@ export function PriceChart({ points, region, rrp, compact = false }: { points: [
   const line = points.map((p, i) => `${i ? "L" : "M"}${x(p[0]).toFixed(2)},${y(p[1]).toFixed(2)}`).join(" ");
   const low = points.reduce((a, b) => (b[1] < a[1] ? b : a));
   const ticks = [min, (min + max) / 2, max];
+  const change = changeText(points[0][1], points[points.length - 1][1], Math.min(days, Math.round((t1 - t0) / 86400000)));
   return (
     <figure className={compact ? "chart chart-sm" : "chart"}>
       <div className="chart-plot">
@@ -47,7 +59,7 @@ export function PriceChart({ points, region, rrp, compact = false }: { points: [
         </div>
       </div>
       <figcaption className="muted">
-        Lowest in-stock price each day. Lowest recorded: {money(low[1], region)} on {low[0]}.
+        {change ? `${change}. ` : ""}Lowest in-stock price each day; lowest here {money(low[1], region)} on {low[0]}.
       </figcaption>
     </figure>
   );

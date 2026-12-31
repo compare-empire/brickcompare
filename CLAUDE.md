@@ -67,6 +67,8 @@ the preview passes the owner's acceptance list. Never put either marker in a sub
   suggestion already asked: they share `bc:prompted`). Every one is a tagged search, labelled Ad, rel sponsored, no price.
 - The quick view's order (owner, 2026-12-28: the listings "should be at the very, very top"): photo, name and cheapest price on the left; on the
   right a slim tagged eBay search with no price, the price history, then the rows. `tests/quickview-order.test.ts`.
+- **Set pages the same (owner, 2026-12-30):** left photo and name, facts, the alert; right the eBay search, price history, the price rows. No best-price box, no jump link.
+  `tests/item-page-order.test.ts`.
 
 ## Photos: at the size they are drawn (2026-12-23)
 
@@ -80,6 +82,19 @@ of its box (`globals.css`). `tests/photo-sizes.test.ts`.
 or blog we write in the future." Every guide in `src/views/Guides.tsx` names one to three sets (`photoSets`) whose Rebrickable
 photos (`SET_PHOTOS`, from `data/catalog/sets.json`) are its index thumbnail, its header picture, its JSON-LD image and its link
 preview. Never a drawn text-only cover, a generic illustration or AI art. `tests/guide-photos.test.ts`.
+
+## Price history is a Premium feature (owner, 2026-12-30)
+
+Everyone sees 1D and 7D, 7D first; 30D, 3M and All are locked and a press opens a quiet Premium line in place, never by itself
+(`lib/history-access.ts`, `components/HistoryRanges.tsx`). Never send more than the free week in a page or the quick view's data. A paid
+range draws the shops' own prices only, never eBay's or Amazon's. `tests/history-access.test.ts`.
+
+## No best-price spotlight (owner, 2026-12-30)
+
+"We should not have like an area ... spotlighting the best price, like buy from, like cheapest at this site ... It should be like a non-biased price row where
+you have all the price rows, and we still just have eBay and TCG Play at the very top." No box, sticky bar, button, tile, sentence, title or link picture
+names ONE store as the cheapest or the place to buy. Say "From $X · N stores" and link to the rows. Only the rows name stores, with their small tag; a list
+of deals on several products may name each row's store. `tests/no-price-spotlight.test.ts`.
 
 ## Checks
 

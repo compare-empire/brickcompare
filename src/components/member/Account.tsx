@@ -1,4 +1,5 @@
 "use client";
+import { DayBar } from "@/components/plans/DayBar";
 import { useEffect, useState } from "react";
 import { usePremium } from "@/components/premium/usePremium";
 import { TIER_NAME } from "@/lib/plans";
@@ -84,6 +85,7 @@ export function AccountPanel() {
       <p>
         {member ? `You have ${TIER_NAME[member.level ?? "silver"]}${member.until ? ` until ${untilLine(member.until)}` : ""}.` : "You're on Bronze, the free plan."} <a href="/premium">{member ? "Your tools and billing" : "See the plans"}</a>
       </p>
+      <DayBar place="account" className="pl-daily-gap" />
       <ul className="stack">
         <li>
           <a className="btn" href="/collection">

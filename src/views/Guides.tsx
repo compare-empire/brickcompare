@@ -188,8 +188,6 @@ export function LegoComGuide() {
                     <td>{money(x.lego, R)}</td>
                     <td>
                       {money(x.v.best, R)}
-                      <br />
-                      <span className="muted">{x.v.bestRow!.store.name}</span>
                     </td>
                     <td>
                       {money(x.save, R)} ({x.pct}%)
