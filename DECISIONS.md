@@ -650,6 +650,16 @@ and then you have all the price history, and then you have the price row". Quick
 - We hold no eBay listing here, so the block is one slim tagged "Search eBay" row, labelled Ad, no price. The eBay row in the list stays.
 - `/api/quick` now also carries the cheapest store's name and the set page's own daily history. Fewer than two days, no chart.
 
+## 2026-12-29: A new-year guide with scroll animations (`/guides/new-lego-sets-january-2027`)
+
+Bill, 29 Dec: "we do need more blog posts and more guides across all of our websites … what to look for in 2027 … make them really cool, dynamic, like have some
+scroll animations on the actual blog posts."
+
+- One question: which sets arrive in January 2027, what do they cost, and does waiting pay. Every date and price is LEGO.com's US page as read on 29 December 2026 and
+  the page says so; the shelf of sets at its foot is live. The "does waiting pay" answer is our own count of the 2026 sets that day. No forecast.
+- The moving blocks are `src/lib/story.ts` and `src/styles/story.css`: plain HTML and CSS scroll timelines, no script, readable with no motion, off for reduced motion.
+- Rebrickable has no photo of sets this new, so a guide may use LEGO.com's own (hotlinked, cut to size by `photoAt`). `tests/guide-photos.test.ts` allows both hosts.
+
 ## 2026-12-29 · The home page shows what the site does while you scroll, and the search box can be tried with a tap (owner)
 
 "when you scroll down, it visually like shows you like what our website does ... like the price rows and everything in a very, very like very cool

@@ -23,6 +23,14 @@ export interface GuideMeta {
 
 export const GUIDES: GuideMeta[] = [
   {
+    slug: "new-lego-sets-january-2027",
+    title: "New LEGO sets for January 2027: dates, prices, what to buy",
+    description: "153 new LEGO sets arrive on January 1, 2027. US list prices, the dates still to come, and whether last year's sets show it pays to wait.",
+    date: "2026-12-29",
+    photoSets: ["42248", "75482", "11394"],
+    alt: "Three new LEGO sets for January 2027: the Technic Ferrari F80, an up-scaled Luke Skywalker and a French Bulldog puppy",
+  },
+  {
     slug: "is-lego-cheaper-on-lego-com",
     title: "Is LEGO cheaper on LEGO.com or at other stores?",
     description: "We compared LEGO.com with every US store we track, set by set. How often LEGO.com is the cheapest, how often a store beats it, and when to look elsewhere.",
@@ -42,6 +50,15 @@ export const GUIDES: GuideMeta[] = [
 
 /** Rebrickable's photo of each set used above (data/catalog/sets.json `img`; tests/guide-photos.test.ts checks them). */
 export const SET_PHOTOS: Record<string, string> = {
+  // Sets so new that Rebrickable has no photo yet: LEGO.com's own.
+  "42248": "https://www.lego.com/cdn/cs/set/assets/blt50ebd32a24448a77/blt4f7bd136473578c7-42248_Prod_en-gb.png",
+  "75482": "https://www.lego.com/cdn/cs/set/assets/bltad938d02845366a6/blt5c672d3e13bb2b76-75482_Prod_en-gb.png",
+  "11394": "https://www.lego.com/cdn/cs/set/assets/blt85b51e679e191e20/blt2712d663103b59cf-11394_Prod_en-gb.png",
+  "76487": "https://www.lego.com/cdn/cs/set/assets/blt77c2cd356b83a71d/blt6e5340cbfb03d74d-76487_Prod_en-gb.png",
+  "31222": "https://www.lego.com/cdn/cs/set/assets/bltac0e7a406f42cbb9/blt0d5776dc12a7ebcb-31222_Prod_en-gb.png",
+  "11392": "https://www.lego.com/cdn/cs/set/assets/blt4a37e54f44355843/blta852dcb789f04003-11392_Prod_en-gb.png",
+  "11391": "https://www.lego.com/cdn/cs/set/assets/bltd6fa9ddfd7582555/blt54cb90d1b34c7f80-11391_Prod.png",
+  "77267": "https://www.lego.com/cdn/cs/set/assets/blt8b67f593f57bf045/bltcda16d3b3a82f5f4-77267_Prod_en-gb.png",
   "10316": "https://cdn.rebrickable.com/media/sets/10316-1/132394.jpg",
   "75192": "https://cdn.rebrickable.com/media/sets/75192-1/30881.jpg",
   "21330": "https://cdn.rebrickable.com/media/sets/21330-1/94025.jpg",
@@ -88,7 +105,7 @@ export function legoComStats() {
   return { sets, withLego, legoCheapest, beaten, withRrp, atOrOver, notAtLego, cheapestBy: [...cheapestBy].sort((a, b) => b[1] - a[1]) };
 }
 
-function Shell({ g, children, faq }: { g: GuideMeta; children: React.ReactNode; faq: { q: string; a: string }[] }) {
+export function Shell({ g, children, faq }: { g: GuideMeta; children: React.ReactNode; faq: { q: string; a: string }[] }) {
   const ld = [
     { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, datePublished: g.date, image: g.photoSets.map((n) => SET_PHOTOS[n]), mainEntityOfPage: `${SITE.url}/guides/${g.slug}`, publisher: { "@type": "Organization", name: SITE.name } },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
@@ -191,6 +208,9 @@ export function LegoComGuide() {
         </li>
         <li>
           <b>Count delivery.</b> A store a few dollars cheaper can cost more once shipping is added. LEGO.com&rsquo;s own shipping and VIP points also count for something if you buy there often.
+        </li>
+        <li>
+          <b>Buying a set that has only just come out?</b> See <a href="/guides/new-lego-sets-january-2027">the new sets for January 2027</a> and whether it pays to wait.
         </li>
         <li>
           <b>Look elsewhere for sets LEGO.com no longer sells.</b> <a href="/retiring-soon">Sets retiring soon</a> leave LEGO.com first; other stores keep them for a while.
