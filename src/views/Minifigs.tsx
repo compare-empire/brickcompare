@@ -9,6 +9,7 @@ import { jsonLd, linkCard, regionAlternates } from "@/lib/seo";
 import { FigTiles } from "@/components/FigTiles";
 import { ListHead } from "@/components/list/ListHead";
 import { SetGrid } from "@/components/SetCard";
+import { googleRobots, listInGoogleCore } from "@/lib/google-core";
 
 /** Minifigures that come in a set we price in this market, the rarest (fewest sets) first. */
 function figsIn(region: Region) {
@@ -23,6 +24,7 @@ export function minifigsMetadata(region: Region): Metadata {
     title: { absolute: `LEGO minifigures: which sets they come in and the cheapest way to get them (${inRegion(region)})` },
     description: `LEGO minifigures from sets on sale in ${inRegion(region)}: how many sets each comes in, and the cheapest set to buy for it today.`,
     alternates: regionAlternates("/minifigures", region),
+    ...googleRobots(listInGoogleCore(region, "/minifigures")),
   };
 }
 
@@ -59,7 +61,7 @@ export function minifigMetadata(id: string, region: Region): Metadata {
     title: { absolute: `${m.fig.name} LEGO minifigure: sets and cheapest price (${inRegion(region)})` },
     description: `${m.fig.name} comes in ${m.fig.sets.length} LEGO set${m.fig.sets.length === 1 ? "" : "s"}. ${m.cheapest ? `The cheapest way to get it new in ${inRegion(region)} today is set ${m.cheapest.set.n} at ${money(m.cheapest.best, region)}.` : ""}`,
     alternates: regionAlternates(`/minifig/${id}`, region, (r) => !!minifigView(id, r)?.sets.some(isIndexable)),
-    robots: ok ? undefined : { index: false, follow: true },
+    ...(ok ? googleRobots(listInGoogleCore(region, `/minifig/${id}`)) : { robots: { index: false, follow: true } }),
     openGraph: linkCard(m.fig.img, region, `/minifig/${id}`),
   };
 }

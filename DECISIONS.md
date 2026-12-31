@@ -790,3 +790,14 @@ changing anything (2026-12-29) and then went straight to the last. That rule is 
 - Checked at 500 to 5,000 pixels a second, with thumb flicks on a slowed phone and with a wheel: every step shows up to about 1,500 a second and
   on repeated flicks. A single sweep of three or more screens a second can carry the stage off the screen before its last step.
   `tests/price-story.test.ts`.
+
+## 2026-12-31 · Google reads a short list; every other engine keeps every page (owner: "less is more")
+
+- Bill: "lets cut down on stuff to make our SEO better - less is more". We listed 3,051 addresses. In 90 days Google showed about a third, 167 of
+  them ten times or more, and 19 had a click.
+- `lib/google-core.ts` now decides what Google is asked to read: the US and UK lists (home, deals, retiring soon, themes, price bands, stats), their set pages for
+  sets of 500 pieces or more from 2024 on, every market's home page, the guides, and the 24 set pages somebody reached from Google. About 620 addresses.
+- The rest say noindex to Google by name only. They stay live, linked and in the full list (`lib/all-pages.ts`) that IndexNow sends to Bing and the others.
+- The rule reads pieces and year, never stock or price, so a page does not flip in and out. A smaller cut than the other dropped-out sites' (150 to
+  350) because Google was still showing the UK set pages in December.
+- Off switch: `GOOGLE_CORE_ONLY = false`. Read on 10 and 24 January. `tests/google-core.test.ts`.

@@ -21,6 +21,7 @@ import { SITE } from "@/site.config";
 import { GuidesRow } from "./Guides";
 import { retiringLine } from "@/lib/answer-lines";
 import { homeAnswer, listAnswer } from "@/lib/list-answer";
+import { googleRobots, listInGoogleCore } from "@/lib/google-core";
 
 const has = (fn: (r: Region) => number) => (r: Region) => fn(r) > 0;
 
@@ -43,6 +44,7 @@ export function homeMetadata(region: Region): Metadata {
     title: { absolute: `${SITE.name}: compare LEGO set prices in ${inRegion(region)}` },
     description: `Today's lowest prices for sealed LEGO sets at ${Object.keys(prices(region).stores).length} stores in ${inRegion(region)}, LEGO sets retiring soon, the biggest discounts under RRP, price history and your collection's value.`,
     alternates: regionAlternates("/", region, has((r) => pricedSets(r).length)),
+    ...googleRobots(listInGoogleCore(region, "/")),
   };
 }
 
@@ -246,7 +248,7 @@ export function retiringMetadata(region: Region): Metadata {
     title: { absolute: `LEGO sets retiring soon in ${inRegion(region)} (${monthYear()}): ${n} sets leaving LEGO.com, lowest prices` },
     description: `Every LEGO set LEGO.com marks "Retiring soon" in ${inRegion(region)}: ${n} sets, the longest-flagged first, with today's lowest price at ${Object.keys(prices(region).stores).length} stores and LEGO's RRP. Which LEGO sets retire in 2027? Updated twice a day.`,
     alternates: regionAlternates("/retiring-soon", region, has((r) => retiringSoon(r).length)),
-    robots: n ? undefined : { index: false, follow: true },
+    ...(n ? googleRobots(listInGoogleCore(region, "/retiring-soon")) : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -320,7 +322,7 @@ export function dealsMetadata(region: Region): Metadata {
     title: { absolute: `Best LEGO deals in ${inRegion(region)} today: biggest discounts under RRP` },
     description: `LEGO sets selling furthest under LEGO's RRP in ${inRegion(region)} today, the best value per piece, and the best deal in Star Wars, Marvel, Ninjago, Icons, Ideas, Harry Potter, Technic and City.`,
     alternates: regionAlternates("/deals", region, has((r) => deals(r).length)),
-    robots: deals(region).length ? undefined : { index: false, follow: true },
+    ...(deals(region).length ? googleRobots(listInGoogleCore(region, "/deals")) : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -368,6 +370,7 @@ export function themesMetadata(region: Region): Metadata {
     title: { absolute: `LEGO themes: compare prices by theme in ${inRegion(region)}` },
     description: `Every LEGO theme with sets in stock in ${inRegion(region)}, from Star Wars to Technic, with the number of sets we price.`,
     alternates: regionAlternates("/themes", region, has((r) => themes(r).length)),
+    ...googleRobots(listInGoogleCore(region, "/themes")),
   };
 }
 
@@ -424,7 +427,7 @@ export function themeMetadata(slug: string, region: Region): Metadata {
     title: { absolute: `LEGO ${t.theme} sets: lowest prices in ${inRegion(region)}` },
     description: `${t.list.length} LEGO ${t.theme} sets priced at stores in ${inRegion(region)} today, with RRP, discounts and sets retiring soon.`,
     alternates: regionAlternates(`/themes/${slug}`, region, (r) => (themeSets(slug, r)?.list.filter(isIndexable).length ?? 0) >= 2),
-    robots: ok ? undefined : { index: false, follow: true },
+    ...(ok ? googleRobots(listInGoogleCore(region, `/themes/${slug}`)) : { robots: { index: false, follow: true } }),
     openGraph: linkCard(t.list.find((v) => v.best && v.image)?.image, region, `/themes/${slug}`),
   };
 }

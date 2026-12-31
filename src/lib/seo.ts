@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE } from "@/site.config";
 import { linkPhoto } from "./images";
+import { listInGoogleCore } from "./google-core";
 import { REGION, REGIONS, regionPath, type Region } from "./regions";
 
 /** What Reddit, Discord, X and WhatsApp show with a link to a page that has no picture of its own (DECISIONS.md, 2026-12-23). */
@@ -11,11 +12,13 @@ export function linkCard(photo: string | null | undefined, region: Region, path:
   return { siteName: SITE.name, type: "website", locale: "en", url: `${SITE.url}${regionPath(region, path)}`, images: [photo ? { url: linkPhoto(photo) } : SHARE_IMAGE] };
 }
 
-/** Canonical + hreflang for a page that exists in every market. `indexable` says which markets' versions are in the cluster. */
+/** Canonical + hreflang for a page that exists in every market. `indexable` says which markets' versions are in the cluster (a set page's caller also asks
+ *  setInGoogleCore). */
 export function regionAlternates(path: string, self: Region, indexable: (r: Region) => boolean = () => true): Metadata["alternates"] {
   const languages: Record<string, string> = {};
   for (const r of REGIONS) {
     if (r !== self && !indexable(r)) continue;
+    if (r !== self && !path.startsWith("/set/") && !listInGoogleCore(r, path)) continue; // Google is not asked to read that copy (lib/google-core.ts)
     for (const code of REGION[r].hreflang) languages[code] = `${SITE.url}${REGION[r].prefix}${path === "/" ? "" : path}` || SITE.url;
   }
   languages["x-default"] = `${SITE.url}${path === "/" ? "" : path}` || SITE.url;
