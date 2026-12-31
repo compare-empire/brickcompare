@@ -9,7 +9,7 @@
 // data/state/indexnow.json (public: prices and fingerprints only), committed by refresh-prices.yml. A failed ping changes nothing.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import sitemap from "../src/app/sitemap";
+import { allPages } from "../src/lib/all-pages";
 import { SITE } from "../src/site.config";
 import { priceLabel } from "../src/lib/answer-lines";
 import { BANDS, inBand, meta, pricedSets, setsOfYear, themes, years } from "../src/lib/data";
@@ -59,7 +59,7 @@ export function stillKnown(state: IndexNowState, words: string): Record<string, 
 /** A market's home page and its lists that show each day's prices. */
 const DAILY = ["/", "/deals", "/retiring-soon", "/themes", "/stats"];
 
-/** Every page of the sitemap, with what to compare it by. */
+/** Every page any engine is asked to list (lib/all-pages.ts; Google's own list is shorter), with what to compare it by. */
 export function pages(): Page[] {
   const today = (meta().updatedAt ?? new Date().toISOString()).slice(0, 10);
   const is = new Map<string, Sent>();
@@ -74,7 +74,7 @@ export function pages(): Page[] {
   }
   const guides = fingerprint(readFileSync("src/views/Guides.tsx", "utf8"));
   for (const p of ["/guides", ...GUIDES.map((g) => `/guides/${g.slug}`)]) is.set(p, guides);
-  return [...new Set(sitemap().map((e) => e.url))].map((url) => ({ url, is: is.get(new URL(url).pathname) ?? null }));
+  return [...new Set(allPages().map((e) => e.url))].map((url) => ({ url, is: is.get(new URL(url).pathname) ?? null }));
 }
 
 async function main() {

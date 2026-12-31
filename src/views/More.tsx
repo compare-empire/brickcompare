@@ -1,4 +1,5 @@
 import { PromoCard } from "@/components/Promos";
+import { googleRobots, listInGoogleCore } from "@/lib/google-core";
 // The stats and browse pages (owner, 2026-11-28: "more stats like brickeconomy"): every figure is computed from today's store
 // prices, our own recorded daily lows and Rebrickable's catalogue. Nothing is estimated except where a page says so.
 import type { Metadata } from "next";
@@ -23,7 +24,7 @@ export function statsMetadata(region: Region): Metadata {
     title: { absolute: `LEGO price stats for ${inRegion(region)}: discounts, price per piece and price moves by theme` },
     description: `Which LEGO themes sell furthest under RRP in ${inRegion(region)}, the cheapest themes per piece, the biggest price moves, the largest sets and the sets with the most minifigures. From real store prices, updated twice a day.`,
     alternates: regionAlternates("/stats", region, (r) => pricedSets(r).length > 50),
-    robots: pricedSets(region).length > 50 ? undefined : { index: false, follow: true },
+    ...(pricedSets(region).length > 50 ? googleRobots(listInGoogleCore(region, "/stats")) : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -152,6 +153,7 @@ export function yearsMetadata(region: Region): Metadata {
     title: { absolute: `LEGO sets by year: prices in ${inRegion(region)}` },
     description: `LEGO sets by release year with today's lowest prices in ${inRegion(region)}.`,
     alternates: regionAlternates("/years", region, (r) => years(r).length > 0),
+    ...googleRobots(listInGoogleCore(region, "/years")),
   };
 }
 
@@ -197,7 +199,7 @@ export function yearMetadata(y: string, region: Region): Metadata {
     title: { absolute: `LEGO sets from ${year}: lowest prices in ${inRegion(region)}` },
     description: `${list.length} LEGO sets released in ${year} priced at stores in ${inRegion(region)}, with RRP, discounts and sets retiring soon.`,
     alternates: regionAlternates(`/years/${year}`, region, (r) => setsOfYear(r, year).filter((v) => v.inStockStores >= 2).length >= 4),
-    robots: ok ? undefined : { index: false, follow: true },
+    ...(ok ? googleRobots(listInGoogleCore(region, `/years/${year}`)) : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -240,7 +242,7 @@ export function bandMetadata(slug: string, region: Region): Metadata {
     title: { absolute: `LEGO sets ${bandLabel(b, region).replace(/^Under/, "under")} in ${inRegion(region)}: today's lowest prices` },
     description: `${list.length} sealed LEGO sets you can buy for ${bandLabel(b, region).replace(/^Under/, "under")} in ${inRegion(region)} today, biggest discounts first.`,
     alternates: regionAlternates(`/price/${slug}`, region, (r) => inBand(r, b).length >= 4),
-    robots: list.length >= 4 ? undefined : { index: false, follow: true },
+    ...(list.length >= 4 ? googleRobots(listInGoogleCore(region, `/price/${slug}`)) : { robots: { index: false, follow: true } }),
   };
 }
 

@@ -21,6 +21,7 @@ import { ShortlistButton } from "@/components/Shortlist";
 import { themeColor } from "@/lib/themes";
 import { FigTiles } from "@/components/FigTiles";
 import { BuyBarReveal } from "@/components/BuyBarReveal";
+import { googleRobots, setInGoogleCore } from "@/lib/google-core";
 
 function load(slug: string, region: Region): SetView {
   const n = setNumberFromSlug(slug);
@@ -33,7 +34,7 @@ function load(slug: string, region: Region): SetView {
 
 const indexableIn = (n: string) => (r: Region) => {
   const v = setView(n, r);
-  return !!v && isIndexable(v);
+  return !!v && isIndexable(v) && setInGoogleCore(r, getSet(n) ?? { n, pieces: 0, year: 0 });
 };
 
 function title(v: SetView): string {
@@ -58,7 +59,7 @@ export function setMetadata(slug: string, region: Region): Metadata {
     title: { absolute: title(v) },
     description: `Compare ${set.theme} ${set.n} ${set.name} prices across ${REGION[region].name} stores. ${bits.join(", ")}. Price history and alerts.`,
     alternates: regionAlternates(path, region, indexableIn(set.n)),
-    robots: isIndexable(v) ? undefined : { index: false, follow: true },
+    ...(isIndexable(v) ? googleRobots(setInGoogleCore(region, set)) : { robots: { index: false, follow: true } }),
     openGraph: linkCard(v.image, region, path),
   };
 }

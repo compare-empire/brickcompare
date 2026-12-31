@@ -70,6 +70,12 @@ the preview passes the owner's acceptance list. Never put either marker in a sub
 - **Set pages the same (owner, 2026-12-30):** left photo and name, facts, the alert; right the eBay search, price history, the price rows. No best-price box, no jump link.
   `tests/item-page-order.test.ts`.
 
+## Google reads a short list (owner, 2026-12-31: "less is more")
+
+`lib/google-core.ts` decides which pages Google is asked to read, for the page's robots tag (`googleRobots`), hreflang and `/sitemap.xml` alike. The
+rest say noindex to Google by name only and stay in `lib/all-pages.ts` (IndexNow). A new page type gets a line there. The rule never reads stock or price.
+Off switch `GOOGLE_CORE_ONLY`. `tests/google-core.test.ts`.
+
 ## Photos: at the size they are drawn (2026-12-23)
 
 Every product `<img>` goes through `photoAt(url, size)` and every link picture through `linkPhoto(url)` (`src/lib/images.ts`): the

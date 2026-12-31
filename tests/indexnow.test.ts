@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { changed, MAX_URLS, pages, pick, setWords, stillKnown } from "../scripts/indexnow-submit";
-import sitemap from "../src/app/sitemap";
+import { allPages } from "../src/lib/all-pages";
 import { deals, inBand, BANDS, pricedSets } from "../src/lib/data";
 import { listAnswer } from "../src/lib/list-answer";
 import { SITE } from "../src/site.config";
@@ -33,7 +33,7 @@ test("the list is the sitemap, each page once: lists and guides by their words, 
   const all = pages();
   const is = new Map(all.map((p) => [p.url.slice(SITE.url.length) || "/", p.is]));
   assert.equal(is.size, all.length, "no address twice");
-  assert.deepEqual(all.map((p) => p.url), [...new Set(sitemap().map((e) => e.url))]);
+  assert.deepEqual(all.map((p) => p.url), [...new Set(allPages().map((e) => e.url))]);
   for (const [p, v] of is) {
     if (p.includes("/set/")) assert.equal(typeof v, "number", `${p} is compared by its price`);
     else if (!/^\/(about|contact|methodology|list-your-store)$/.test(p)) assert.equal(typeof v, "string", `${p} is compared by its words`);
