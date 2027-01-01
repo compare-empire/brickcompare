@@ -36,7 +36,7 @@ test("every market keeps its home page; the other lists are the US's and the UK'
 test("a page kept from Google stays open to every other engine, and a kept page says nothing of its own", () => {
   assert.deepEqual(googleRobots(true), {});
   assert.deepEqual(googleRobots(false), { robots: NOT_FOR_GOOGLE });
-  assert.deepEqual(NOT_FOR_GOOGLE, { index: true, follow: true, googleBot: { index: false, follow: true } });
+  assert.deepEqual(NOT_FOR_GOOGLE, { index: true, follow: true, googleBot: "none" });
 });
 
 test("hreflang names only copies Google may read", () => {
@@ -45,5 +45,14 @@ test("hreflang names only copies Google may read", () => {
   for (const f of ["Lists", "More", "Minifigs", "SetPage"]) {
     const src = readFileSync(`src/views/${f}.tsx`, "utf8");
     assert.equal(src.split("alternates: regionAlternates(").length, src.split("googleRobots(").length, f);
+  }
+});
+
+test("the Google-only tag never spells out noindex: Brave (Claude's search) drops a page whose <head> holds the word", () => {
+  const files = ["src/lib/google-core.ts"];
+  for (const f of files) {
+    const code = readFileSync(f, "utf8").split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
+    assert.match(code, /googleBot: "none"/, f);
+    assert.doesNotMatch(code, /googleBot: \{ index: false|name="googlebot" content="noindex/, f);
   }
 });
