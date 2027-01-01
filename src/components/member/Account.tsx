@@ -1,4 +1,5 @@
 "use client";
+import { TrialNote } from "@/components/plans/TrialNote";
 import { DayBar } from "@/components/plans/DayBar";
 import { useEffect, useState } from "react";
 import { usePremium } from "@/components/premium/usePremium";
@@ -74,6 +75,7 @@ export function AccountPanel() {
     return (
       <div className="card pad">
         <h1>Sign in</h1>
+        <TrialNote />
         <p>Sign in to keep your collection on every device, and to get price-drop and back-in-stock emails without confirming each one.</p>
         <SignInForm />
       </div>
@@ -112,11 +114,19 @@ export function AccountPanel() {
   );
 }
 
+/** The page an emailed link carries as &n= (the one they were going to), or null. */
+function carried(hash: string): string | null {
+  const n = /[#&]n=([^&]+)/.exec(hash)?.[1];
+  const p = n ? decodeURIComponent(n) : "";
+  return /^\/(?!\/)[\w\-/?=&.]*$/.test(p) ? p : null;
+}
+
 export function VerifyLink() {
   const [state, set] = useState<"working" | "ok" | "err">("working");
   const [msg, setMsg] = useState("");
   useEffect(() => {
     const code = codeFromHash(location.hash);
+    const to = carried(location.hash);
     history.replaceState(null, "", location.pathname);
     if (!code) {
       set("err");
@@ -127,7 +137,10 @@ export function VerifyLink() {
       if (r.ok) {
         set("ok");
         window.dispatchEvent(new Event("brick-member"));
-        setTimeout(() => location.replace(takeNext()), 800);
+        setTimeout(() => {
+          const kept = takeNext();
+          location.replace(to ?? kept);
+        }, 800);
       } else {
         set("err");
         setMsg(r.message);
