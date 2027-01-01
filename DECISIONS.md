@@ -865,3 +865,16 @@ The tag now says `none`, Google's documented short form of `noindex, nofollow`. 
 difference is that it no longer follows that page's links, and the pages we want in Google are linked from the home page and the
 sitemap. Not a header (`X-Robots-Tag: googlebot: noindex`): we could not confirm that Bing reads the name in it. Brave still has to meet
 each page, so this opens the door and promises nothing. Undo: write `{ index: false, follow: true }` back.
+
+## 2027-01-02: The free day leads to a plan, and a padlock is one press from the free trial
+
+Bill, 2 Jan 2027: "I like the retention idea ... check in to get like a day of premium. But we also want to try to get more people to pay for
+premium because that's our stable source of income ... do everything in our power to, you know, get people to pay for premium."
+
+- **A free day that ends somewhere.** While an earned day or a pass is on, the check-in row names its end and, once today's check-in is done,
+  offers "Keep it" with the price after the free days, straight to checkout. When it is over one quiet link stays until the next one opens. The
+  member's own Premium page has the same button at its top. Checkout already took these members, with the trial; no page had told them.
+- **One press from a padlock.** The offer under a locked chart range starts the free trial itself (`plans/trial-start.tsx`), with "See plans"
+  beside it. It used to open /premium, where the same button waited. An account that has had its free days is no longer told "7 days free" there.
+- **Nothing more is given away.** The day still takes 28 points, one a week, never for a member on a plan. No pop-up, no email. Presses are
+  counted as `nudge:free-day` and `gate:price-history`. `tests/keep-the-day.test.ts`.
