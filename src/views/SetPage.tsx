@@ -1,3 +1,4 @@
+import { PremiumLine } from "@/components/plans/PremiumLine";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { SITE } from "@/site.config";
@@ -239,6 +240,7 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
           <section data-item="rows">
             <h2 id="prices">Prices in {inRegion(region)}</h2>
             <PriceTable v={v} />
+            <PremiumLine at="item" />
           </section>
         </div>
       </div>
