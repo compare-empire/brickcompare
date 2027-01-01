@@ -48,7 +48,7 @@ export function NewSetsGuide() {
         html={storyTimeline([
           { when: "Now", title: "Ten sets are open for pre-order", text: `Seven of them ship from January 1, among them ${link("11392", "the Dune sandworm")} at $149.99, ${link("11394", "the French Bulldog Puppy")} at $129.99 and three Harry Potter sets, including ${link("76487", "the Hogwarts Express")} at $99.99.`, photo: pic("11392") },
           { when: "January 1", title: "The big day: 153 sets", text: `City has the most new sets, 20 of them. ${link("71888", "Ivo&rsquo;s Ninja Dojo")} is the dearest at $279.99, then ${link("42248", "the Technic Ferrari F80")} at $269.99 and ${link("31222", "Van Gogh&rsquo;s Almond Blossom")} at $219.99.`, photo: pic("42248") },
-          { when: "January 4", title: "Two display pieces and an orchid", text: `${link("75467", "The A New Hope poster")}, $299.99, is the dearest new set of all. ${link("11391", "The Clock Tower")} is $249.99 for 3,264 pieces.`, photo: pic("11391") },
+          { when: "January 4", title: "Two display pieces and an orchid", text: `${link("75467", "The A New Hope poster")}, $299.99, is the dearest new set of all. ${link("11391", "The Clock Tower")} is $249.99 for 3,264 pieces. LEGO Insiders members can buy it from January 1, and LEGO adds a free Ticket Booth (50029) while stocks last.`, photo: pic("11391") },
           { when: "March 1", title: "Eleven Formula 1 cars", text: `Speed Champions gets a car for each of the 11 teams, $29.99 each, starting with ${link("77267", "the Ferrari SF-26")}. ${link("67021", "Doctor Doom")} and ${link("43332", "Zootopia&rsquo;s Judy &amp; Nick")} ship the same day.`, photo: pic("77267"), soon: true },
         ])}
       />
