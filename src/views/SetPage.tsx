@@ -21,6 +21,7 @@ import { ShortlistButton } from "@/components/Shortlist";
 import { themeColor } from "@/lib/themes";
 import { FigTiles } from "@/components/FigTiles";
 import { BuyBarReveal } from "@/components/BuyBarReveal";
+import { setNotes } from "@/content/set-notes";
 import { googleRobots, setInGoogleCore } from "@/lib/google-core";
 
 function load(slug: string, region: Region): SetView {
@@ -80,6 +81,7 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
   const ppp = v.best && set.pieces ? v.best / set.pieces : null;
   const R = REGION[region];
   const st = setStats(v);
+  const notes = setNotes(set.n, region, new Date().toISOString().slice(0, 10));
   const lastSeen = v.rows.map((r) => r.seen).sort().at(-1);
 
   const faq: [string, string][] = [
@@ -158,6 +160,14 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
                 {v.vsRrp != null && v.vsRrp >= 1 ? <span className="badge save">{v.vsRrp}% under RRP</span> : null}{" "}
                 {v.retiringSoon ? <span className="badge retiring">Retiring soon</span> : null}
               </p>
+              {notes.map((x) => (
+                <p key={x.text} className="set-line" data-set-note="">
+                  {x.text}{" "}
+                  <a className="muted small" href={x.source.url} rel="nofollow noopener" target="_blank">
+                    Source: {x.source.label}
+                  </a>
+                </p>
+              ))}
               <TrackRecent n={set.n} name={set.name} href={regionPath(region, path)} img={v.image} price={v.best ? money(v.best, region) : undefined} />
             </div>
           </div>

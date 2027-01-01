@@ -801,3 +801,9 @@ changing anything (2026-12-29) and then went straight to the last. That rule is 
 - The rule reads pieces and year, never stock or price, so a page does not flip in and out. A smaller cut than the other dropped-out sites' (150 to
   350) because Google was still showing the UK set pages in December.
 - Off switch: `GOOGLE_CORE_ONLY = false`. Read on 10 and 24 January. `tests/google-core.test.ts`.
+
+## 2027-01-01 · Short dated notes on a set's page (owner: "All", from the daily ideas)
+
+- `src/content/set-notes.ts`: LEGO's early access and its free gifts for one set, each with its source, its markets and a last day after which
+  it goes by itself. First used for the Clock Tower (11391): Insiders from 1 January, everyone from 4 January, a free Ticket Booth (50029).
+- LEGO publishes no end date for the gift, so the note says so and comes down after two weeks. `tests/set-notes.test.ts`.
