@@ -807,3 +807,11 @@ changing anything (2026-12-29) and then went straight to the last. That rule is 
 - `src/content/set-notes.ts`: LEGO's early access and its free gifts for one set, each with its source, its markets and a last day after which
   it goes by itself. First used for the Clock Tower (11391): Insiders from 1 January, everyone from 4 January, a free Ticket Booth (50029).
 - LEGO publishes no end date for the gift, so the note says so and comes down after two weeks. `tests/set-notes.test.ts`.
+
+## 2027-01-01: The region row is on the phone home page (owner)
+
+Owner: "On mobile phone we should include the region switcher on the home page to pick a region".
+
+- The home had no region row on a phone. It now has one line under the search: flag and code, every region in view.
+- `globals.css` `region-strip` is the same block on every site; the header keeps its own region menu. Nothing changes at 640px and up.
+  `tests/phone-region-row.test.ts`.

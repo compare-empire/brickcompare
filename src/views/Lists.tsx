@@ -22,6 +22,7 @@ import { GuidesRow } from "./Guides";
 import { retiringLine } from "@/lib/answer-lines";
 import { homeAnswer, listAnswer } from "@/lib/list-answer";
 import { googleRobots, listInGoogleCore } from "@/lib/google-core";
+import { RegionStrip } from "@/components/RegionStrip";
 
 const has = (fn: (r: Region) => number) => (r: Region) => fn(r) > 0;
 
@@ -121,6 +122,8 @@ export function Home({ region }: { region: Region }) {
           <HomeSearch market={region} prefix={p} symbol={R.symbol} />
           <SearchTries words={["Millennium Falcon", "Titanic", "Hogwarts", "75192"]} />
         </div>
+        {/* The region row, phones only (owner, 2027-01-01): one line under the search, globals.css `region-strip`. */}
+        <RegionStrip region={region} />
         <p className="hero-meta">
           <span>
             <b>{live.length.toLocaleString("en-US")}</b> sets priced today
