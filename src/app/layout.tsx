@@ -22,6 +22,7 @@ import "@/components/plans/day-bar.css";
 import { NoPopupsForPremium } from "@/components/premium/NoPopupsForPremium";
 import { AdSeenTracker } from "@/components/AdSeenTracker";
 import { SuggestedForYou, TopAds } from "@/components/MoreAds";
+import { RegionLine } from "@/components/RegionLine";
 
 // Fonts (2026-12-22, the family's way since 18 Nov): the latin files of the same two variable fonts, bundled through next/font (OFL,
 // src/fonts) instead of @fontsource's CSS. next/font preloads them and draws the first paint in a fallback sized to match, and
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="/premium">Premium</a>
               <a href="/account">Sign in</a>
             </nav>
+            <RegionLine place="footer" />
             <p className="kid-note">Under 18? Ask a parent or guardian before you buy anything online. We never sell anything ourselves: every price is a real store&rsquo;s.</p>
             <p>{SITE.disclaimer}</p>
             <p>As an Amazon Associate we earn from qualifying purchases. Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. eBay links are eBay Partner Network ads.</p>

@@ -5,12 +5,13 @@
 // link for the one set the visitor opened, never a price, and never in a pop-up. Data comes from /api/quick/<market>/<set>, CDN-cached;
 // nothing is stored. One listener for the whole page.
 import { buyButtonClass, checkButtonLabel, DEAL_LABEL } from "@/lib/buy-button";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { photoAt } from "@/lib/images";
 import { money, type Region } from "@/lib/regions";
 import { PriceChart } from "./PriceChart";
 import { ShortlistButton } from "./Shortlist";
 import type { WeekOfHistory } from "@/lib/history-week";
+import { RegionSelect } from "./RegionLine";
 
 interface Quick {
   n: string;
@@ -44,6 +45,19 @@ export function QuickView() {
   const [m, setM] = useState<Region>("US");
   const [d, setD] = useState<Quick | null>(null);
   const [err, setErr] = useState(false);
+  // The answer on its way: a slow one for a set or region the visitor has left must not fill the panel.
+  const wanted = useRef("");
+  const load = useCallback((region: Region, n: string) => {
+    const url = `/api/quick/${region.toLowerCase()}/${n}`;
+    wanted.current = url;
+    setM(region);
+    setD(null);
+    setErr(false);
+    fetch(url)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((got) => wanted.current === url && setD(got))
+      .catch(() => wanted.current === url && setErr(true));
+  }, []);
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const b = (e.target as HTMLElement | null)?.closest<HTMLElement>("a.set-link[data-qv]");
@@ -52,18 +66,12 @@ export function QuickView() {
       e.preventDefault();
       const n = b.dataset.qv!;
       const region = (b.dataset.m || "US") as Region;
-      setM(region);
-      setD(null);
-      setErr(false);
+      load(region, n);
       ref.current?.showModal();
-      fetch(`/api/quick/${region.toLowerCase()}/${n}`)
-        .then((r) => (r.ok ? r.json() : Promise.reject()))
-        .then(setD)
-        .catch(() => setErr(true));
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, []);
+  }, [load]);
   const close = () => ref.current?.close();
   return (
     <dialog ref={ref} className="qv" aria-label="Quick view" onClick={(e) => e.target === ref.current && close()}>
@@ -127,7 +135,10 @@ export function QuickView() {
                   <PriceChart history={d.history} n={d.n} region={m} rrp={null} compact />
                 </section>
               ) : null}
-              <h3>Every store&rsquo;s price</h3>
+              <div className="rg-head">
+                <h3>Every store&rsquo;s price</h3>
+                <RegionSelect region={m} place="quickview" onPick={(to) => load(to, d.n)} />
+              </div>
               <ul className="qv-rows">
                 {d.ebay ? (
                   <li className="qv-row paid">

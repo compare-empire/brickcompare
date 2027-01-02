@@ -15,6 +15,7 @@ import { ListHead } from "@/components/list/ListHead";
 import { Pills } from "@/components/list/Pills";
 import { Row } from "@/components/store/Store";
 import { AnswerLine, bandLabel } from "./Lists";
+import { RegionLine } from "@/components/RegionLine";
 
 const setHref = (v: SetView) => regionPath(v.region, `/set/${v.slug}`);
 
@@ -46,6 +47,7 @@ export function Stats({ region }: { region: Region }) {
         <a href={regionPath(region, "/")}>Home</a> / Stats
       </p>
       <h1>LEGO market stats for {inRegion(region)}</h1>
+      <RegionLine />
       <p className="muted prose">
         Today&rsquo;s numbers from every store we track in {inRegion(region)}, in {R.currency}. A &ldquo;typical&rdquo; figure is the median: half the sets are above it, half below.
       </p>
@@ -171,6 +173,7 @@ export function Years({ region }: { region: Region }) {
       </p>
       <ListHead photos={covers.slice(0, 3).map((y) => y.photo!)}>
         <h1>LEGO sets by year in {inRegion(region)}</h1>
+        <RegionLine />
       </ListHead>
       <div className="line-up">
         {list.map((y) => (
@@ -222,6 +225,7 @@ export function YearPage({ y, region }: { y: string; region: Region }) {
         <p className="muted">
           {list.length} sets priced · {list.filter((v) => v.best).length} in stock · {list.filter((v) => v.retiringSoon).length} retiring soon
         </p>
+        <RegionLine />
       </ListHead>
       <Pills label="Other years" links={years(region).map((x) => ({ href: regionPath(region, `/years/${x.year}`), label: String(x.year), n: x.count, here: x.year === year }))} />
       <div className="deck-list">
@@ -261,6 +265,7 @@ export function BandPage({ slug, region }: { slug: string; region: Region }) {
         </h1>
         <AnswerLine region={region} list={list} />
         <p className="muted">{list.length} sets in stock at this price today, biggest discount first.</p>
+        <RegionLine />
       </ListHead>
       <Pills label="Other prices" links={BANDS.map((x) => ({ href: regionPath(region, `/price/${x.slug}`), label: bandLabel(x, region), n: inBand(region, x).length, here: x.slug === slug }))} />
       <div className="deck-list">

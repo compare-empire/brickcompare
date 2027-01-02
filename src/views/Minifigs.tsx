@@ -10,6 +10,7 @@ import { FigTiles } from "@/components/FigTiles";
 import { ListHead } from "@/components/list/ListHead";
 import { SetGrid } from "@/components/SetCard";
 import { googleRobots, listInGoogleCore } from "@/lib/google-core";
+import { RegionLine } from "@/components/RegionLine";
 
 /** Minifigures that come in a set we price in this market, the rarest (fewest sets) first. */
 function figsIn(region: Region) {
@@ -39,6 +40,7 @@ export function Minifigures({ region }: { region: Region }) {
           {list.length.toLocaleString("en-US")} minifigures come in sets stores sell in {inRegion(region)} today. Rarity here is how many sets a figure comes in: one set means the only way to get it new is that box.
           A figure&rsquo;s value is shown as the cheapest set that contains it, a real store price, until we have enough real sold prices for loose figures.
         </p>
+        <RegionLine />
       </ListHead>
       <h2>Only in one set</h2>
       <FigTiles

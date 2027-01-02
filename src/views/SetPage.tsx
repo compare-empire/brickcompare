@@ -25,6 +25,7 @@ import { FigTiles } from "@/components/FigTiles";
 import { BuyBarReveal } from "@/components/BuyBarReveal";
 import { setNotes } from "@/content/set-notes";
 import { googleRobots, setInGoogleCore } from "@/lib/google-core";
+import { RegionLine } from "@/components/RegionLine";
 
 function load(slug: string, region: Region): SetView {
   const n = setNumberFromSlug(slug);
@@ -240,6 +241,7 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
           </section>
           <section data-item="rows">
             <h2 id="prices">Prices in {inRegion(region)}</h2>
+            <RegionLine place="prices" />
             <PriceTable v={v} />
             <PremiumLine at="item" />
           </section>

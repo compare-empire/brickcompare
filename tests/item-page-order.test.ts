@@ -32,6 +32,6 @@ test("eBay is a labelled, tagged search with no price; a market without a progra
 });
 
 test("the phone buy bar still waits for the price table", () => {
-  assert.match(page, /<h2 id="prices">[^\n]*\n\s*<PriceTable v=\{v\} \/>/);
+  assert.match(page, /<h2 id="prices">[^\n]*\n\s*<RegionLine place="prices" \/>\n\s*<PriceTable v=\{v\} \/>/);
   assert.match(page, /anchor="#prices \+ \.table-wrap"/);
 });
