@@ -86,16 +86,16 @@ test("every catalogue page has hreflang alternates", () => {
   }
 });
 
-test("price tables: eBay and Amazon first, then the stores (labelled Ad) in the same store-row style, every store row's link text exactly \"link\" (owner, 2026-12-05)", () => {
+test("price tables: eBay and Amazon first, then the stores (labelled Ad) one button, green for those two (owner, 2027-01-02)", () => {
   const s = readFileSync("src/components/PriceTable.tsx", "utf8");
-  const anchors = [...s.matchAll(/<a ([^>]*)>\s*([^<{]+?)\s*<\/a>/g)].map((m) => ({ attrs: m[1], text: m[2] }));
+  const anchors = [...s.matchAll(/<a ([^>]*)>\s*(.+?)\s*<\/a>/g)].map((m) => ({ attrs: m[1], text: m[2] }));
   assert.deepEqual(
     anchors.map((a) => a.text),
-    ["Check eBay", "Check Amazon", "link"],
+    ['{checkButtonLabel("ebay")}', '{live?.cents && live.at ? DEAL_LABEL : checkButtonLabel("amazon")}', "{DEAL_LABEL}"],
   );
-  assert.match(anchors[0].attrs, /pbtn store/);
-  assert.match(anchors[1].attrs, /pbtn store/);
-  assert.doesNotMatch(s, /pbtn (ebay|amazon)/);
+  assert.match(anchors[0].attrs, /buyButtonClass\("ebay"\)/);
+  assert.match(anchors[1].attrs, /buyButtonClass\("amazon"\)/);
+  assert.match(anchors[2].attrs, /buyButtonClass\(r\.store\.id\)/);
   for (const a of anchors.slice(0, 2)) assert.match(a.attrs, /rel="sponsored/);
   assert.ok(s.indexOf('data-buy="ebay"') < s.indexOf("v.rows.map"), "eBay and Amazon lead the table as rows (owner, 2026-12-02)");
 });
@@ -108,8 +108,9 @@ test("promos: tagged, labelled Ad, sponsored, one pop-up a visit", () => {
   assert.doesNotMatch(s, />\s*Cheapest\s*</);
 });
 
-test("Amazon's Operating Agreement: no Amazon link in an overlay, only for one named set, not in Amazon's orange", () => {
-  for (const f of ["src/components/QuickView.tsx", "src/components/Search.tsx"]) assert.doesNotMatch(readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, ""), /amazon/i, f);
+test("Amazon's Operating Agreement: Amazon only for one named set, in a quick view the visitor opened and never in a pop-up, not in Amazon's orange", () => {
+  // Owner, 2027-01-02: Amazon is always the second price row, in the quick view too. It opens only on a visitor's click on that one set.
+  for (const f of ["src/components/Search.tsx"]) assert.doesNotMatch(readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, ""), /amazon/i, f);
   const promos = readFileSync("src/components/Promos.tsx", "utf8");
   const pop = promos.slice(promos.indexOf("export function PromoPop"));
   assert.doesNotMatch(pop.replace(/\/\/.*$/gm, ""), /amazonSearchUrl/);

@@ -90,12 +90,12 @@ function PromoCardOn({ region, placement, theme, n, name, wide }: { region: Regi
       <div className="promo-btns">
         {e ? (
           <a className="pbtn ebay" href={e} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={region} data-p={n} data-paid="1" data-s={placement}>
-            Check eBay
+            Check on eBay
           </a>
         ) : null}
         {a ? (
           <a className="pbtn amazon" href={a} rel="sponsored nofollow noopener" target="_blank" data-buy="amazon" data-m={region} data-p={n} data-paid="1" data-s={placement}>
-            Check Amazon
+            Check on Amazon
           </a>
         ) : null}
       </div>

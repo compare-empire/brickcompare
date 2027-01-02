@@ -1,3 +1,4 @@
+import { buyButtonClass, checkButtonLabel } from "@/lib/buy-button";
 import { PremiumLine } from "@/components/plans/PremiumLine";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -225,7 +226,7 @@ export function SetPage({ slug, region }: { slug: string; region: Region }) {
               </h2>
               <a href={ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={region} data-p={set.n} data-paid="1" data-s="item">
                 <span className="muted">New, Buy It Now listings</span>
-                <span className="pbtn store">Search eBay</span>
+                <span className={buyButtonClass("ebay")}>{checkButtonLabel("ebay")}</span>
               </a>
             </section>
           ) : null}

@@ -43,8 +43,8 @@ the preview passes the owner's acceptance list. Never put either marker in a sub
   the Creators API at build, shown with its time for at most 24 hours and never committed (owner, 2026-11-29; DECISIONS.md). **Switched off: no Amazon keys in this repo until the site
   reaches about 500 visitors a day (owner, 2026-11-29); then add `AMAZON_CREATORS_US_*` and it turns on** (EPN campaign 5339155912, customid
   `brick-<region>-<placement>-<set>`; Amazon tags in `src/lib/regions.ts`). Owner, 2026-12-05: they sit at the top of every price
-  table and the quick view as ordinary rows, drawn exactly like a store row: same layout, same price size, same button style; no coloured buttons, tints or larger pinned rows. Only the Best price tag and a small Ad tag remain. Store rows keep
-  the text "link". They are labelled Ad and never counted as "the cheapest". No eBay Browse calls until the owner gives the
+  table and the quick view as ordinary rows, drawn exactly like a store row: same layout and price size, no tints or larger pinned rows; their buttons are green (owner, 2027-01-02). Only the Best price tag and a small Ad tag remain. Store rows say
+  "View deal" on a grey button. They are labelled Ad and never counted as "the cheapest". No eBay Browse calls until the owner gives the
   site a keyset share. Never ask eBay for anything.
 - Store reads go only through `scripts/polite-http.ts`: robots.txt is obeyed, the User-Agent is honest, requests to a
   host are 1.5 seconds apart, and a 401, 403 or 429 stops that host. Never work around a block. Walmart, Target,
@@ -66,7 +66,7 @@ the preview passes the owner's acceptance list. Never put either marker in a sub
   visit (after a scroll or 20 s, never while typing, never covering the page, closed for the visit, and not when the market
   suggestion already asked: they share `bc:prompted`). Every one is a tagged search, labelled Ad, rel sponsored, no price.
 - The quick view's order (owner, 2026-12-28: the listings "should be at the very, very top"): photo, name and cheapest price on the left; on the
-  right a slim tagged eBay search with no price, the price history, then the rows. `tests/quickview-order.test.ts`.
+  right a slim tagged eBay search with no price, the price history, then the rows (eBay, Amazon, the stores). `tests/quickview-order.test.ts`.
 - **Set pages the same (owner, 2026-12-30):** left photo and name, facts, the alert; right the eBay search, price history, the price rows. No best-price box, no jump link.
   `tests/item-page-order.test.ts`.
 
@@ -101,6 +101,14 @@ range draws the shops' own prices only, never eBay's or Amazon's. `tests/history
 you have all the price rows, and we still just have eBay and TCG Play at the very top." No box, sticky bar, button, tile, sentence, title or link picture
 names ONE store as the cheapest or the place to buy. Say "From $X · N stores" and link to the rows. Only the rows name stores, with their small tag; a list
 of deals on several products may name each row's store. `tests/no-price-spotlight.test.ts`.
+
+## Two rows first, one button (owner, 2027-01-02)
+
+"CAN WE MAKE THE BUTTON THE SAME - View Deal ... ALL OTHER VIEW DEALS SHOULD BE GREY - BUT THE EBAY AND TCG PLAYER AND AMAZON ONES ARE GREEN"; "EVEN IF THERE ISNT A
+PRICE - THE TOP THREE ROWS SHOULD BE 1. TCGPLAYER, 2. EBAY, 3. AMAZON - AND IF THERE IS NO PRICE JUST MAKE THE BUTTON SAY "CHECK ON XXX"". No TCGplayer on this
+site, so every price table and quick view opens with eBay, then Amazon, always (where that programme pays us in the region). A price: "View deal". None: a tagged link
+with "Check on eBay / Amazon" and never an invented number. Those two buttons are green, every other store's is grey (`lib/buy-button.ts`). Amazon only ever shows its API's price.
+Replaces every older line on button words and colours and on hiding an unpriced row. `tests/three-rows.test.ts`.
 
 ## Checks
 

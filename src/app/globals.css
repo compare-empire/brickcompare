@@ -339,8 +339,11 @@ input.paid { width: 6rem; }
 /* ---------- eBay / Amazon (owner, 2026-11-28: first in every price list, coloured buttons, promos across the site) ---------- */
 .pbtn { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.42rem 0.85rem; min-height: 44px; border-radius: 10px; font-weight: 850; font-size: 0.9rem; text-decoration: none; white-space: nowrap; border: 2px solid transparent; font-family: var(--round); line-height: 1.2; }
 /* Owner, 2026-12-05: a paid button is an ordinary store button, never a brand colour. The "Ad" tag beside it is the disclosure. */
-.pbtn.store, .pbtn.ebay, .pbtn.amazon { background: var(--card); color: var(--brand); border-color: var(--line); }
-.pbtn.store:hover, .pbtn.ebay:hover, .pbtn.amazon:hover { border-color: var(--brand); }
+/* Owner, 2027-01-02 (lib/buy-button.ts): eBay's and Amazon's buttons are green, every other store's is grey. */
+.pbtn.deal, .pbtn.ebay, .pbtn.amazon { background: #15803d; color: #ffffff; }
+.pbtn.deal:hover, .pbtn.ebay:hover, .pbtn.amazon:hover { background: #166534; }
+.pbtn.store { background: color-mix(in srgb, var(--ink) 14%, var(--card)); color: var(--ink); }
+.pbtn.store:hover { background: color-mix(in srgb, var(--ink) 24%, var(--card)); }
 
 .deal-strip { background: var(--card); border-bottom: 1px solid var(--line); }
 .deal-strip-in { max-width: 1240px; margin: 0 auto; padding: 0.45rem 16px; display: flex; gap: 0.5rem; align-items: center; overflow-x: auto; scrollbar-width: none; }
@@ -614,7 +617,7 @@ h1, h2, .h3, .store-row-title, .feature-title, .hero-h1, .logo { letter-spacing:
   .price-table .ad-row td:nth-child(4) { display: none; }
   .price-table .ad-row td:nth-child(3) { grid-column: 1 / 3; }
   .price-table td:nth-child(5) { grid-area: 1 / 4 / 3 / 5; }
-  .price-table .pbtn { width: 100%; padding-inline: 0.2rem; font-size: 0.8rem; letter-spacing: -0.01em; }
+  .price-table .pbtn { width: 100%; padding-inline: 0.2rem; font-size: 0.8rem; letter-spacing: -0.01em; white-space: normal; text-align: center; }
 }
 
 /* show:start (owner, 2026-12-25: "one massive screen, and it filled up the entire screen … much better scroll animations … more dynamic"; "more
