@@ -97,7 +97,7 @@ function EbayFor({ q, market }: { q: string; market: string }) {
     <p className="check-elsewhere">
       <span className="tag">Ad</span>
       <a className="pbtn ebay" href={href} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={market} data-paid="1" data-s="search">
-        Search eBay for &ldquo;{q.slice(0, 40)}&rdquo;
+        Check on eBay for &ldquo;{q.slice(0, 40)}&rdquo;
       </a>
     </p>
   );

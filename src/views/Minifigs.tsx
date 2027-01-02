@@ -99,7 +99,7 @@ export function MinifigPage({ id, region }: { id: string; region: Region }) {
             <p>
               <span className="tag">Ad</span>{" "}
               <a className="pbtn ebay" href={ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={region} data-p={m.fig.id} data-paid="1" data-s="minifig">
-                Check eBay for this minifigure
+                Check on eBay for this minifigure
               </a>
             </p>
           ) : null}

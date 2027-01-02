@@ -1,13 +1,13 @@
 // The price table: every store that sells the set in this market, cheapest in stock first, each in its own currency, with when we
-// last read it. eBay and Amazon are the first rows, drawn exactly like a store row: the same layout and the same button style
-// (owner, 2026-12-05: "put it at the top as a normal row with the same layout as the store rows"), labelled Ad, never
-// "Cheapest", outside the sort. eBay claims no price of its own: its row shows OUR labelled typical-price estimate
-// (lib/estimate.ts, owner 2026-12-05), never eBay's. Amazon (US) shows Amazon's own price with its time for at most 24
-// hours, fetched at build from the Creators API (owner, 2026-11-29; lib/amazon-live.ts), else its search link with no price.
-// Store rows keep the link text "link" and stay sorted by price.
+// last read it. eBay, then Amazon, are always the first two rows, with a price or without, outside the sort, labelled Ad and never
+// "Cheapest". Their buttons are green and every store's is grey, same words (owner, 2027-01-02; lib/buy-button.ts). eBay claims no price of its
+// own: its row shows OUR labelled typical-price estimate (lib/estimate.ts, owner 2026-12-05), so its button says "Check on eBay". Amazon (US)
+// shows Amazon's own price with its time for at most 24 hours, fetched at build from the Creators API (lib/amazon-live.ts), else
+// "Check on Amazon" and no price. Store rows stay sorted by price.
 import type { SetView } from "@/lib/data";
 import { amazonSearchUrl, ebaySearchUrl, storeUrl } from "@/lib/affiliate";
 import { money, REGION } from "@/lib/regions";
+import { buyButtonClass, checkButtonLabel, DEAL_LABEL } from "@/lib/buy-button";
 import { Ago } from "./Ago";
 import { amazonLiveFor } from "@/lib/amazon-live";
 import { AmazonAt, AmazonPrice } from "./AmazonPrice";
@@ -51,8 +51,8 @@ export function PriceTable({ v }: { v: SetView }) {
               <td className="muted">New, Buy It Now</td>
               <td className="muted">Live</td>
               <td>
-                <a className="pbtn store" href={ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={v.region} data-p={v.set.n} data-paid="1">
-                  Check eBay
+                <a className={buyButtonClass("ebay")} href={ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={v.region} data-p={v.set.n} data-paid="1">
+                  {checkButtonLabel("ebay")}
                 </a>
               </td>
             </tr>
@@ -80,8 +80,8 @@ export function PriceTable({ v }: { v: SetView }) {
                 </>
               )}
               <td>
-                <a className="pbtn store" href={amazon} rel="sponsored nofollow noopener" target="_blank" data-buy="amazon" data-m={v.region} data-p={v.set.n} data-paid="1">
-                  Check Amazon
+                <a className={buyButtonClass("amazon")} href={amazon} rel="sponsored nofollow noopener" target="_blank" data-buy="amazon" data-m={v.region} data-p={v.set.n} data-paid="1">
+                  {live?.cents && live.at ? DEAL_LABEL : checkButtonLabel("amazon")}
                 </a>
               </td>
             </tr>
@@ -99,8 +99,8 @@ export function PriceTable({ v }: { v: SetView }) {
                 <Ago iso={r.seen} />
               </td>
               <td>
-                <a className="pbtn store" href={storeUrl(r.url)} rel="nofollow noopener" target="_blank" data-buy={r.store.id} data-m={v.region} data-p={v.set.n} data-r={i + 1}>
-                  link
+                <a className={buyButtonClass(r.store.id)} href={storeUrl(r.url)} rel="nofollow noopener" target="_blank" data-buy={r.store.id} data-m={v.region} data-p={v.set.n} data-r={i + 1}>
+                  {DEAL_LABEL}
                 </a>
               </td>
             </tr>

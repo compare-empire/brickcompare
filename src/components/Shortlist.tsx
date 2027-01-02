@@ -3,6 +3,7 @@
 // browsing, kept in this browser only (localStorage, nothing sent anywhere), and on /shortlist the cheapest way to buy them:
 // each set at its cheapest in-stock store, and the one store that has the most of the list in stock for the least. Prices come
 // from the same CDN-cached /api/quick rows as the quick view; nothing is invented and nothing is converted (one market each).
+import { buyButtonClass, DEAL_LABEL } from "@/lib/buy-button";
 import { useEffect, useState } from "react";
 import { money, REGION, REGIONS, type Region } from "@/lib/regions";
 
@@ -154,8 +155,8 @@ export function ShortlistPage() {
                         <td className="num">{best ? money(best.price, m) : "—"}</td>
                         <td>
                           {best ? (
-                            <a className="pbtn store" href={best.url} rel="nofollow noopener" target="_blank" data-buy={best.id} data-m={m} data-p={x.n} data-s="shortlist">
-                              link
+                            <a className={buyButtonClass(best.id)} href={best.url} rel="nofollow noopener" target="_blank" data-buy={best.id} data-m={m} data-p={x.n} data-s="shortlist">
+                              {DEAL_LABEL}
                             </a>
                           ) : null}{" "}
                           <button type="button" className="linkish" onClick={() => write(read().filter((y) => !(y.n === x.n && y.m === m)))}>

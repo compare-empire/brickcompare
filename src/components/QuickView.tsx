@@ -1,9 +1,10 @@
 "use client";
 // Quick view (DexCompare's): a click on any set card opens a dialog with that set's prices in this market,
 // in the owner's order (2026-12-28): photo, name and cheapest price on the left; a slim tagged eBay search (no price claimed), the price
-// history, then the rows on the right; a phone stacks them in that order. No Amazon link in an overlay (Amazon's Operating
-// Agreement, family rule 2026-11-02), so Amazon stays on the set page. Data comes from /api/quick/<market>/<set>, CDN-cached;
+// history, then the rows on the right, eBay and Amazon first (owner, 2027-01-02); a phone stacks them in that order. Amazon's row is a tagged
+// link for the one set the visitor opened, never a price, and never in a pop-up. Data comes from /api/quick/<market>/<set>, CDN-cached;
 // nothing is stored. One listener for the whole page.
+import { buyButtonClass, checkButtonLabel, DEAL_LABEL } from "@/lib/buy-button";
 import { useEffect, useRef, useState } from "react";
 import { photoAt } from "@/lib/images";
 import { money, type Region } from "@/lib/regions";
@@ -27,6 +28,8 @@ interface Quick {
   vsRrp: number | null;
   retiringSoon: boolean;
   ebay: string | null;
+  /** Amazon's tagged search; absent in an answer the CDN kept from before 2 Jan 2027. */
+  amazon?: string | null;
   rows: { id: string; store: string; price: number; inStock: boolean; url: string; seen: string; cheapest: boolean }[];
   more: number;
 }
@@ -114,7 +117,7 @@ export function QuickView() {
                   </h3>
                   <a href={d.ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={m} data-p={d.n} data-paid="1" data-s="quick">
                     <span className="muted">New, Buy It Now listings</span>
-                    <span className="pbtn store">Search eBay</span>
+                    <span className={buyButtonClass("ebay")}>{checkButtonLabel("ebay")}</span>
                   </a>
                 </section>
               ) : null}
@@ -132,8 +135,19 @@ export function QuickView() {
                       <span className="store">eBay</span> <span className="tag">Ad</span>
                     </span>
                     <span className="muted qv-p">New, Buy It Now</span>
-                    <a className="pbtn store" href={d.ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={m} data-p={d.n} data-paid="1" data-s="quick">
-                      Check eBay
+                    <a className={buyButtonClass("ebay")} href={d.ebay} rel="sponsored nofollow noopener" target="_blank" data-buy="ebay" data-m={m} data-p={d.n} data-paid="1" data-s="quick">
+                      {checkButtonLabel("ebay")}
+                    </a>
+                  </li>
+                ) : null}
+                {d.amazon ? (
+                  <li className="qv-row paid">
+                    <span className="qv-who">
+                      <span className="store">Amazon</span> <span className="tag">Ad</span>
+                    </span>
+                    <span className="muted qv-p">Amazon&rsquo;s own price</span>
+                    <a className={buyButtonClass("amazon")} href={d.amazon} rel="sponsored nofollow noopener" target="_blank" data-buy="amazon" data-m={m} data-p={d.n} data-paid="1" data-s="quick">
+                      {checkButtonLabel("amazon")}
                     </a>
                   </li>
                 ) : null}
@@ -145,8 +159,8 @@ export function QuickView() {
                     <span className="qv-p">
                       <b>{money(r.price, m)}</b> <span className="muted">{r.inStock ? "in stock as of" : "out of stock, checked"} {ago(r.seen)}</span>
                     </span>
-                    <a className="pbtn store" href={r.url} rel="nofollow noopener" target="_blank" data-buy={r.id} data-m={m} data-p={d.n} data-s="quick">
-                      link
+                    <a className={buyButtonClass(r.id)} href={r.url} rel="nofollow noopener" target="_blank" data-buy={r.id} data-m={m} data-p={d.n} data-s="quick">
+                      {DEAL_LABEL}
                     </a>
                   </li>
                 ))}
