@@ -23,6 +23,7 @@ import { retiringLine } from "@/lib/answer-lines";
 import { homeAnswer, listAnswer } from "@/lib/list-answer";
 import { googleRobots, listInGoogleCore } from "@/lib/google-core";
 import { RegionStrip } from "@/components/RegionStrip";
+import { RegionLine } from "@/components/RegionLine";
 
 const has = (fn: (r: Region) => number) => (r: Region) => fn(r) > 0;
 
@@ -300,6 +301,7 @@ export function RetiringSoon({ region }: { region: Region }) {
         <p className="prose muted">
           The ones flagged longest come first; LEGO does not publish exact dates.
         </p>
+        <RegionLine />
       </ListHead>
       <div className="deck-list">
         <GridControls themes={[...new Set(list.map((v) => v.set.theme))].sort()} symbol={REGION[region].symbol} allRetiring />
@@ -337,6 +339,7 @@ export function Deals({ region }: { region: Region }) {
         <h1>Best LEGO deals in {inRegion(region)}</h1>
         <AnswerLine region={region} list={deals(region)} />
         <p className="prose muted">Real store prices against LEGO&rsquo;s own RRP in {REGION[region].currency}. A set shows here when it is in stock at 5% or more under RRP.</p>
+        <RegionLine />
       </ListHead>
       <Pills
         label="Deals by theme"
@@ -384,6 +387,7 @@ export function Themes({ region }: { region: Region }) {
       <ListHead photos={ts.filter((t) => t.image).slice(0, 3).map((t) => t.image!)}>
         <h1>LEGO themes in {inRegion(region)}</h1>
         <p className="muted">Every theme we price, with how many sets are in stock and how far under RRP they usually sell.</p>
+        <RegionLine />
       </ListHead>
       <div className="theme-tiles">
         {ts
@@ -448,6 +452,7 @@ export function ThemePage({ slug, region }: { slug: string; region: Region }) {
       <ListHead sets={t.list}>
         <h1>LEGO {t.theme} sets in {inRegion(region)}</h1>
         <AnswerLine region={region} list={t.list} />
+        <RegionLine />
       </ListHead>
       <Pills
         label="Other themes"
