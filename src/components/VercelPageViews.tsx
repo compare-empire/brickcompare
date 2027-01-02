@@ -1,6 +1,7 @@
 "use client";
 
-import { Analytics, type BeforeSendEvent } from "@vercel/analytics/react";
+import type { BeforeSendEvent } from "@vercel/analytics/react";
+import { HumanAnalytics } from "@/components/HumanAnalytics";
 
 // Vercel Web Analytics page views for BrickCompare, same as the sister sites: the query string is dropped from every page view so what
 // a visitor typed into search is never sent; buy_click is sent by BuyClickTracker.
@@ -33,5 +34,5 @@ function stripQuery(event: BeforeSendEvent): BeforeSendEvent | null {
 }
 
 export function VercelPageViews() {
-  return <Analytics beforeSend={stripQuery} />;
+  return <HumanAnalytics beforeSend={stripQuery} />;
 }
